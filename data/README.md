@@ -1,0 +1,51 @@
+# Dados
+
+## Onde baixar os brutos (não versionados)
+
+Coloque os arquivos originais em:
+
+- `data/raw/prf/prf-acidentes-AAAA.csv` (PRF, dados abertos de acidentes, 2007 a 2026; o estudo usa 2021 em diante).
+- `data/raw/dnit/dnit-condicoes-pavimento-<mês>-AAAA.csv|xlsx` (DNIT, condições do pavimento, nov/2020 a out/2026).
+
+Os brutos ficam fora do GitHub por tamanho. O que o repositório guarda em `data/processed/` basta para refazer o pareamento e as análises.
+
+## Arquivos de `data/processed/`
+
+| Arquivo | Gerado por | Conteúdo |
+|---|---|---|
+| `dnit_consolidado.csv.gz` | `01_consolidar_dnit.py` | Um registro por trecho e avaliação. Colunas: `arquivo, aba, uf, rodovia, sentido, km_min, km_max, data, ic, ip, icm, contrato, icm_unif` |
+| `dnit_log_arquivos.csv` | `01_consolidar_dnit.py` | O que foi lido, ou descartado, de cada arquivo do DNIT |
+| `diagnostico_dnit.txt` | `02_diagnostico_dnit.py` | Cobertura mensal e linhas descartadas |
+| `prf_resumo_por_ano.csv` | `03_padronizar_prf.py` | Linhas, ids únicos, mortos e sinistros fatais por ano |
+| `base_pareada.csv.gz` | `04_parear.py` | Todos os sinistros da PRF, com a avaliação do DNIT quando houve pareamento |
+| `perdas_pareamento.csv`, `resumo_pareamento.txt` | `04_parear.py` | Por que sinistros ficaram sem pareamento; resumo descritivo |
+| `diagnostico_km.txt`, `km_fora_por_br.csv` | `05_diagnostico_km.py` | Sinistros com km fora dos trechos avaliados |
+
+`prf_padronizada_2021_2026.csv.gz` (intermediária, 20 MB) é gerada pelo `03_padronizar_prf.py` e fica só na máquina.
+
+## Dicionário de `base_pareada.csv.gz`
+
+Uma linha por sinistro (403.882). Colunas da PRF, mantidas como no original: `id, dia_semana, horario, uf, br, km, municipio, causa_acidente, tipo_acidente, classificacao_acidente, fase_dia, sentido_via, condicao_metereologica, tipo_pista, tracado_via, uso_solo, pessoas, mortos, feridos_leves, feridos_graves, ilesos, ignorados, feridos, veiculos, latitude, longitude, regional, delegacia, uop`.
+
+Colunas criadas pelos scripts:
+
+| Coluna | Significado |
+|---|---|
+| `arquivo_ano` | Ano do arquivo da PRF de origem |
+| `data` | Data do sinistro |
+| `fatal` | 1 se `mortos >= 1`, 0 caso contrário |
+| `ufbr_no_dnit` | A combinação UF/BR existe em alguma avaliação do DNIT |
+| `km_coberto` | O km do sinistro cai dentro de um trecho avaliado |
+| `data_aval` | Data da avaliação do DNIT usada no pareamento (estritamente anterior ao sinistro) |
+| `defasagem_dias` | Dias entre `data_aval` e `data`, no máximo 365 |
+| `ic`, `ip`, `icm` | Índices da avaliação pareada, escala 0 (melhor) a 100. `icm = 0,3*ic + 0,7*ip` |
+| `dir_match` | A avaliação é do mesmo sentido da via do sinistro (C/D). Há prioridade para o mesmo sentido |
+| `pareado` | O sinistro recebeu avaliação |
+| `faixa_ip` | Res. DNIT 5/2022: Bom (IP < 30), Regular (30 a < 50), Ruim (50 a < 70), Péssimo (>= 70) |
+| `situacao` | `pareado`, ou o motivo da perda: A (BR/UF sem avaliação), B (km fora dos trechos), C (sem avaliação anterior), D (avaliação anterior com mais de 12 meses) |
+
+## Cuidados
+
+- O IP não mede atrito nem aderência. A condição do pavimento aqui é a de levantamento visual.
+- `mortos` na PRF são os registrados no local do sinistro.
+- Os pareados são mais letais (9,01% fatais) que os não pareados (5,64%) e têm mais pista simples. O estudo vale para rodovias avaliadas pelo DNIT.

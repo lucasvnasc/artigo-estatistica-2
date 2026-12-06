@@ -1,0 +1,47 @@
+Sinistros B: 86210 | fatais: 5.51%
+
+DISTÂNCIA ATÉ O TRECHO AVALIADO MAIS PRÓXIMO (% dos B):
+faixa_dist
+<=0,5 km     1.0
+0,5-1 km     0.8
+1-5 km       4.9
+5-20 km     15.4
+>20 km      77.9
+
+POSIÇÃO EM RELAÇÃO À EXTENSÃO AVALIADA DA BR/UF (% dos B):
+posicao
+depois do último km avaliado    60.9
+dentro da extensão (lacuna)     24.2
+antes do 1º km avaliado         14.9
+
+Letalidade por posição (%% fatais):
+                                size  mean
+posicao                                  
+antes do 1º km avaliado       12847  4.98
+dentro da extensão (lacuna)   20855  5.70
+depois do último km avaliado  52508  5.56
+
+Uso do solo (%): B vs todos
+             B  todos
+uso_solo             
+Não       58.3   56.8
+Sim       41.7   43.2
+
+TOP 15 UF/BR por nº de sinistros B:
+            B  total  pct_B  dist_mediana_km
+uf br                                       
+MG 381  11183  15583   71.8            119.0
+ES 101  10271  10576   97.1            245.1
+MG 40    8752  10642   82.2             36.1
+RJ 101   7992  12106   66.0             93.0
+   40    4776   5388   88.6             62.1
+MS 163   4660   4695   99.3            454.2
+MG 262   4224   5862   72.1            149.5
+   116   4153   7625   54.5            141.7
+RS 386   3167   3670   86.3             59.0
+MG 50    3068   3535   86.8             57.0
+GO 153   2945   5318   55.4             67.1
+PE 232   2755   4922   56.0             18.3
+RS 290   2475   4121   60.1             21.8
+GO 60    2142   4505   47.5             37.5
+MT 163   2093   5076   41.2             17.7

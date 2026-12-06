@@ -1,0 +1,40 @@
+geometrias distintas: 67569 | células 0,1 km: 670829
+
+SINISTROS PRF 2021-01 a 2026-10: 403882
+                                               sinistros  fatais  mortos   pct  pct_fatais
+situacao                                                                                  
+A. BR/UF sem avaliação DNIT (ex.: concessões)      72439    3120    3401  17.9        4.31
+B. km fora dos trechos avaliados                   86210    4746    5470  21.3        5.51
+C. sem avaliação anterior ao sinistro              33620    2458    2889   8.3        7.31
+D. avaliação anterior com mais de 12 meses         26101    1984    2397   6.5        7.60
+pareado                                           185512   16712   19654  45.9        9.01
+
+PAREADOS: 185512 (45.9%) | no mesmo sentido: 49.4%
+defasagem (dias): mediana 30 | p90 188 | máx 365
+
+Pareados por ano:
+         sum   size  mean
+data                    
+2021  22836  64567  35.4
+2022  31273  64606  48.4
+2023  29307  67766  43.2
+2024  34625  73202  47.3
+2025  37068  72529  51.1
+2026  30403  61212  49.7
+
+Letalidade (% sinistros com morte): pareados 9.01% | não pareados 5.64%
+
+Faixa do IP (Res. DNIT 5/2022) x letalidade — apenas descritivo, sem teste:
+                n  fatais  pct_fatais
+faixa_ip                            
+Bom       127509   11727        9.20
+Regular    28389    2544        8.96
+Ruim       16723    1444        8.63
+Péssimo    12891     997        7.73
+
+Tipo de pista entre pareados vs não pareados (%):
+            pareados  nao_pareados
+tipo_pista                        
+Simples         63.8          35.9
+Dupla           31.1          51.3
+Múltipla         5.1          12.8

@@ -1,0 +1,6 @@
+situacao,sinistros,fatais,mortos,pct,pct_fatais
+A. BR/UF sem avaliação DNIT (ex.: concessões),72439,3120,3401,17.9,4.31
+B. km fora dos trechos avaliados,86210,4746,5470,21.3,5.51
+C. sem avaliação anterior ao sinistro,33620,2458,2889,8.3,7.31
+D. avaliação anterior com mais de 12 meses,26101,1984,2397,6.5,7.6
+pareado,185512,16712,19654,45.9,9.01

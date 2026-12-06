@@ -1,0 +1,89 @@
+arquivo,aba,linhas,status,linhas_validas,descartadas_sem_campo,data_min,data_max,ip_min,ip_med,ip_max,formula_icm_ok_pct,tem_sentido,superficie
+dnit-condicoes-pavimento-abril-2021.csv,csv,31927,ok,31927.0,0.0,2021-04-01,2021-04-30,0.0,27.01,100.0,100.0,False,{}
+dnit-condicoes-pavimento-abril-2022.csv,csv,3160,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-abril-2023.csv,csv,3968,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-abril-2024.xlsx,ICM - PAV,76138,ok,76138.0,0.0,2024-04-01,2024-05-07,0.0,16.96,100.0,100.0,True,{}
+dnit-condicoes-pavimento-abril-2024.xlsx,ICM - NPAV,6112,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-abril-2025.xlsx,ICM - Levantamentos,90854,ok,90854.0,0.0,2025-04-01,2025-04-30,0.0,13.15,100.0,100.0,True,{}
+dnit-condicoes-pavimento-agosto-2021.csv,csv,40240,ok,40240.0,0.0,2021-08-02,2021-09-02,0.0,25.55,100.0,100.0,False,{}
+dnit-condicoes-pavimento-agosto-2022.csv,csv,38474,ok,38474.0,0.0,2022-08-01,2022-09-02,0.0,30.53,100.0,100.0,False,{}
+dnit-condicoes-pavimento-agosto-2023.csv,csv,5127,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-agosto-2024.xlsx,ICM-PAV,80758,ok,80756.0,2.0,2024-08-01,2024-08-30,0.0,12.21,100.0,100.0,False,{}
+dnit-condicoes-pavimento-agosto-2024.xlsx,ICM-N PAV,5878,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-agosto-2025.csv,csv,97230,ok,97230.0,0.0,2025-03-25,2025-08-15,0.0,13.16,100.0,100.0,True,{'1': 97230}
+dnit-condicoes-pavimento-agosto-2025.xlsx,ICM - Levantamentos,91464,ok,91464.0,0.0,2025-08-01,2025-08-30,0.0,12.5,100.0,100.0,True,{}
+dnit-condicoes-pavimento-agosto-2026.csv,csv,93334,ok,93334.0,0.0,2026-08-02,2026-08-31,0.0,13.81,100.0,100.0,True,{'Pavimentada': 93334}
+dnit-condicoes-pavimento-dezembro-2020.csv,csv,34571,ok,34571.0,0.0,2020-11-04,2020-12-16,0.0,25.57,100.0,100.0,False,{}
+dnit-condicoes-pavimento-dezembro-2021.csv,csv,41414,ok,41414.0,0.0,2021-12-01,2021-12-31,0.0,27.36,100.0,100.0,False,{}
+dnit-condicoes-pavimento-dezembro-2022.csv,csv,39839,ok,39839.0,0.0,2022-01-10,2022-12-31,0.0,29.87,100.0,100.0,False,{}
+dnit-condicoes-pavimento-dezembro-2023.xlsx,ICM - NPAV,982,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-dezembro-2023.xlsx,ICM - PAV,62615,ok,62615.0,0.0,2023-12-01,2024-01-25,0.0,17.5,100.0,100.0,True,{}
+dnit-condicoes-pavimento-dezembro-2024.xlsx,ICM - Levantamentos NPAV,3259,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-dezembro-2024.xlsx,ICM - Levantamentos PAV,87025,ok,83766.0,3259.0,2024-12-01,2024-12-31,0.0,12.21,100.0,100.0,True,{}
+dnit-condicoes-pavimento-dezembro-2025.csv,csv,103443,ok,103443.0,0.0,2025-04-01,2025-12-28,0.0,13.88,100.0,100.0,True,{'Pavimentada': 103443}
+dnit-condicoes-pavimento-fevereiro-2021.csv,csv,31089,ok,31089.0,0.0,2021-02-01,2021-03-03,0.0,27.86,100.0,100.0,False,{}
+dnit-condicoes-pavimento-fevereiro-2022.csv,csv,46367,ok,46367.0,0.0,2022-02-01,2022-03-04,0.0,28.42,100.0,100.0,False,{}
+dnit-condicoes-pavimento-fevereiro-2023.csv,csv,3211,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-fevereiro-2024.xlsx,ICM - PAV,65485,ok,65483.0,2.0,2024-02-01,2024-03-19,0.0,16.86,100.0,100.0,False,{}
+dnit-condicoes-pavimento-fevereiro-2024.xlsx,ICM - NPAV,5670,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-fevereiro-2025.xlsx,ICM - Levantamentos PAV,5160,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-fevereiro-2025.xlsx,ICM - Levantamentos,71029,ok,71029.0,0.0,2025-02-03,2025-02-28,0.0,11.62,100.0,100.0,True,{}
+dnit-condicoes-pavimento-fevereiro-2026.csv,csv,109717,ok,109717.0,0.0,2025-04-01,2026-03-04,0.0,14.63,100.0,100.0,True,{'Pavimentada': 109717}
+dnit-condicoes-pavimento-janeiro-2021.xlsx,ICM,33786,ok,33784.0,2.0,2021-01-05,2021-02-02,0.0,25.26,100.0,100.0,False,{}
+dnit-condicoes-pavimento-janeiro-2021.xlsx,ICM NP,2574,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-janeiro-2022.csv,csv,44228,ok,44228.0,0.0,2022-01-03,2022-01-31,0.0,29.39,100.0,100.0,False,{}
+dnit-condicoes-pavimento-janeiro-2023.csv,csv,3091,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-janeiro-2024.xlsx,ICM - PAV,63144,ok,63142.0,2.0,2024-01-02,2024-02-22,0.0,17.43,100.0,100.0,False,{}
+dnit-condicoes-pavimento-janeiro-2024.xlsx,ICM - NPAV,5749,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-janeiro-2025.xlsx,ICM - Levantamentos PAV,91720,ok,91720.0,0.0,2025-01-02,2025-01-31,0.0,12.54,100.0,100.0,True,{}
+dnit-condicoes-pavimento-janeiro-2025.xlsx,ICM - Levantamentos NPAV,4735,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-janeiro-2026.csv,csv,109674,ok,109674.0,0.0,2025-04-01,2026-02-07,0.0,14.48,100.0,100.0,True,{'Pavimentada': 109674}
+dnit-condicoes-pavimento-julho-2021.csv,csv,36419,ok,36419.0,0.0,2021-06-29,2021-07-31,0.0,25.9,100.0,100.0,False,{}
+dnit-condicoes-pavimento-julho-2022.csv,csv,2658,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-julho-2023.csv,csv,4981,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-julho-2024.xlsx,ICM - Levantamentos PAV,80403,ok,80403.0,0.0,2024-06-28,2024-07-31,0.0,13.99,100.0,100.0,True,{}
+dnit-condicoes-pavimento-julho-2024.xlsx,ICM - Levantamentos,6050,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-julho-2025.xlsx,ICM - Levantamentos,87163,ok,87163.0,0.0,2025-07-01,2025-07-31,0.0,12.57,100.0,100.0,True,{}
+dnit-condicoes-pavimento-julho-2026.csv,csv,213039,ok,213039.0,0.0,2024-02-25,2026-08-05,0.0,14.75,100.0,100.0,True,"{'Pavimentada': 213027, 'Não pavimentada': 12}"
+dnit-condicoes-pavimento-junho-2021.csv,csv,33040,ok,33040.0,0.0,2021-06-02,2021-07-05,0.0,25.91,100.0,100.0,False,{}
+dnit-condicoes-pavimento-junho-2022.csv,csv,3536,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-junho-2023.csv,csv,4994,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-junho-2024.xlsx,ICM 06_2024_PAV,70318,ok,70318.0,0.0,2024-06-01,2024-07-01,0.0,13.11,100.0,100.0,True,{}
+dnit-condicoes-pavimento-junho-2024.xlsx,ICM 06_2024 N_PAV,5304,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-junho-2025.xlsx,ICM - Levantamentos,86336,ok,86336.0,0.0,2025-06-02,2025-06-30,0.0,12.42,100.0,100.0,True,{}
+dnit-condicoes-pavimento-junho-2026.csv,csv,209900,ok,209900.0,0.0,2024-02-25,2026-07-06,0.0,14.8,100.0,100.0,True,"{'Pavimentada': 209888, 'Não pavimentada': 12}"
+dnit-condicoes-pavimento-maio-2022.csv,csv,45172,ok,45172.0,0.0,2022-04-28,2022-06-01,0.0,30.35,100.0,100.0,False,{}
+dnit-condicoes-pavimento-maio-2023.csv,csv,4995,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-maio-2024.xlsx,ICM - PAV,74755,ok,74753.0,2.0,2024-05-02,2024-06-04,0.0,15.83,100.0,100.0,False,{}
+dnit-condicoes-pavimento-maio-2024.xlsx,ICM - Npav,5792,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-maio-2025.xlsx,ICM - Levantamentos,87681,ok,87681.0,0.0,2025-05-01,2025-05-31,0.0,13.16,100.0,100.0,True,{}
+dnit-condicoes-pavimento-maio-2026.csv,csv,209204,ok,209204.0,0.0,2024-02-25,2026-06-04,0.0,14.95,100.0,100.0,True,"{'Pavimentada': 209192, 'Não pavimentada': 12}"
+dnit-condicoes-pavimento-marco-2021.csv,csv,33902,ok,33902.0,0.0,2021-03-01,2021-03-31,0.0,28.95,100.0,100.0,False,{}
+dnit-condicoes-pavimento-marco-2022.csv,csv,45935,ok,45935.0,0.0,2022-03-02,2022-03-31,0.0,29.98,100.0,100.0,False,{}
+dnit-condicoes-pavimento-marco-2023.csv,csv,3611,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-marco-2024.xlsx,ICM - Levantamentos PAV,67905,ok,67903.0,2.0,2024-03-01,2024-04-02,0.0,17.63,100.0,100.0,False,{}
+dnit-condicoes-pavimento-marco-2024.xlsx,ICM - Levantamentos NPAV,5525,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-marco-2025.xlsx,ICM - Levantamentos,92857,ok,92857.0,0.0,2025-03-03,2025-03-31,0.0,11.37,100.0,100.0,True,{}
+dnit-condicoes-pavimento-marco-2026.csv,csv,115647,ok,115647.0,0.0,2025-04-01,2026-04-09,0.0,15.49,100.0,100.0,True,"{'Pavimentada': 115637, 'Não pavimentada': 10}"
+dnit-condicoes-pavimento-novembro-2021.csv,csv,35758,ok,35758.0,0.0,2021-11-03,2021-12-07,0.0,27.27,100.0,100.0,False,{}
+dnit-condicoes-pavimento-novembro-2022.csv,csv,3357,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-novembro-2023.xlsx,ICM - Levantamentos PAV,30897,ok,30897.0,0.0,2023-11-01,2023-11-30,0.0,13.59,100.0,100.0,True,{}
+dnit-condicoes-pavimento-novembro-2023.xlsx,ICM - Levantamentos NPAV,793,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-novembro-2024.xlsx,ICM - Levantamentos PAV,83746,ok,83744.0,2.0,2024-11-01,2024-11-30,0.0,12.5,100.0,100.0,False,{}
+dnit-condicoes-pavimento-novembro-2024.xlsx,ICM - Levantamentos NPAV,5671,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-novembro-2025.xlsx,Pavimentada,103565,ok,103565.0,0.0,2025-04-01,2025-12-28,0.0,13.92,100.0,100.0,True,{'Pavimentada': 103565}
+dnit-condicoes-pavimento-novembro-2025.xlsx,Não Pavimentada,7893,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-outubro-2021.csv,csv,40751,ok,40751.0,0.0,2021-10-04,2021-11-03,0.0,26.22,100.0,100.0,False,{}
+dnit-condicoes-pavimento-outubro-2022.csv,csv,39786,ok,39786.0,0.0,2022-10-03,2022-11-03,0.0,29.14,100.0,100.0,False,{}
+dnit-condicoes-pavimento-outubro-2023.csv,csv,5221,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-outubro-2024.xlsx,ICM - Levantamentos PAV,85619,ok,85619.0,0.0,2024-10-01,2024-10-31,0.0,12.59,100.0,100.0,True,{}
+dnit-condicoes-pavimento-outubro-2024.xlsx,ICM - Levantamentos,5950,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-outubro-2025.csv,csv,97230,ok,97230.0,0.0,2025-03-25,2025-11-11,0.0,13.19,100.0,100.0,True,{'1': 97230}
+dnit-condicoes-pavimento-outubro-2026.csv,csv,90113,ok,90113.0,0.0,2026-10-01,2026-10-31,0.0,15.52,90.0,100.0,True,{'Pavimentada': 90113}
+dnit-condicoes-pavimento-setembro-2021.csv,csv,2034,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-setembro-2022.csv,csv,38672,ok,38672.0,0.0,2022-08-20,2022-10-04,0.0,28.86,100.0,100.0,False,{}
+dnit-condicoes-pavimento-setembro-2023.csv,csv,64005,ok,36246.0,27759.0,2023-09-04,2023-09-30,0.0,23.65,100.0,100.0,False,{}
+dnit-condicoes-pavimento-setembro-2024.xlsx,ICM - Levantamentos PAV,80203,ok,80203.0,0.0,2024-09-02,2024-09-30,0.0,11.41,100.0,100.0,True,{}
+dnit-condicoes-pavimento-setembro-2024.xlsx,ICM - Levantamentos NPAV,5594,excluído: sem IP (não pavimentada/ICMNP),,,,,,,,,,
+dnit-condicoes-pavimento-setembro-2025.csv,csv,97230,ok,97230.0,0.0,2025-03-25,2025-09-19,0.0,13.19,100.0,100.0,True,{'1': 97230}
+dnit-condicoes-pavimento-setembro-2026.csv,csv,96029,ok,96029.0,0.0,2026-09-01,2026-09-30,0.0,14.17,100.0,100.0,True,{'Pavimentada': 96029}

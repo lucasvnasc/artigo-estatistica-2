@@ -1,0 +1,8 @@
+pandas==2.2.3
+numpy==2.2.3
+openpyxl
+python-calamine
+scipy
+statsmodels
+matplotlib
+streamlit

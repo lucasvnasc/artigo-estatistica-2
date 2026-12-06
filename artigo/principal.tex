@@ -1,0 +1,157 @@
+\input{config/documento}
+
+% ----------------------------------------------------------
+% Metadados do trabalho
+% ----------------------------------------------------------
+\titulo{Condição do pavimento e mortes por acidente nas rodovias federais brasileiras}
+\autor{
+Ana Luisa Araujo de Oliveira\\
+Daiene Rodrigues da Silva\\
+Lucas Vieira do Nascimento\\}
+\newcommand\disciplina{Estatística Econômica II}
+\newcommand\professor{Gabriel Antony Leal de Miranda}
+
+% ----------------------------------------------------------
+% Início do documento
+% ----------------------------------------------------------
+\begin{document}
+
+\input{config/pretextual}
+
+\textual
+\parindentABNT
+
+% ==========================================================
+% 1. CONSIDERAÇÕES INICIAIS
+% ==========================================================
+
+\chapter{Considerações iniciais}
+
+Reduzir as mortes no trânsito é um objetivo do Plano Nacional de Redução de Mortes e Lesões no Trânsito (Pnatrans) \cite{Contran2023Pnatrans}. Nas rodovias federais, a Polícia Rodoviária Federal (PRF) registrou 6.043 mortes em 72.529 acidentes em 2025, o equivalente a 8,33 mortes por 100 ocorrências. Entre 2022 e 2025, esse indicador nacional oscilou entre 8,30 e 8,42. Em 2025, porém, alcançou 11,93 mortes por 100 acidentes em pistas simples e 5,21 em pistas duplas. Essa diferença descritiva mostra por que características da via, como o tipo de pista, são relevantes ao examinar a relação entre o pavimento e a gravidade das ocorrências \cite{PRF2026Anuario}.
+
+Nesse sentido, na nota técnica \textit{Manutenção das rodovias e segurança viária}, o Ministério dos Transportes investigou a relação entre a condição do pavimento e duas contagens anuais, a de acidentes e a de vítimas, que inclui mortos e feridos. A análise utilizou 767 observações de rodovias federais sob administração do Departamento Nacional de Infraestrutura de Transportes (DNIT), organizadas por rodovia, unidade da federação e ano, de 2022 a 2025. A condição do pavimento foi medida pelo Índice de Pavimentação (IP), que sintetiza a ocorrência de buracos, remendos e trincas. Quanto menor o IP, melhor a condição do pavimento. Para estimar as associações, a nota utilizou uma regressão binomial negativa em painel e permitiu que a relação entre o IP e cada contagem variasse com o volume de tráfego \cite{Brasil2026Pavimento}.
+
+Na estimativa agregada da nota técnica, uma redução de 1\% no IP esteve associada a uma diminuição esperada de 0,0473\% no número de acidentes e de 0,0589\% no número de vítimas. A nota também indicou que a direção dessas associações podia se inverter em rodovias de menor fluxo \cite{Brasil2026Pavimento}. Como a queda esperada de vítimas foi proporcionalmente maior que a de acidentes na estimativa agregada, os dois valores sugerem uma redução de cerca de 0,012\% na razão de vítimas por 100 acidentes. Essa variação é uma aproximação calculada a partir das estimativas publicadas.
+
+No entanto, como a contagem de vítimas feita pela nota do Ministério dos Transportes reúne mortos e feridos, a redução sugerida para o total de vítimas por acidente pode refletir sobretudo a diminuição do número de feridos. A pergunta deste trabalho, portanto, é se, entre os acidentes registrados nas rodovias federais, um pavimento em pior condição está associado a mais mortes por 100 ocorrências. O indicador é calculado dividindo o total de mortes pelo total de acidentes e multiplicando o resultado por 100. Ele expressa a gravidade fatal das ocorrências registradas e contabiliza todas as mortes, inclusive quando há mais de uma no mesmo acidente.
+
+Para investigar essa associação, serão combinados os levantamentos do DNIT sobre o pavimento e os registros de acidentes e mortes da PRF. Cada unidade de análise corresponderá a uma rodovia em uma unidade da federação, com os dados de pavimento e de acidentes alinhados aos mesmos quilômetros e a períodos compatíveis. A análise também considerará o tipo de pista e a localização urbana ou rural das ocorrências.
+
+\section{Objetivo}
+
+Estimar a associação entre o Índice de Pavimentação e o número de mortes por 100 acidentes registrados nas rodovias federais brasileiras, considerando o tipo de pista e a localização urbana ou rural das ocorrências.
+
+% ==========================================================
+% 2. REFERENCIAL TEÓRICO
+% ==========================================================
+
+\chapter{Referencial teórico}
+\label{cap:referencial}
+
+A justificativa usual para o investimento em manutenção rodoviária supõe que vias em melhor estado são mais seguras. Essa suposição, embora intuitiva, combina duas afirmações que não são equivalentes: a de que um pavimento bem conservado reduz o número de acidentes e a de que ele reduz as consequências dos acidentes que continuam ocorrendo. Este capítulo examina o que a teoria e as pesquisas anteriores indicam sobre cada uma delas e como essa discussão orienta a investigação proposta.
+
+\section{Frequência e gravidade dos acidentes}
+
+A segurança de uma via pode ser descrita por duas dimensões. A frequência corresponde ao número de acidentes em um trecho e período, geralmente relativizado por uma medida de exposição, como o volume de tráfego. A gravidade expressa as consequências de cada acidente já ocorrido e pode ser medida pela proporção de acidentes com vítimas fatais ou pelo número de mortes por 100 acidentes \cite{BarrosoJunior2019Letalidade,Franceschi2022Severity}. As duas dimensões não precisam variar no mesmo sentido. Ao estudar curvas da BR-116 no Rio Grande do Sul, \citeonline{Andriola2019Curvas} estimaram modelos separados para cada uma e verificaram que o aumento da declividade e da superelevação elevou a frequência de acidentes e reduziu a sua severidade. Um atributo da via pode, portanto, tornar os acidentes mais numerosos e, ao mesmo tempo, menos graves.
+
+A distinção tem também peso econômico. Os custos sociais dos acidentes, que incluem perda de produção, despesas médico-hospitalares, danos materiais e custos institucionais, concentram-se nas ocorrências com mortos e feridos graves. Segundo o estudo do Ipea em parceria com a PRF, os acidentes nas rodovias federais custaram cerca de R\$ 12,3 bilhões em 2014, e o custo médio de um acidente com morte foi aproximadamente nove vezes o de um acidente médio \cite{IPEA2015Custos}. A atualização posterior do Ipea estimou em cerca de R\$ 50 bilhões anuais a perda da sociedade brasileira com acidentes de trânsito \cite{Carvalho2020TD2565}. Uma política de manutenção que reduzisse o número de acidentes, mas não a sua letalidade, entregaria, portanto, apenas parte do benefício esperado.
+
+A nota técnica do Ministério dos Transportes, discutida nas considerações iniciais, trata da primeira dimensão, ao relacionar o IP às contagens anuais de acidentes e de vítimas \cite{Brasil2026Pavimento}. A pergunta deste trabalho refere-se à segunda. Para respondê-la, é necessário entender, antes, como a condição do pavimento é medida e por quais mecanismos ela poderia afetar a gravidade dos acidentes.
+
+\section{A condição do pavimento e sua mensuração}
+
+A condição do pavimento descreve o grau de deterioração da superfície de rolamento. Na literatura internacional, ela costuma ser medida por indicadores como o Índice Internacional de Irregularidade (IRI), a profundidade das trilhas de roda, o índice de trincamento e índices compostos, como o \textit{Pavement Condition Index} (PCI) \cite{Mamlouk2018IRI,Lebaku2026Pavement}. Cada indicador capta um aspecto da superfície: o IRI mede a irregularidade longitudinal percebida pelo condutor como desconforto, enquanto o trincamento e as panelas expressam a deterioração estrutural.
+
+Nas rodovias federais sob administração do DNIT, a condição da via é acompanhada pelo Índice de Condição da Manutenção (ICM), obtido por levantamento visual contínuo. O ICM combina o IP, apresentado nas considerações iniciais, com peso de 70\%, e o Índice de Conservação (IC), com peso de 30\%, que reúne roçada, drenagem e sinalização horizontal e vertical. Em ambos os índices, valores maiores indicam pior condição, e a classificação oficial considera a condição boa quando o índice é inferior a 30, regular entre 30 e 50, ruim entre 50 e 70 e péssima a partir de 70 \cite{DNIT2022ICM}. Por medir diretamente os defeitos da superfície, o IP é o componente mais próximo da manutenção do pavimento; por isso foi a variável adotada pela nota técnica \cite{Brasil2026Pavimento} e é também a variável explicativa deste trabalho.
+
+O IP, contudo, não mede tudo o que importa para a segurança. \citeonline{Pereira2012Aderencia} mostram que a macrotextura e o atrito, decisivos para a frenagem e para o controle do veículo em pista molhada, podem estar abaixo dos valores mínimos recomendados pelo DNIT mesmo em superfícies sem defeitos visíveis. Um trecho classificado como bom pelo IP não é, necessariamente, um trecho de boa aderência. Essa limitação deve ser considerada ao interpretar qualquer associação entre o índice e os acidentes.
+
+\section{O pavimento deteriorado como fator de risco}
+
+O mecanismo mais direto pelo qual o pavimento afetaria a segurança é físico. Panelas, trincas, remendos mal executados e irregularidades reduzem a aderência e a estabilidade do veículo, provocam manobras evasivas e frenagens bruscas e favorecem a perda de controle e a aquaplanagem \cite{Mkwata2022Review,Sadeghi2024Review}. Na revisão de \citeonline{Mkwata2022Review}, a condição da superfície aparece como fator de risco relevante, tanto pela perda de controle quanto pela distração que os defeitos impõem ao condutor. Se esse fosse o único canal, pavimentos em pior estado produziriam mais acidentes e, provavelmente, acidentes mais graves, sobretudo quando o defeito provoca saída de pista ou invasão da faixa contrária.
+
+A evidência sobre a frequência dos acidentes é, em grande medida, compatível com esse mecanismo. \citeonline{LiHuang2014Safety} vincularam os registros de acidentes ao sistema de gerência de pavimentos do Texas em 2008 e 2009 e verificaram que condições muito boas coincidem com taxas de acidentes muito menores do que condições muito ruins. \citeonline{Chen2017Surface}, com 1.524 segmentos de rodovias rurais, concluíram que a irregularidade tem efeito não desprezível sobre a segurança, com magnitude e direção que variam entre segmentos. Mais recentemente, \citeonline{Lebaku2026Pavement} combinaram os acidentes de 2022 do estado de Iowa com o inventário de pavimentos e verificaram, por análise de variância e outros métodos, que as taxas de acidentes crescem com o IRI e diminuem com o PCI.
+
+Essa relação, porém, não parece ser linear. \citeonline{Mamlouk2018IRI}, ao estudarem rodovias do Arizona, da Carolina do Norte e de Maryland, não observaram aumento substancial da taxa de acidentes até um IRI de cerca de 210 polegadas por milha ou uma trilha de roda de 0,4 polegada. O efeito do pavimento se concentraria, assim, nas condições mais deterioradas. Esse resultado sugere que a comparação entre as classes de condição do DNIT pode revelar diferenças que uma medida de associação linear com o IP não captaria.
+
+\section{A adaptação do comportamento e o papel da velocidade}
+
+O mecanismo físico supõe que o condutor se comporta da mesma forma em qualquer pavimento. A Economia oferece uma razão para duvidar disso. \citeonline{Peltzman1975Safety} argumentou que os dispositivos obrigatórios de segurança nos automóveis induziram os motoristas a dirigir de forma mais arriscada, compensando parte dos ganhos esperados. Em termos econômicos, o condutor escolhe a velocidade ponderando o benefício do menor tempo de viagem e o custo esperado de um acidente. Uma via mais confortável reduz o custo percebido da velocidade e desloca essa escolha para cima. Na Psicologia do trânsito, a teoria da homeostase do risco, de \citeonline{Wilde1982Risk}, vai além e propõe que os condutores mantêm um nível-alvo de risco aceito, de modo que melhorias de engenharia que não alterem esse nível tendem a ser neutralizadas pelo comportamento. A teoria é controversa e não deve ser tomada como regularidade estabelecida, mas oferece uma hipótese plausível para o caso do pavimento.
+
+A importância dessa adaptação para a pergunta deste trabalho está no vínculo entre velocidade e letalidade. A revisão de \citeonline{Aarts2006Speed} mostra que o risco de acidente cresce com a velocidade praticada, e de forma mais acentuada em velocidades mais altas. O modelo de potência de Nilsson, avaliado por \citeonline{Cameron2010Power}, relaciona variações na velocidade média a variações mais que proporcionais no número de feridos graves e de mortos. Se um pavimento em boa condição estimula velocidades maiores, os acidentes nele ocorridos tenderiam a ser mais letais, ainda que pudessem ser menos numerosos. Um pavimento muito deteriorado, ao contrário, forçaria a redução da velocidade e diminuiria a energia dos impactos. Para a gravidade, o mecanismo comportamental prevê, portanto, o sinal oposto ao do mecanismo físico.
+
+Indícios dessa adaptação aparecem nos estudos brasileiros sobre frequência. Com dados em painel por unidade da federação, \citeonline{Silva2015Malha} rejeitaram a hipótese de que uma malha de melhor qualidade reduz o número de acidentes e atribuíram o resultado à menor atenção, à maior velocidade e ao maior fluxo nas rodovias em bom estado. Em uma comparação descritiva antes e depois de intervenções no pavimento em três rodovias federais entre 2018 e 2021, \citeonline{Dias2022Pavimento} observaram aumento do número de acidentes na maior parte dos casos, acompanhado de queda na participação das causas ligadas à via. Mesmo a nota técnica do Ministério dos Transportes, que encontrou redução média de acidentes e vítimas com a melhoria do IP, identificou a inversão desse sinal em rodovias de baixo fluxo e a interpretou como compensação de risco \cite{Brasil2026Pavimento}.
+
+\section{O que mostram os estudos sobre gravidade}
+
+Com dois mecanismos que apontam em direções opostas, a questão passa a ser empírica, e a evidência sobre a gravidade reflete essa tensão. \citeonline{Li2013Severity} vincularam os dados de acidentes e de pavimentos do Texas e, após uma triagem por testes qui-quadrado, estimaram modelos de gravidade. Pavimentos em condição ruim estiveram associados a acidentes proporcionalmente mais graves, como prevê o mecanismo físico, mas pavimentos em condição muito ruim estiveram associados a acidentes menos graves, e pavimentos em condição muito boa apresentaram gravidade relativamente elevada, como prevê o mecanismo comportamental. Os efeitos foram estatisticamente significativos, porém pequenos.
+
+Outros estudos encontram com mais nitidez o padrão comportamental. Em curvas horizontais de rodovias de pista simples do Texas, \citeonline{Buddhavarapu2013Curve} verificaram que a probabilidade de um acidente ser fatal é sensível aos índices de condição do pavimento e que os trechos de rolamento mais liso se mostraram mais vulneráveis a acidentes graves. \citeonline{Levinson2018Pavement}, com 190.918 acidentes ocorridos em Minnesota entre 2003 e 2014, encontraram que a boa qualidade do pavimento se associou a menos acidentes em diversas condições, mas que, em curvas, pavimentos melhores estiveram associados a mais acidentes fatais. Os autores sugerem que o pavimento ruim em curvas aumenta a atenção do condutor.
+
+Há ainda resultados que dependem do contexto ou que não identificam efeito. \citeonline{Lee2015Surface} verificaram que o pavimento em condição ruim reduziu a gravidade dos acidentes com um único veículo em vias de baixa velocidade, mas a elevou em vias de alta velocidade e nos acidentes com múltiplos veículos. \citeonline{Lebaku2026Pavement}, por sua vez, concluíram que o IRI e o PCI tiveram impacto mínimo sobre a gravidade, embora estivessem associados à frequência. A revisão de \citeonline{Sadeghi2024Review} sintetiza essa divergência e acrescenta que chuva e período noturno modificam o efeito da superfície.
+
+No Brasil, o resultado mais próximo da pergunta deste trabalho vem de um estudo da \citeonline{CNT2018Acidentes}, que cruzou a classificação do pavimento da Pesquisa CNT de Rodovias de 2017 com os acidentes com vítimas registrados pela PRF. O índice foi de 11,2 mortes por 100 acidentes em trechos com pavimento ótimo e de 7,7 em trechos com pavimento péssimo, padrão atribuído à maior velocidade nas vias em bom estado. O mesmo estudo indica que a sinalização modifica fortemente essa relação: com pavimento ótimo, o índice variou de 8,4, quando a sinalização também era ótima, a 18,9, quando era péssima. Trata-se, no entanto, de uma análise descritiva, sem testes de hipóteses, baseada na escala de condição da CNT e não no IP do DNIT. O Quadro~\ref{qua:sintese} resume os estudos discutidos até aqui.
+
+\begin{quadro}[htbp]
+\caption{Síntese dos principais estudos sobre condição do pavimento e segurança viária}
+\label{qua:sintese}
+\centering
+\footnotesize
+\begin{tabular}{|p{2.6cm}|p{3.4cm}|p{3.3cm}|p{5.6cm}|}
+\hline
+\textbf{Estudo} & \textbf{Contexto e dados} & \textbf{Desfecho e método} & \textbf{Principal resultado} \\
+\hline
+\citeonline{LiHuang2014Safety} & Texas (EUA), 2008--2009 & Taxa de acidentes; correlação & Condição muito boa associada a taxas muito menores que a muito ruim \\
+\hline
+\citeonline{Mamlouk2018IRI} & Três estados dos EUA & Taxa por exposição; regressão sigmoide & Aumento substancial só acima de limiares de IRI e trilha de roda \\
+\hline
+\citeonline{Lebaku2026Pavement} & Iowa (EUA), 2022 & Frequência e gravidade; ANOVA, Tukey e modelos de contagem & IRI e PCI associados à frequência, com impacto mínimo sobre a gravidade \\
+\hline
+\citeonline{Brasil2026Pavimento} & Rodovias federais, 2022--2025 & Acidentes e vítimas; binomial negativa em painel & Melhoria do IP reduz acidentes e vítimas na média; sinal inverso em baixo fluxo \\
+\hline
+\citeonline{Silva2015Malha} & Unidades da federação & Número de acidentes; dados em painel & Malha melhor não reduz acidentes \\
+\hline
+\citeonline{Li2013Severity} & Texas (EUA), 2008--2009 & Gravidade; qui-quadrado e modelos de gravidade & Relação não monotônica: ruim mais grave, muito ruim menos grave, muito boa relativamente grave \\
+\hline
+\citeonline{Buddhavarapu2013Curve} & Curvas em pista simples, Texas (EUA) & Gravidade; modelos de lesão & Rolamento mais liso associado a acidentes mais graves \\
+\hline
+\citeonline{Levinson2018Pavement} & Minnesota (EUA), 2003--2014 & Contagens por gravidade; binomial negativa & Pavimento melhor em curvas associado a mais acidentes fatais \\
+\hline
+\citeonline{Lee2015Surface} & EUA & Gravidade; logit ordenado bayesiano & Sinal depende da velocidade da via e do tipo de acidente \\
+\hline
+\citeonline{CNT2018Acidentes} & Rodovias federais, 2017 & Mortes por 100 acidentes; tabulação cruzada & 11,2 em pavimento ótimo contra 7,7 em péssimo \\
+\hline
+\citeonline{Franceschi2022Severity} & PRF, 2017--2019 & Gravidade; logit multinomial & Pista simples e condições de maior velocidade associadas a maior gravidade \\
+\hline
+\citeonline{CostaJunior2022Risco} & PRF, 2017--2019 & Acidente com morte; regressão logística & Causa ``via'' com menor chance de morte; pista simples com o dobro \\
+\hline
+\end{tabular}
+\legend{Fonte: Elaboração própria com base nos estudos citados.}
+\end{quadro}
+
+Esse conjunto de resultados tem uma consequência direta para o desenho deste trabalho. A pergunta foi formulada na direção sugerida pelo mecanismo físico, isto é, se um pavimento em pior condição está associado a mais mortes por 100 acidentes. Como a literatura admite os dois sinais, e como a evidência brasileira disponível aponta no sentido oposto, a hipótese nula de que a letalidade é igual entre as classes de condição do pavimento será confrontada com uma alternativa bilateral. Desse modo, um eventual resultado de maior letalidade em pavimentos em boa condição também poderá ser identificado e interpretado à luz do mecanismo comportamental. Além disso, a evidência de limiares \cite{Mamlouk2018IRI} e de relações não monotônicas \cite{Li2013Severity} recomenda analisar o IP tanto em sua forma contínua quanto agrupado nas classes oficiais do DNIT.
+
+\section{O contexto da via e a letalidade nas rodovias federais}
+
+Os estudos sobre gravidade indicam que o efeito do pavimento depende das condições em que o condutor trafega, o que remete ao papel do volume de tráfego e das características da via. Com dados horários de Londres, \citeonline{Dickerson2000Flows} mostraram que a relação entre acidentes e fluxo de veículos não é linear e varia entre classes de via: a externalidade do acidente é próxima de zero em fluxos baixos e moderados e cresce substancialmente em fluxos elevados. \citeonline{Wang2013Traffic} sintetizam que velocidade, densidade e congestionamento afetam a segurança por canais de engenharia e de comportamento. Em vias de alto fluxo, a própria densidade de veículos restringe a velocidade praticada e limitaria a compensação de risco, ao passo que, em vias de baixo fluxo, um pavimento em boa condição permite velocidades elevadas. É essa a lógica por trás da inversão de sinal encontrada pela nota técnica nas rodovias de menor fluxo \cite{Brasil2026Pavimento}.
+
+Entre as características da via, o tipo de pista e a localização urbana ou rural aparecem como determinantes recorrentes da letalidade nas rodovias federais brasileiras. \citeonline{BarrosoJunior2019Letalidade} estimaram uma regressão logística para as vítimas de 2016 registradas pela PRF e encontraram maior chance de morte, entre outros fatores, em áreas rurais, de madrugada e em curvas e retas em comparação com cruzamentos. \citeonline{Franceschi2022Severity} analisaram cerca de 172,8 mil acidentes entre 2017 e 2019 e mostraram, em tabelas de contingência, que a proporção de acidentes fatais foi de 8,8\% nas pistas simples e de 4,2\% nas pistas duplas, contraste semelhante ao observado em 2025, de 11,93 e 5,21 mortes por 100 acidentes, respectivamente \cite{PRF2026Anuario}. Com 184.635 acidentes do mesmo período, \citeonline{CostaJunior2022Risco} verificaram que as pistas simples apresentaram aproximadamente o dobro da chance de morte e as áreas urbanas, cerca da metade. \citeonline{Carmo2019Urbanas} constataram, ainda, que a maior parte dos trechos urbanos de rodovias federais da Região Sul estava classificada em boa condição, embora vários deles concentrassem elevado número de vítimas.
+
+Esses estudos também oferecem um indício indireto sobre o pavimento. Nas tabelas de \citeonline{Franceschi2022Severity}, 4,8\% dos acidentes atribuídos a causas viário-ambientais foram fatais, contra 7,1\% dos atribuídos a causas humanas. No modelo de \citeonline{CostaJunior2022Risco}, os acidentes cuja causa foi atribuída à via, categoria que inclui defeitos na pista, tiveram chance de morte cerca de 18\% menor que a categoria de referência. Como a causa é registrada pelo policial e está sujeita a erro, esses resultados não substituem uma medida física do pavimento, mas são coerentes com o padrão descrito pela CNT.
+
+Daí decorrem as escolhas de comparação deste trabalho. Se as rodovias com pavimento em melhor condição forem, por exemplo, predominantemente de pista simples e rurais, uma diferença de letalidade entre as classes do IP poderia refletir essas características, e não o pavimento. Por isso, o tipo de pista e a localização urbana ou rural, já incorporados ao objetivo, serão considerados nas comparações. A agregação por rodovia e unidade da federação, semelhante à adotada pela nota técnica, permite relacionar o IP médio de cada unidade à sua letalidade, desde que os dados de pavimento e de acidentes se refiram aos mesmos quilômetros e a períodos compatíveis. O volume de tráfego, que a literatura aponta como moderador \cite{Dickerson2000Flows,Levinson2018Pavement}, não está disponível na base deste trabalho, e sua ausência será tratada como limitação.
+
+\section{Lacuna e contribuição do trabalho}
+
+A literatura revisada permite situar a contribuição deste trabalho. Até onde foi possível verificar, não há estudos brasileiros revisados por pares que relacionem o IP medido pelo DNIT à letalidade dos acidentes registrados pela PRF com testes estatísticos formais. O estudo da \citeonline{CNT2018Acidentes} aponta na direção do mecanismo comportamental, mas é descritivo e usa outra escala de condição; os estudos sobre letalidade com dados da PRF não dispõem de medida física do pavimento; e a nota técnica do Ministério dos Transportes trata da frequência de acidentes e do total de vítimas, sem isolar as mortes.
+
+A mesma literatura indica caminhos metodológicos compatíveis com a inferência estatística básica. Vários dos estudos revisados empregam tabelas de contingência e testes qui-quadrado \cite{Li2013Severity,Franceschi2022Severity}, análise de variância com comparações múltiplas \cite{Lebaku2026Pavement} e análise de correlação \cite{LiHuang2014Safety}. Esses procedimentos, ao lado dos intervalos de confiança para proporções e da regressão por mínimos quadrados, serão os instrumentos deste trabalho. Por fim, como o pavimento não é atribuído aleatoriamente às rodovias e como velocidade, fluxo e sinalização podem confundir a relação \cite{Wang2013Traffic,CNT2018Acidentes}, os resultados serão interpretados como associações, e não como efeitos causais. Ao examinar a gravidade fatal das ocorrências com dados oficiais de pavimento, o trabalho complementa a evidência disponível sobre os benefícios da manutenção rodoviária.
+
+% ==========================================================
+% REFERÊNCIAS
+% ==========================================================
+
+\postextual
+\bibliography{referencias}
+
+\end{document}
