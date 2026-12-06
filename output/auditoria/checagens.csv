@@ -1,0 +1,55 @@
+secao,item,obtido,esperado,tol,resultado
+DNIT,arquivos,70.0,70.0,0.0,PASS
+DNIT,abas com IP,56.0,56.0,0.0,PASS
+DNIT,abas excluídas,32.0,32.0,0.0,PASS
+DNIT,arquivos com IP,56.0,56.0,0.0,PASS
+DNIT,IP mínimo,0.0,0.0,0.0,PASS
+DNIT,IP máximo,100.0,100.0,0.0,PASS
+DNIT,"% linhas com ICM = 0,3*IC + 0,7*IP (tol 0,51)",100.0,100.0,0.05,PASS
+PRF,sinistros 2021-01 a 2026-10,403882.0,403882.0,0.0,PASS
+PRF,ids duplicados,0.0,0.0,0.0,PASS
+PRF,ids ausentes,0.0,0.0,0.0,PASS
+PRF,fatal != (mortos > 0),0.0,0.0,0.0,PASS
+PRF,mortos negativos ou ausentes,0.0,0.0,0.0,PASS
+Cap.1,sinistros 2025,72529.0,72529.0,0.0,PASS
+Cap.1,mortes 2025,6043.0,6043.0,0.0,PASS
+Cap.1,mortes por 100 sinistros 2025,8.33,8.33,0.005,PASS
+Cap.1,mínimo 2022-2025,8.3,8.3,0.005,PASS
+Cap.1,máximo 2022-2025,8.42,8.42,0.005,PASS
+Cap.1,mortes/100 em pista simples 2025,11.93,11.93,0.005,PASS
+Cap.1,mortes/100 em pista dupla 2025,5.21,5.21,0.005,PASS
+Pareamento,pareados,185512.0,185512.0,0.0,PASS
+Pareamento,% pareados,45.9,45.9,0.05,PASS
+Pareamento,% fatais nos pareados,9.01,9.01,0.005,PASS
+Pareamento,% fatais nos não pareados,5.64,5.64,0.005,PASS
+Pareamento,mortes por 100 sinistros nos pareados,10.59,10.59,0.005,PASS
+Pareamento,A. n,72439.0,72439.0,0.0,PASS
+Pareamento,A. %,17.9,17.9,0.05,PASS
+Pareamento,B. n,86210.0,86210.0,0.0,PASS
+Pareamento,B. %,21.3,21.3,0.05,PASS
+Pareamento,C. n,33620.0,33620.0,0.0,PASS
+Pareamento,C. %,8.3,8.3,0.05,PASS
+Pareamento,D. n,26101.0,26101.0,0.0,PASS
+Pareamento,D. %,6.5,6.5,0.05,PASS
+Pareamento,soma das situações = total,403882.0,403882.0,0.0,PASS
+Pareamento,% mesmo sentido (pareados),49.4,49.4,0.05,PASS
+Pareamento,defasagem mediana (dias),30.0,30.0,0.0,PASS
+Pareamento,defasagem p90 (dias),188.0,188.0,0.0,PASS
+Pareamento,defasagem máxima (dias),365.0,365.0,0.0,PASS
+Pareamento,defasagem mínima >= 1 (avaliação estritamente anterior),1.0,1.0,0.0,PASS
+Pareamento,pareados sem IP,0.0,0.0,0.0,PASS
+Pareamento,IP fora de 0-100 nos pareados,0.0,0.0,0.0,PASS
+Pareamento,faixa_ip diverge da recomputada pelos limites da Res. 5/2022,0.0,0.0,0.0,PASS
+Pareamento,faixa Bom n,127509.0,127509.0,0.0,PASS
+Pareamento,faixa Bom % fatais,9.2,9.2,0.005,PASS
+Pareamento,faixa Regular n,28389.0,28389.0,0.0,PASS
+Pareamento,faixa Regular % fatais,8.96,8.96,0.005,PASS
+Pareamento,faixa Ruim n,16723.0,16723.0,0.0,PASS
+Pareamento,faixa Ruim % fatais,8.63,8.63,0.005,PASS
+Pareamento,faixa Péssimo n,12891.0,12891.0,0.0,PASS
+Pareamento,faixa Péssimo % fatais,7.73,7.73,0.005,PASS
+Força bruta,estrato pareado: concordância (n=1000),1000.0,1000.0,0.0,PASS
+Força bruta,estrato B: concordância (n=1000),1000.0,1000.0,0.0,PASS
+Força bruta,estrato C: concordância (n=1000),1000.0,1000.0,0.0,PASS
+Força bruta,estrato D: concordância (n=1000),1000.0,1000.0,0.0,PASS
+Força bruta,estrato A: concordância (n=1000),1000.0,1000.0,0.0,PASS

@@ -1,0 +1,162 @@
+============================================================================== 
+1. DNIT: ARQUIVOS, ABAS E COBERTURA 
+==============================================================================
+arquivos: 70 | abas lidas: 88 | abas com IP: 56 | abas excluídas (ICMNP): 32
+arquivos com pelo menos uma aba de IP: 56 | arquivos SEM nenhuma aba de IP: 14
+  [PASS] arquivos: obtido 70 | esperado 70
+  [PASS] abas com IP: obtido 56 | esperado 56
+  [PASS] abas excluídas: obtido 32 | esperado 32
+  [PASS] arquivos com IP: obtido 56 | esperado 56
+
+Leitura: '56 com IP' vale para abas E para arquivos; '32 só ICMNP' são ABAS (14 arquivos inteiros sem IP + 18 abas
+não pavimentadas em arquivos que também têm aba de IP). 56 + 32 = 88 abas, 70 arquivos.
+
+Arquivos sem nenhuma aba de IP:
+   abril-2022.csv
+   abril-2023.csv
+   agosto-2023.csv
+   fevereiro-2023.csv
+   janeiro-2023.csv
+   julho-2022.csv
+   julho-2023.csv
+   junho-2022.csv
+   junho-2023.csv
+   maio-2023.csv
+   marco-2023.csv
+   novembro-2022.csv
+   outubro-2023.csv
+   setembro-2021.csv
+
+registros consolidados: 3,228,661 | período: 2020-11-04 a 2026-10-31
+meses de 2021-01 a 2026-10 com menos de 1.000 registros de IP: 15
+   2021-05, 2021-09, 2022-04, 2022-06, 2022-07, 2022-11, 2023-01, 2023-02, 2023-03, 2023-04, 2023-05, 2023-06, 2023-07, 2023-08, 2023-10
+  [PASS] IP mínimo: obtido 0.0 | esperado 0.0
+  [PASS] IP máximo: obtido 100.0 | esperado 100.0
+  [PASS] % linhas com ICM = 0,3*IC + 0,7*IP (tol 0,51): obtido 100.0 | esperado 100.0 (tol 0.05)
+
+intervalo entre avaliações consecutivas do mesmo segmento (dias, n = 3,046,867):
+  p10 21 | p25 28 | mediana 35 | p75 62 | p90 91 | p99 308
+  % com intervalo > 365 dias: 0.8%
+
+============================================================================== 
+2. PRF: SINISTROS, DESFECHO E NÚMEROS DO CAP. 1 
+==============================================================================
+  [PASS] sinistros 2021-01 a 2026-10: obtido 403882 | esperado 403882
+  (data/raw/prf ausente: conferência com os CSV brutos pulada)
+período: 2021-01-01 a 2026-10-31
+  [PASS] ids duplicados: obtido 0 | esperado 0
+  [PASS] ids ausentes: obtido 0 | esperado 0
+  [PASS] fatal != (mortos > 0): obtido 0 | esperado 0
+
+fatal x classificacao_acidente:
+classificacao_acidente  (ausente)  Com Vítimas Fatais  Com Vítimas Feridas  Sem Vítimas
+fatal                                                                                  
+0                               4                   0               308274        66584
+1                               2               29018                    0            0
+
+sinistros em que 'fatal' (mortos>0) difere da classificação: 2
+      id       data uf  br  mortos classificacao_acidente
+652519.0 2025-01-01 CE 116       1                    NaN
+742921.0 2026-01-01 TO 153       1                    NaN
+  [PASS] mortos negativos ou ausentes: obtido 0 | esperado 0
+  [PASS] sinistros 2025: obtido 72529 | esperado 72529
+  [PASS] mortes 2025: obtido 6043 | esperado 6043
+  [PASS] mortes por 100 sinistros 2025: obtido 8.33 | esperado 8.33 (tol 0.005)
+  mortes/100 por ano 2022-2025: 2022: 8.42 | 2023: 8.30 | 2024: 8.42 | 2025: 8.33
+  [PASS] mínimo 2022-2025: obtido 8.3 | esperado 8.3 (tol 0.005)
+  [PASS] máximo 2022-2025: obtido 8.42 | esperado 8.42 (tol 0.005)
+  [PASS] mortes/100 em pista simples 2025: obtido 11.93 | esperado 11.93 (tol 0.005)
+  [PASS] mortes/100 em pista dupla 2025: obtido 5.21 | esperado 5.21 (tol 0.005)
+
+============================================================================== 
+3. PAREAMENTO: NÚMEROS DA PROPOSTA 
+==============================================================================
+  [PASS] pareados: obtido 185512 | esperado 185512
+  [PASS] % pareados: obtido 45.9 | esperado 45.9 (tol 0.05)
+  [PASS] % fatais nos pareados: obtido 9.01 | esperado 9.01 (tol 0.005)
+  [PASS] % fatais nos não pareados: obtido 5.64 | esperado 5.64 (tol 0.005)
+  [PASS] mortes por 100 sinistros nos pareados: obtido 10.59 | esperado 10.59 (tol 0.005)
+  [PASS] A. n: obtido 72439 | esperado 72439
+  [PASS] A. %: obtido 17.9 | esperado 17.9 (tol 0.05)
+  [PASS] B. n: obtido 86210 | esperado 86210
+  [PASS] B. %: obtido 21.3 | esperado 21.3 (tol 0.05)
+  [PASS] C. n: obtido 33620 | esperado 33620
+  [PASS] C. %: obtido 8.3 | esperado 8.3 (tol 0.05)
+  [PASS] D. n: obtido 26101 | esperado 26101
+  [PASS] D. %: obtido 6.5 | esperado 6.5 (tol 0.05)
+  [PASS] soma das situações = total: obtido 403882 | esperado 403882
+  [PASS] % mesmo sentido (pareados): obtido 49.4 | esperado 49.4 (tol 0.05)
+  [PASS] defasagem mediana (dias): obtido 30.0 | esperado 30
+  [PASS] defasagem p90 (dias): obtido 188.0 | esperado 188
+  [PASS] defasagem máxima (dias): obtido 365.0 | esperado 365
+  [PASS] defasagem mínima >= 1 (avaliação estritamente anterior): obtido 1 | esperado 1
+  [PASS] pareados sem IP: obtido 0 | esperado 0
+  [PASS] IP fora de 0-100 nos pareados: obtido 0 | esperado 0
+  [PASS] faixa_ip diverge da recomputada pelos limites da Res. 5/2022: obtido 0 | esperado 0
+
+faixas do IP nos pareados:
+               n  fatais  mortos  pct_n  pct_fatais
+faixa_ip                                           
+Bom       127509   11727   13769   68.7        9.20
+Péssimo    12891     997    1165    6.9        7.73
+Regular    28389    2544    2992   15.3        8.96
+Ruim       16723    1444    1728    9.0        8.63
+  [PASS] faixa Bom n: obtido 127509 | esperado 127509
+  [PASS] faixa Bom % fatais: obtido 9.2 | esperado 9.2 (tol 0.005)
+  [PASS] faixa Regular n: obtido 28389 | esperado 28389
+  [PASS] faixa Regular % fatais: obtido 8.96 | esperado 8.96 (tol 0.005)
+  [PASS] faixa Ruim n: obtido 16723 | esperado 16723
+  [PASS] faixa Ruim % fatais: obtido 8.63 | esperado 8.63 (tol 0.005)
+  [PASS] faixa Péssimo n: obtido 12891 | esperado 12891
+  [PASS] faixa Péssimo % fatais: obtido 7.73 | esperado 7.73 (tol 0.005)
+
+IP nos pareados: mediana 12.5 | média 22.4 | p90 60.0
+
+defasagem (dias entre a avaliação e o sinistro) por trimestre, pareados:
+           n  mediana  pct_acima_90  pct_acima_180
+tri                                               
+2021Q1  4694     19.0           1.5            0.0
+2021Q2  4985     28.0           5.0            0.9
+2021Q3  6208     21.0           5.3            1.4
+2021Q4  6949     20.0           8.3            1.2
+2022Q1  7374     19.0           9.4            2.7
+2022Q2  7803     32.0           9.5            6.2
+2022Q3  8212     57.0          21.1            9.8
+2022Q4  7884     25.0          13.5            9.2
+2023Q1  6897     72.0          31.4            8.9
+2023Q2  7363    160.0         100.0           27.8
+2023Q3  7183    241.0          93.1           93.1
+2023Q4  7864     45.0          25.1           23.8
+2024Q1  7387     35.0          18.1            0.1
+2024Q2  8538     28.0          16.7            3.9
+2024Q3  8901     29.0          18.4            7.8
+2024Q4  9799     28.0           9.4            6.1
+2025Q1  8131     21.0           8.0            2.3
+2025Q2  9261     20.0           7.1            3.7
+2025Q3  9748     29.0          16.6            4.7
+2025Q4  9928     52.0          20.1           10.2
+2026Q1  9155     22.0          16.3           12.2
+2026Q2  9270     30.0          11.7            8.2
+2026Q3  8948     18.0           7.0            3.8
+2026Q4  3030     19.0           7.4            5.2
+pareados por ano e % pareado:
+        sum   size  mean
+data                    
+2021  22836  64567  35.4
+2022  31273  64606  48.4
+2023  29307  67766  43.2
+2024  34625  73202  47.3
+2025  37068  72529  51.1
+2026  30403  61212  49.7
+
+============================================================================== 
+4. REFAZER O PAREAMENTO POR FORÇA BRUTA (amostra, código independente do 03_parear.py) 
+==============================================================================
+  [PASS] estrato pareado: concordância (n=1000): obtido 1000 | esperado 1000
+  [PASS] estrato B: concordância (n=1000): obtido 1000 | esperado 1000
+  [PASS] estrato C: concordância (n=1000): obtido 1000 | esperado 1000
+  [PASS] estrato D: concordância (n=1000): obtido 1000 | esperado 1000
+  [PASS] estrato A: concordância (n=1000): obtido 1000 | esperado 1000
+
+==============================================================================
+RESUMO: 54 checagens | 54 PASS | 0 FAIL
