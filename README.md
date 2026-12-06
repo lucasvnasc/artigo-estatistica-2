@@ -45,6 +45,15 @@ python scripts/05_diagnostico_km.py
 
 Para só refazer o pareamento, sem os brutos, basta ter `data/processed/dnit_consolidado.csv.gz` e `prf_padronizada_2021_2026.csv.gz` e rodar o `04_parear.py`. A segunda é regenerável pelo `03_padronizar_prf.py` e não está no repositório.
 
+## App
+
+O app (`app.py`) mostra a proporção de sinistros com morte por faixa do IP, com intervalo de confiança de Wilson, para o recorte escolhido (tipo de pista, traçado, uso do solo e ano). Ele lê só a base agregada `data/processed/app_agregado.csv`, gerada por `scripts/11_base_app.py` a partir da base pareada.
+
+```
+python scripts/11_base_app.py
+streamlit run app.py
+```
+
 ## Convenções do grupo
 
 - Mensagens de commit dizem o que mudou ("Cria tabela de estatísticas descritivas"), sem "final" ou "teste2".
