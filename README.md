@@ -41,7 +41,14 @@ python scripts/02_diagnostico_dnit.py
 python scripts/03_padronizar_prf.py
 python scripts/04_parear.py
 python scripts/05_diagnostico_km.py
+python scripts/06_auditoria_base.py
+python scripts/07_descritiva.py
+python scripts/08_inferencia.py
+python scripts/09_robustez.py
+python scripts/10_mqo.py
 ```
+
+Os scripts `06` a `10` precisam apenas de `data/processed/base_pareada.csv.gz` (o `06` também usa `dnit_consolidado.csv.gz`) e gravam em `output/`. A descrição de cada saída está em [`data/README.md`](data/README.md).
 
 Para só refazer o pareamento, sem os brutos, basta ter `data/processed/dnit_consolidado.csv.gz` e `prf_padronizada_2021_2026.csv.gz` e rodar o `04_parear.py`. A segunda é regenerável pelo `03_padronizar_prf.py` e não está no repositório.
 

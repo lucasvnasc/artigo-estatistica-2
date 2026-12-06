@@ -21,6 +21,8 @@ Os brutos ficam fora do GitHub por tamanho. O que o repositório guarda em `data
 | `perdas_pareamento.csv`, `resumo_pareamento.txt` | `04_parear.py` | Por que sinistros ficaram sem pareamento; resumo descritivo |
 | `diagnostico_km.txt`, `km_fora_por_br.csv` | `05_diagnostico_km.py` | Sinistros com km fora dos trechos avaliados |
 
+| `app_agregado.csv` | `11_base_app.py` | Base pareada agregada por faixa do IP, tipo de pista, traçado, uso do solo e ano (`n`, `fatais`, `mortos`). É a única entrada do `app.py` |
+
 `prf_padronizada_2021_2026.csv.gz` (intermediária, 20 MB) é gerada pelo `03_padronizar_prf.py` e fica só na máquina.
 
 ## Dicionário de `base_pareada.csv.gz`
@@ -43,6 +45,30 @@ Colunas criadas pelos scripts:
 | `pareado` | O sinistro recebeu avaliação |
 | `faixa_ip` | Res. DNIT 5/2022: Bom (IP < 30), Regular (30 a < 50), Ruim (50 a < 70), Péssimo (>= 70) |
 | `situacao` | `pareado`, ou o motivo da perda: A (BR/UF sem avaliação), B (km fora dos trechos), C (sem avaliação anterior), D (avaliação anterior com mais de 12 meses) |
+
+## Variáveis derivadas nas análises
+
+Os scripts `06` a `11` criam estas variáveis a partir de `base_pareada.csv.gz`; elas não estão no arquivo.
+
+| Variável | Regra |
+|---|---|
+| Amostra de análise | `pareado == True`: 185.512 sinistros |
+| Traçado agrupado | `tracado_via` traz valores combinados com ";". Se contém "Curva": Curva. Senão, se contém "Reta": Reta. Senão, se contém Interseção, Rotatória, Retorno ou Cruzamento: Interseção/retorno. Os demais: Outros |
+| Uso do solo | `uso_solo` = Sim: Urbano; Não: Rural |
+| Ano | Ano de `data` |
+| Cluster | `uf` + `br`, usado no bootstrap e nos erros-padrão do MQO (223 grupos) |
+
+## Saídas das análises (`output/`)
+
+Cada pasta é gerada por um script e pode ser refeita rodando-o a partir da raiz do repositório.
+
+| Pasta | Script | Conteúdo |
+|---|---|---|
+| `output/auditoria/` | `06_auditoria_base.py` | `auditoria_base.txt` e `checagens.csv` (54 checagens com a base pareada; o script faz 12 a mais se os CSV brutos da PRF estiverem em `data/raw/prf/`) e `defasagem_por_trimestre.csv` |
+| `output/descritiva/` | `07_descritiva.py` | `t1` a `t6` (pareados x não pareados, % de fatais com IC de Wilson, faixa por modificador, distribuição do IP, composição de pista, IP discreto) e `fig1` a `fig3` |
+| `output/inferencia/` | `08_inferencia.py` | `f1_qui_quadrado.csv`, `f2_pares.csv` (6 pares, Holm), `f3_por_nivel.csv`, `f3_homogeneidade.csv` e `fig4` |
+| `output/robustez/` | `09_robustez.py` | `sensibilidades.csv` (S1 a S5), `s6_mortes_por_100_por_faixa.csv`, `s7_bootstrap_cluster.csv`, `diagnostico_exploratorio_periodo.csv` (não previsto na especificação) e `fig5` |
+| `output/mqo/` | `10_mqo.py` | `mqo.csv`: modelo de probabilidade linear com erro-padrão por BR x UF, para faixas e IP contínuo (análise exploratória) |
 
 ## Cuidados
 
