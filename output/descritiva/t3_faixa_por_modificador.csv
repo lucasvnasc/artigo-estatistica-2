@@ -1,37 +1,37 @@
 ﻿modificador,nivel,faixa_ip,n,fatais,pct_fatais,ic_inf,ic_sup
-Tipo de pista,Dupla,Bom,39779,2086,5.244,5.029,5.467
-Tipo de pista,Múltipla,Bom,7322,325,4.439,3.99,4.935
-Tipo de pista,Simples,Bom,80408,9316,11.586,11.367,11.809
-Tipo de pista,Dupla,Regular,9265,467,5.04,4.613,5.505
-Tipo de pista,Múltipla,Regular,1044,49,4.693,3.568,6.151
-Tipo de pista,Simples,Regular,18080,2028,11.217,10.765,11.685
-Tipo de pista,Dupla,Ruim,4668,224,4.799,4.222,5.45
-Tipo de pista,Múltipla,Ruim,632,40,6.329,4.682,8.504
-Tipo de pista,Simples,Ruim,11423,1180,10.33,9.785,10.902
-Tipo de pista,Dupla,Péssimo,4015,181,4.508,3.909,5.195
-Tipo de pista,Múltipla,Péssimo,497,16,3.219,1.991,5.165
-Tipo de pista,Simples,Péssimo,8379,800,9.548,8.937,10.196
-Traçado,Curva,Bom,21713,2301,10.597,10.195,11.014
-Traçado,Interseção/retorno,Bom,8692,239,2.75,2.426,3.115
-Traçado,Outros,Bom,5761,479,8.315,7.629,9.056
-Traçado,Reta,Bom,91343,8708,9.533,9.345,9.725
-Traçado,Curva,Regular,5385,539,10.009,9.236,10.84
-Traçado,Interseção/retorno,Regular,2021,53,2.622,2.011,3.414
-Traçado,Outros,Regular,1417,125,8.821,7.454,10.412
-Traçado,Reta,Regular,19566,1827,9.338,8.938,9.753
-Traçado,Curva,Ruim,3148,284,9.022,8.07,10.073
-Traçado,Interseção/retorno,Ruim,1212,43,3.548,2.645,4.745
-Traçado,Outros,Ruim,851,64,7.521,5.933,9.49
-Traçado,Reta,Ruim,11512,1053,9.147,8.634,9.687
-Traçado,Curva,Péssimo,2308,208,9.012,7.911,10.25
-Traçado,Interseção/retorno,Péssimo,1017,19,1.868,1.199,2.899
-Traçado,Outros,Péssimo,720,42,5.833,4.344,7.791
-Traçado,Reta,Péssimo,8846,728,8.23,7.675,8.821
-Uso do solo,Rural,Bom,73511,8833,12.016,11.783,12.253
-Uso do solo,Urbano,Bom,53998,2894,5.359,5.173,5.553
-Uso do solo,Rural,Regular,17182,1964,11.431,10.963,11.915
-Uso do solo,Urbano,Regular,11207,580,5.175,4.78,5.601
-Uso do solo,Rural,Ruim,10196,1098,10.769,10.182,11.385
-Uso do solo,Urbano,Ruim,6527,346,5.301,4.783,5.871
-Uso do solo,Rural,Péssimo,7378,765,10.369,9.694,11.085
-Uso do solo,Urbano,Péssimo,5513,232,4.208,3.709,4.771
+Tipo de pista,Dupla,Bom,39779,2086,5.244,5.025,5.463
+Tipo de pista,Múltipla,Bom,7322,325,4.439,3.967,4.91
+Tipo de pista,Simples,Bom,80408,9316,11.586,11.365,11.807
+Tipo de pista,Dupla,Regular,9265,467,5.04,4.595,5.486
+Tipo de pista,Múltipla,Regular,1044,49,4.693,3.411,5.976
+Tipo de pista,Simples,Regular,18080,2028,11.217,10.757,11.677
+Tipo de pista,Dupla,Ruim,4668,224,4.799,4.185,5.412
+Tipo de pista,Múltipla,Ruim,632,40,6.329,4.431,8.227
+Tipo de pista,Simples,Ruim,11423,1180,10.33,9.772,10.888
+Tipo de pista,Dupla,Péssimo,4015,181,4.508,3.866,5.15
+Tipo de pista,Múltipla,Péssimo,497,16,3.219,1.667,4.771
+Tipo de pista,Simples,Péssimo,8379,800,9.548,8.918,10.177
+Traçado,Curva,Bom,21713,2301,10.597,10.188,11.007
+Traçado,Interseção/retorno,Bom,8692,239,2.75,2.406,3.093
+Traçado,Outros,Bom,5761,479,8.315,7.602,9.027
+Traçado,Reta,Bom,91343,8708,9.533,9.343,9.724
+Traçado,Curva,Regular,5385,539,10.009,9.208,10.811
+Traçado,Interseção/retorno,Regular,2021,53,2.622,1.926,3.319
+Traçado,Outros,Regular,1417,125,8.821,7.345,10.298
+Traçado,Reta,Regular,19566,1827,9.338,8.93,9.745
+Traçado,Curva,Ruim,3148,284,9.022,8.021,10.022
+Traçado,Interseção/retorno,Ruim,1212,43,3.548,2.506,4.589
+Traçado,Outros,Ruim,851,64,7.521,5.749,9.292
+Traçado,Reta,Ruim,11512,1053,9.147,8.62,9.674
+Traçado,Curva,Péssimo,2308,208,9.012,7.844,10.18
+Traçado,Interseção/retorno,Péssimo,1017,19,1.868,1.036,2.7
+Traçado,Outros,Péssimo,720,42,5.833,4.121,7.545
+Traçado,Reta,Péssimo,8846,728,8.23,7.657,8.802
+Uso do solo,Rural,Bom,73511,8833,12.016,11.781,12.251
+Uso do solo,Urbano,Bom,53998,2894,5.359,5.169,5.549
+Uso do solo,Rural,Regular,17182,1964,11.431,10.955,11.906
+Uso do solo,Urbano,Regular,11207,580,5.175,4.765,5.585
+Uso do solo,Rural,Ruim,10196,1098,10.769,10.167,11.371
+Uso do solo,Urbano,Ruim,6527,346,5.301,4.758,5.845
+Uso do solo,Rural,Péssimo,7378,765,10.369,9.673,11.064
+Uso do solo,Urbano,Péssimo,5513,232,4.208,3.678,4.738

@@ -56,7 +56,6 @@ Os scripts `06` a `11` criam estas variáveis a partir de `base_pareada.csv.gz`;
 | Traçado agrupado | `tracado_via` traz valores combinados com ";". Se contém "Curva": Curva. Senão, se contém "Reta": Reta. Senão, se contém Interseção, Rotatória, Retorno ou Cruzamento: Interseção/retorno. Os demais: Outros |
 | Uso do solo | `uso_solo` = Sim: Urbano; Não: Rural |
 | Ano | Ano de `data` |
-| Cluster | `uf` + `br`, usado no bootstrap e nos erros-padrão do MQO (223 grupos) |
 
 ## Saídas das análises (`output/`)
 
@@ -65,10 +64,10 @@ Cada pasta é gerada por um script e pode ser refeita rodando-o a partir da raiz
 | Pasta | Script | Conteúdo |
 |---|---|---|
 | `output/auditoria/` | `06_auditoria_base.py` | `auditoria_base.txt` e `checagens.csv` (54 checagens com a base pareada; o script faz 12 a mais se os CSV brutos da PRF estiverem em `data/raw/prf/`) e `defasagem_por_trimestre.csv` |
-| `output/descritiva/` | `07_descritiva.py` | `t1` a `t6` (pareados x não pareados, % de fatais com IC de Wilson, faixa por modificador, distribuição do IP, composição de pista, IP discreto) e `fig1` a `fig3` |
-| `output/inferencia/` | `08_inferencia.py` | `f1_qui_quadrado.csv`, `f2_pares.csv` (6 pares, Holm), `f3_por_nivel.csv`, `f3_homogeneidade.csv` e `fig4` |
-| `output/robustez/` | `09_robustez.py` | `sensibilidades.csv` (S1 a S5), `s6_mortes_por_100_por_faixa.csv`, `s7_bootstrap_cluster.csv`, `diagnostico_exploratorio_periodo.csv` (não previsto na especificação) e `fig5` |
-| `output/mqo/` | `10_mqo.py` | `mqo.csv`: modelo de probabilidade linear com erro-padrão por BR x UF, para faixas e IP contínuo (análise exploratória) |
+| `output/descritiva/` | `07_descritiva.py` | `t1` a `t6` (pareados x não pareados, % de fatais com IC normal de 95%, faixa por modificador, distribuição do IP, composição de pista, IP discreto) e `fig1` a `fig3` |
+| `output/inferencia/` | `08_inferencia.py` | `f1_qui_quadrado.csv` e `f1_observado_esperado.csv` (qui-quadrado 4x2), `f2_pares.csv` (Regular, Ruim e Péssimo contra Bom, teste t de Welch), `f3_por_nivel.csv` (Bom - Péssimo em cada nível) e `fig4` |
+| `output/robustez/` | `09_robustez.py` | `sensibilidades.csv` (S1 a S5), `s6_mortes_por_100_por_faixa.csv`, `diagnostico_exploratorio_periodo.csv` (não previsto na especificação) e `fig5` |
+| `output/mqo/` | `10_mqo.py` | `mqo.csv`: regressão linear simples por MQO de `fatal` sobre o IP (por 10 pontos), com erro-padrão usual |
 
 ## Cuidados
 

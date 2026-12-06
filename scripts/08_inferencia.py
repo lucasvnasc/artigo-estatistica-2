@@ -1,14 +1,14 @@
-"""Etapa 5: inferência principal (famílias F1, F2 e F3 da especificação aprovada em 2026-12-06).
+"""Etapa 5: inferência principal, restrita aos métodos da disciplina (aulas 1 a 10 e ementa).
 
-  F1  qui-quadrado de independência 4x2 (faixa do IP x sinistro fatal); sem correção de multiplicidade.
-  F2  as 6 diferenças entre pares de faixas, com Holm sobre os 6 p-valores.
-  F3  hipótese secundária: para cada modificador (tipo de pista, traçado, uso do solo), a diferença
-      Bom - Péssimo em cada nível e o teste de homogeneidade dessas diferenças (Q de Cochran, K-1 gl),
-      com Holm sobre os 3 testes.
+  F1  qui-quadrado de independência 4x2 (faixa do IP x sinistro fatal): teste de Pearson da ementa.
+  F2  cada faixa comparada com a faixa Bom: diferença de proporções (média de uma variável 0/1) entre duas
+      populações independentes, teste t de Welch (aula 10), com IC de 95%. Três comparações, sem correção de
+      multiplicidade (o risco de falso positivo com três testes é declarado como limitação no artigo).
+  F3  hipótese secundária: a diferença Bom - Péssimo dentro de cada nível do tipo de pista, do traçado e do uso
+      do solo, com o mesmo teste e IC. Sem teste formal de homogeneidade: a leitura é pelos intervalos.
 
-Convenções: bilateral, alfa = 0,05, IC de 95%. Diferença = proporção da primeira faixa menos a da segunda,
-em pontos percentuais. IC da diferença: Wald não combinado. p da diferença: z com variância combinada.
-Cada resultado é conferido por uma segunda via de cálculo (o script para se houver divergência).
+Convenções: bilateral, alfa = 0,05, IC de 95%. Diferença = proporção da faixa Bom menos a da outra faixa, em
+pontos percentuais. Cada resultado é conferido por uma segunda via de cálculo (o script para se houver divergência).
 
 Uso:   python scripts/08_inferencia.py
 Saída: output/inferencia/*.csv  e  output/inferencia/fig4_diferenca_bom_pessimo.png
@@ -22,17 +22,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy import stats
-from statsmodels.stats.multitest import multipletests
-from statsmodels.stats.proportion import proportions_ztest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F_BASE = os.path.join(ROOT, "data", "processed", "base_pareada.csv.gz")
 OUT = os.path.join(ROOT, "output", "inferencia")
 os.makedirs(OUT, exist_ok=True)
 
-Z = stats.norm.ppf(0.975)
 FAIXAS = ["Bom", "Regular", "Ruim", "Péssimo"]
-PARES = [("Bom", "Regular"), ("Bom", "Ruim"), ("Bom", "Péssimo"), ("Regular", "Ruim"), ("Regular", "Péssimo"), ("Ruim", "Péssimo")]
+PARES = [("Bom", "Regular"), ("Bom", "Ruim"), ("Bom", "Péssimo")]
 MODIFICADORES = {"Tipo de pista": ("tipo_pista", ["Simples", "Dupla", "Múltipla"]),
                  "Traçado": ("tracado", ["Reta", "Curva", "Interseção/retorno", "Outros"]),
                  "Uso do solo": ("urbano", ["Rural", "Urbano"])}
@@ -53,27 +50,32 @@ def trac_grupo(s):
 
 def confere(nome, a, b, rtol=1e-6):
     """Para o script se duas vias de cálculo divergem."""
-    if not np.allclose(a, b, rtol=rtol, atol=0):
+    if not np.allclose(a, b, rtol=rtol, atol=1e-300):
         sys.exit(f"DIVERGÊNCIA em {nome}: {a} x {b}")
 
 
-def diferenca(x1, n1, x2, n2):
-    """Diferença de proporções p1 - p2 (em p.p.), IC Wald, p (z combinado) e razão de proporções com IC."""
-    p1, p2 = x1 / n1, x2 / n2
-    d = p1 - p2
-    se = np.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
-    pc = (x1 + x2) / (n1 + n2)
-    z = d / np.sqrt(pc * (1 - pc) * (1 / n1 + 1 / n2))
-    p = 2 * stats.norm.sf(abs(z))
-    # segunda via 1: qui-quadrado 2x2 sem correção; segunda via 2: statsmodels
-    p_chi = stats.chi2_contingency([[x1, n1 - x1], [x2, n2 - x2]], correction=False)[1]
-    p_sm = proportions_ztest([x1, x2], [n1, n2])[1]
-    confere("p da diferença (qui-quadrado 2x2)", p, p_chi)
-    confere("p da diferença (statsmodels)", p, p_sm)
-    rr = p1 / p2
-    se_log = np.sqrt((1 - p1) / x1 + (1 - p2) / x2)
-    return dict(p1=100 * p1, p2=100 * p2, diff_pp=100 * d, ic_inf=100 * (d - Z * se), ic_sup=100 * (d + Z * se),
-                z=z, p_bruto=p, razao=rr, razao_inf=rr * np.exp(-Z * se_log), razao_sup=rr * np.exp(Z * se_log))
+def welch(x1, n1, x2, n2):
+    """Diferença de médias de uma variável 0/1 (= diferença de proporções) entre dois grupos independentes.
+
+    Teste t de Welch da aula 10: T = (m1 - m2) / raiz(S1²/n1 + S2²/n2), gl de Welch-Satterthwaite.
+    """
+    m1, m2 = x1 / n1, x2 / n2
+    s1, s2 = m1 * (1 - m1) * n1 / (n1 - 1), m2 * (1 - m2) * n2 / (n2 - 1)  # variâncias amostrais (n - 1)
+    v1, v2 = s1 / n1, s2 / n2
+    ep = np.sqrt(v1 + v2)
+    gl = (v1 + v2) ** 2 / (v1**2 / (n1 - 1) + v2**2 / (n2 - 1))
+    d = m1 - m2
+    t = d / ep
+    p = 2 * stats.t.sf(abs(t), gl)
+    tc = stats.t.ppf(0.975, gl)
+    # segunda via: scipy sobre os dados 0/1
+    a = np.r_[np.ones(x1), np.zeros(n1 - x1)]
+    b = np.r_[np.ones(x2), np.zeros(n2 - x2)]
+    r = stats.ttest_ind(a, b, equal_var=False)
+    confere("t de Welch (scipy)", t, r.statistic)
+    confere("p de Welch (scipy)", p, r.pvalue)
+    return dict(p1=100 * m1, p2=100 * m2, diff_pp=100 * d, ep_pp=100 * ep, ic_inf=100 * (d - tc * ep),
+                ic_sup=100 * (d + tc * ep), t=t, gl=gl, p=p)
 
 
 b = pd.read_csv(F_BASE, parse_dates=["data"], low_memory=False)
@@ -94,59 +96,49 @@ confere("F1 qui-quadrado (à mão)", chi2, chi2_m)
 confere("F1 p (à mão)", p_f1, stats.chi2.sf(chi2_m, 3))
 n = int(obs.sum())
 f1 = pd.DataFrame([dict(familia="F1", teste="qui-quadrado 4x2 faixa x fatal", n=n, qui2=chi2, gl=gl, p=p_f1,
-                        v_cramer=np.sqrt(chi2 / n), esperado_minimo=esp.min())])
+                        esperado_minimo=esp.min())])
 f1.to_csv(os.path.join(OUT, "f1_qui_quadrado.csv"), index=False, encoding="utf-8-sig")
+# tabela de frequências observadas e esperadas, para o texto
+fe = pd.DataFrame({"faixa": FAIXAS, "obs_fatais": obs[:, 1], "esp_fatais": esp[:, 1],
+                   "obs_nao_fatais": obs[:, 0], "esp_nao_fatais": esp[:, 0]})
+fe.to_csv(os.path.join(OUT, "f1_observado_esperado.csv"), index=False, encoding="utf-8-sig")
 
 # ------------------------------------------------------------------ F2
 cont = {f: (int(tab.loc[f, 1]), int(tab.loc[f].sum())) for f in FAIXAS}
 linhas = []
 for a, c in PARES:
-    r = diferenca(cont[a][0], cont[a][1], cont[c][0], cont[c][1])
+    r = welch(cont[a][0], cont[a][1], cont[c][0], cont[c][1])
     linhas.append(dict(par=f"{a} - {c}", n1=cont[a][1], n2=cont[c][1], **r))
 f2 = pd.DataFrame(linhas)
-f2["p_holm"] = multipletests(f2.p_bruto.values, method="holm")[1]
-f2["rejeita_holm_5pct"] = f2.p_holm < 0.05
+f2["rejeita_5pct"] = f2.p < 0.05
 f2.to_csv(os.path.join(OUT, "f2_pares.csv"), index=False, encoding="utf-8-sig")
 
 # ------------------------------------------------------------------ F3
-por_nivel, homog = [], []
+por_nivel = []
 for nome, (col, niveis) in MODIFICADORES.items():
-    ds, vs, ns = [], [], []
     for nv in niveis:
         sub = pa[pa[col] == nv]
         t = pd.crosstab(sub.faixa_ip, sub.fatal).reindex(FAIXAS).fillna(0)
         xb, nb = int(t.loc["Bom", 1]), int(t.loc["Bom"].sum())
         xp, npp = int(t.loc["Péssimo", 1]), int(t.loc["Péssimo"].sum())
-        r = diferenca(xb, nb, xp, npp)
-        chi_n, p_n, gl_n, esp_n = stats.chi2_contingency(t.values, correction=False)
-        por_nivel.append(dict(modificador=nome, nivel=nv, n_nivel=len(sub), n_bom=nb, n_pessimo=npp, fatais_pessimo=xp,
-                              qui2_4x2=chi_n, p_4x2=p_n, esperado_min_4x2=esp_n.min(), **r))
-        pb, pp = xb / nb, xp / npp
-        ds.append(pb - pp)
-        vs.append(pb * (1 - pb) / nb + pp * (1 - pp) / npp)
-    d, v = np.array(ds), np.array(vs)
-    w = 1 / v
-    dbar = (w * d).sum() / w.sum()
-    Q = (w * (d - dbar) ** 2).sum()
-    Q2 = (w * d**2).sum() - (w * d).sum() ** 2 / w.sum()  # segunda via: forma alternativa
-    confere(f"F3 Q ({nome})", Q, Q2)
-    homog.append(dict(modificador=nome, niveis=len(niveis), diff_ponderada_pp=100 * dbar, Q=Q, gl=len(niveis) - 1,
-                      p_bruto=stats.chi2.sf(Q, len(niveis) - 1)))
+        r = welch(xb, nb, xp, npp)
+        por_nivel.append(dict(modificador=nome, nivel=nv, n_nivel=len(sub), n_bom=nb, n_pessimo=npp,
+                              fatais_pessimo=xp, **r))
 f3_nivel = pd.DataFrame(por_nivel)
-f3 = pd.DataFrame(homog)
-f3["p_holm"] = multipletests(f3.p_bruto.values, method="holm")[1]
-f3["rejeita_holm_5pct"] = f3.p_holm < 0.05
 f3_nivel.to_csv(os.path.join(OUT, "f3_por_nivel.csv"), index=False, encoding="utf-8-sig")
-f3.to_csv(os.path.join(OUT, "f3_homogeneidade.csv"), index=False, encoding="utf-8-sig")
+# saídas de versões anteriores que usavam métodos fora da disciplina
+for velho in ("f3_homogeneidade.csv",):
+    if os.path.exists(os.path.join(OUT, velho)):
+        os.remove(os.path.join(OUT, velho))
 
 # ------------------------------------------------------------------ figura: diferença Bom - Péssimo
 geral = f2[f2.par == "Bom - Péssimo"].iloc[0]
-rot = [("Todos os pareados", geral.diff_pp, geral.ic_inf, geral.ic_sup, n)]
+rot = [("Todos os pareados", geral.diff_pp, geral.ic_inf, geral.ic_sup)]
 for r in f3_nivel.itertuples():
-    rot.append((f"{r.modificador}: {r.nivel}", r.diff_pp, r.ic_inf, r.ic_sup, r.n_bom + r.n_pessimo))
+    rot.append((f"{r.modificador}: {r.nivel}", r.diff_pp, r.ic_inf, r.ic_sup))
 fig, ax = plt.subplots(figsize=(7, 5.6))
 ypos = np.arange(len(rot))[::-1]
-for y, (nm, d, lo, hi, nn) in zip(ypos, rot):
+for y, (nm, d, lo, hi) in zip(ypos, rot):
     ax.errorbar(d, y, xerr=[[d - lo], [hi - d]], fmt="s" if nm.startswith("Todos") else "o", color="#1f4e79", capsize=3)
 ax.axvline(0, color="gray", lw=1, ls=":")
 ax.set_yticks(ypos, [r[0] for r in rot], fontsize=8)
@@ -160,7 +152,7 @@ plt.close(fig)
 pd.set_option("display.width", 220)
 pd.set_option("display.float_format", lambda x: f"{x:.4g}")
 print("F1\n", f1.to_string(index=False))
-print("\nF2 (diferença em p.p.; p_holm sobre 6)\n", f2[["par", "p1", "p2", "diff_pp", "ic_inf", "ic_sup", "razao", "p_bruto", "p_holm"]].to_string(index=False))
-print("\nF3 homogeneidade (Holm sobre 3)\n", f3.to_string(index=False))
-print("\nF3 por nível (Bom - Péssimo)\n", f3_nivel[["modificador", "nivel", "n_bom", "n_pessimo", "fatais_pessimo", "p1", "p2", "diff_pp", "ic_inf", "ic_sup", "p_4x2", "esperado_min_4x2"]].to_string(index=False))
+print("\nF1 observado x esperado\n", fe.to_string(index=False))
+print("\nF2 (Bom menos cada faixa, p.p.; t de Welch)\n", f2[["par", "p1", "p2", "diff_pp", "ep_pp", "ic_inf", "ic_sup", "t", "gl", "p"]].to_string(index=False))
+print("\nF3 por nível (Bom - Péssimo)\n", f3_nivel[["modificador", "nivel", "n_bom", "n_pessimo", "fatais_pessimo", "p1", "p2", "diff_pp", "ic_inf", "ic_sup", "t", "p"]].to_string(index=False))
 print("\nTodas as conferências por segunda via passaram.")

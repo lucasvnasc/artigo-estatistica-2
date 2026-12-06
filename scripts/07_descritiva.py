@@ -2,7 +2,8 @@
 
 Segue a especificação da análise aprovada pela equipe em 2026-12-06:
   - amostra = sinistros pareados (pareado == True); desfecho = fatal (mortos > 0);
-  - IC 95% de Wilson para cada proporção, conferido por uma segunda via de cálculo;
+  - IC 95% normal para cada proporção, p ± 1,96·EP com EP = raiz(p(1-p)/n) (conteúdo das aulas 2 e 5),
+    conferido por uma segunda via de cálculo;
   - traçado agrupado pela regra hierárquica da especificação.
 
 Uso:   python scripts/07_descritiva.py
@@ -27,13 +28,11 @@ Z = 1.959963984540054  # quantil 0,975 da normal
 FAIXAS = ["Bom", "Regular", "Ruim", "Péssimo"]
 
 
-def wilson(x, n):
-    """IC de Wilson, fórmula fechada (via 1)."""
+def ic_normal(x, n):
+    """IC normal da proporção, p ± z·EP (via 1)."""
     p = x / n
-    den = 1 + Z**2 / n
-    ctr = (p + Z**2 / (2 * n)) / den
-    hw = Z * np.sqrt(p * (1 - p) / n + Z**2 / (4 * n**2)) / den
-    return ctr - hw, ctr + hw
+    ep = np.sqrt(p * (1 - p) / n)
+    return p - Z * ep, p + Z * ep
 
 
 def trac_grupo(s):
@@ -63,17 +62,17 @@ checagens = []
 
 
 def tabela_prop(df, chaves, rotulo):
-    """n, fatais, % fatais com IC de Wilson e mortes por 100 sinistros, por grupo."""
+    """n, fatais, % fatais com IC normal e mortes por 100 sinistros, por grupo."""
     g = df.groupby(chaves, observed=True).agg(n=("id", "size"), fatais=("fatal", "sum"), mortos=("mortos", "sum")).reset_index()
-    lo, hi = wilson(g.fatais.values, g.n.values)
+    lo, hi = ic_normal(g.fatais.values, g.n.values)
     g["pct_fatais"] = 100 * g.fatais / g.n
     g["ic_inf"], g["ic_sup"] = 100 * lo, 100 * hi
     g["mortes_por_100"] = 100 * g.mortos / g.n
     # segunda via: statsmodels
-    sm = np.array([proportion_confint(f, n, alpha=0.05, method="wilson") for f, n in zip(g.fatais, g.n)]) * 100
+    sm = np.array([proportion_confint(f, n, alpha=0.05, method="normal") for f, n in zip(g.fatais, g.n)]) * 100
     d = max(np.abs(sm[:, 0] - g.ic_inf).max(), np.abs(sm[:, 1] - g.ic_sup).max())
     checagens.append((rotulo, d))
-    assert d < 1e-8, f"IC de Wilson diverge entre as duas vias em {rotulo}: {d}"
+    assert d < 1e-8, f"IC normal diverge entre as duas vias em {rotulo}: {d}"
     return g
 
 
@@ -176,12 +175,12 @@ plt.close(fig)
 # ------------------------------------------------------------------ resumo no terminal
 pd.set_option("display.width", 200)
 print("Tabela 1: pareados x não pareados\n", t1.round(2).to_string())
-print("\nTabela 2: % fatais com IC 95% (Wilson)\n", t2.round(2).to_string(index=False))
+print("\nTabela 2: % fatais com IC 95% (normal)\n", t2.round(2).to_string(index=False))
 print("\nTabela 4: distribuição do IP\n", t4.round(1).to_string())
 print("\nComposição de pista por faixa (%)\n", comp.to_string())
 print(f"\nCélulas faixa x modificador com n < 500: {len(pequenas)}")
 print(pequenas[["modificador", "nivel", "faixa_ip", "n", "fatais"]].to_string(index=False))
-print("\nConferência do IC de Wilson (fórmula fechada x statsmodels), diferença máxima por tabela:")
+print("\nConferência do IC normal (fórmula x statsmodels), diferença máxima por tabela:")
 for r, d in checagens:
     print(f"  {r}: {d:.2e}")
 print("\nArquivos em", OUT)

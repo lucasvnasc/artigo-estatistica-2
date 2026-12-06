@@ -54,7 +54,7 @@ Para só refazer o pareamento, sem os brutos, basta ter `data/processed/dnit_con
 
 ## App
 
-O app está publicado em https://viz-artigo-estatistica.streamlit.app/. O código (`app.py`) mostra a proporção de sinistros com morte por faixa do IP, com intervalo de confiança de Wilson, para o recorte escolhido (tipo de pista, traçado, uso do solo e ano). Ele lê só a base agregada `data/processed/app_agregado.csv`, gerada por `scripts/11_base_app.py` a partir da base pareada.
+O app está publicado em https://viz-artigo-estatistica.streamlit.app/. O código (`app.py`) mostra a proporção de sinistros com morte por faixa do IP, com intervalo de confiança de 95%, para o recorte escolhido (tipo de pista, traçado, uso do solo e ano). Ele lê só a base agregada `data/processed/app_agregado.csv`, gerada por `scripts/11_base_app.py` a partir da base pareada.
 
 ```
 python scripts/11_base_app.py

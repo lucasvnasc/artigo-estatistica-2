@@ -1,7 +1,7 @@
 """App de exploração: condição do pavimento (IP) e proporção de sinistros com morte.
 
 Lê a base agregada pequena data/processed/app_agregado.csv (gerada por scripts/11_base_app.py) e mostra, para o recorte
-escolhido, a proporção de sinistros fatais em cada faixa do IP com intervalo de confiança de Wilson (95%).
+escolhido, a proporção de sinistros fatais em cada faixa do IP com intervalo de confiança normal de 95% (p ± 1,96·EP).
 
 Uso:  streamlit run app.py
 """
@@ -34,14 +34,14 @@ def tabela_por_faixa(df):
     lo = np.full(len(g), np.nan)
     hi = np.full(len(g), np.nan)
     if com_n.any():
-        ic = proportion_confint(g.loc[com_n, "fatais"], g.loc[com_n, "n"], alpha=0.05, method="wilson")
+        ic = proportion_confint(g.loc[com_n, "fatais"], g.loc[com_n, "n"], alpha=0.05, method="normal")
         lo[com_n.values], hi[com_n.values] = 100 * np.asarray(ic[0]), 100 * np.asarray(ic[1])
     g["ic_inf"], g["ic_sup"] = lo, hi
     return g
 
 
 def contraste(g, a="Bom", c="Péssimo"):
-    """Diferença de proporções a - c, em pontos percentuais, com IC de Wald."""
+    """Diferença de proporções a - c, em pontos percentuais, com IC normal (duas médias, amostras grandes)."""
     if g.loc[a, "n"] == 0 or g.loc[c, "n"] == 0:
         return None
     p1, p2 = g.loc[a, "fatais"] / g.loc[a, "n"], g.loc[c, "fatais"] / g.loc[c, "n"]
@@ -95,7 +95,7 @@ with esq:
     fig.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
-    st.caption("Pontos: proporção observada; barras: IC de Wilson de 95%; linha pontilhada: proporção do recorte inteiro.")
+    st.caption("Pontos: proporção observada; barras: IC de 95%; linha pontilhada: proporção do recorte inteiro.")
 
 with dir_:
     vista = g.copy()
@@ -129,7 +129,7 @@ with st.expander("Como ler este app"):
         "- **É uma associação, não um efeito.** O pavimento não foi atribuído ao acaso, e velocidade, tráfego e sinalização "
         "não estão na base.\n"
         "- **Os intervalos aqui supõem sinistros independentes.** Sinistros do mesmo trecho não são, então eles são otimistas. "
-        "No artigo, a dependência é tratada por agrupamento por rodovia e UF.\n"
+        "O artigo trata essa dependência como limitação.\n"
         "- **A amostra são os sinistros pareados:** apenas os ocorridos em trechos avaliados pelo DNIT com avaliação de até "
         "365 dias antes (45,9% dos sinistros da PRF no período). Não vale para as demais rodovias.\n"
         "- **Desfecho:** sinistro com ao menos uma morte registrada no local. Uma proporção menor de fatais em pavimento pior "

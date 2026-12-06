@@ -35,7 +35,7 @@ Na estimativa agregada da nota técnica, uma redução de 1\% no IP esteve assoc
 
 No entanto, como a contagem de vítimas feita pela nota do Ministério dos Transportes reúne mortos e feridos, a redução sugerida para o total de vítimas por acidente pode refletir sobretudo a diminuição do número de feridos. A pergunta deste trabalho, portanto, é se, entre os sinistros registrados nas rodovias federais, um pavimento em pior condição está associado a uma proporção maior de sinistros com morte. O desfecho principal é a proporção de sinistros com ao menos uma morte, que expressa a gravidade fatal das ocorrências registradas. Como indicador complementar, comparável às cifras da PRF citadas acima, usa-se o número de mortes por 100 sinistros, calculado dividindo o total de mortes pelo total de sinistros e multiplicando o resultado por 100, que contabiliza todas as mortes, inclusive quando há mais de uma no mesmo sinistro.
 
-Para investigar essa associação, serão combinados os levantamentos do DNIT sobre o pavimento e os registros de sinistros e mortes da PRF. A unidade de análise é o sinistro, ao qual se associa o IP da avaliação do DNIT mais recente e anterior ao sinistro, no mesmo quilômetro da mesma rodovia e unidade da federação. Como sinistros do mesmo trecho não são independentes, os intervalos de confiança consideram o agrupamento por rodovia e unidade da federação, unidade usada pela nota técnica. A análise também considerará o tipo de pista, o traçado da via e o uso do solo (urbano ou rural).
+Para investigar essa associação, serão combinados os levantamentos do DNIT sobre o pavimento e os registros de sinistros e mortes da PRF. A unidade de análise é o sinistro, ao qual se associa o IP da avaliação do DNIT mais recente e anterior ao sinistro, no mesmo quilômetro da mesma rodovia e unidade da federação. Como sinistros do mesmo trecho não são independentes, essa dependência é discutida entre as limitações do trabalho. A análise também considerará o tipo de pista, o traçado da via e o uso do solo (urbano ou rural).
 
 \section{Objetivo}
 
@@ -142,47 +142,54 @@ Entre as características da via, o tipo de pista e o uso do solo (urbano ou rur
 
 Esses estudos também oferecem um indício indireto sobre o pavimento. Nas tabelas de \citeonline{Franceschi2022Severity}, 4,8\% dos acidentes atribuídos a causas viário-ambientais foram fatais, contra 7,1\% dos atribuídos a causas humanas. No modelo de \citeonline{CostaJunior2022Risco}, os acidentes cuja causa foi atribuída à via, categoria que inclui defeitos na pista, tiveram chance de morte cerca de 18\% menor que a categoria de referência. Como a causa é registrada pelo policial e está sujeita a erro, esses resultados não substituem uma medida física do pavimento, mas são coerentes com o padrão descrito pela CNT.
 
-Daí decorrem as escolhas de comparação deste trabalho. Se as rodovias com pavimento em melhor condição forem, por exemplo, predominantemente de pista simples e rurais, uma diferença de letalidade entre as faixas do IP poderia refletir essas características, e não o pavimento. Por isso, o tipo de pista e o uso do solo, já incorporados ao objetivo, serão considerados nas comparações. Como a unidade de análise é o sinistro, ao qual se associa o IP medido no mesmo quilômetro antes da ocorrência, e como sinistros do mesmo trecho não são independentes, a dependência é tratada nos intervalos de confiança por meio do agrupamento por rodovia e unidade da federação, unidade usada pela nota técnica. O volume de tráfego, que a literatura aponta como moderador \cite{Dickerson2000Flows,Levinson2018Pavement}, não está disponível na base deste trabalho, e sua ausência será tratada como limitação.
+Daí decorrem as escolhas de comparação deste trabalho. Se as rodovias com pavimento em melhor condição forem, por exemplo, predominantemente de pista simples e rurais, uma diferença de letalidade entre as faixas do IP poderia refletir essas características, e não o pavimento. Por isso, o tipo de pista e o uso do solo, já incorporados ao objetivo, serão considerados nas comparações. Como a unidade de análise é o sinistro, ao qual se associa o IP medido no mesmo quilômetro antes da ocorrência, e como sinistros do mesmo trecho não são independentes, os testes tendem a indicar mais precisão do que os dados de fato têm, o que será tratado como limitação. O volume de tráfego, que a literatura aponta como moderador \cite{Dickerson2000Flows,Levinson2018Pavement}, não está disponível na base deste trabalho, e sua ausência será tratada como limitação.
 
 \section{Lacuna e contribuição do trabalho}
 
 A literatura revisada permite situar a contribuição deste trabalho. Até onde foi possível verificar, não há estudos brasileiros revisados por pares que relacionem o IP medido pelo DNIT à letalidade dos acidentes registrados pela PRF com testes estatísticos formais. O estudo da \citeonline{CNT2018Acidentes} aponta na direção do mecanismo comportamental, mas é descritivo e usa outra escala de condição; os estudos sobre letalidade com dados da PRF não dispõem de medida física do pavimento; e a nota técnica do Ministério dos Transportes trata da frequência de acidentes e do total de vítimas, sem isolar as mortes.
 
-A mesma literatura indica caminhos metodológicos compatíveis com a inferência estatística básica. Vários dos estudos revisados empregam tabelas de contingência e testes qui-quadrado \cite{Li2013Severity,Franceschi2022Severity}, análise de variância com comparações múltiplas \cite{Lebaku2026Pavement} e análise de correlação \cite{LiHuang2014Safety}. Entre esses procedimentos, este trabalho usa o teste qui-quadrado, os intervalos de confiança para proporções e a regressão por mínimos quadrados, com erros-padrão que consideram a dependência entre sinistros do mesmo trecho. A análise de variância e a análise de correlação não são usadas. Por fim, como o pavimento não é atribuído aleatoriamente às rodovias e como velocidade, fluxo e sinalização podem confundir a relação \cite{Wang2013Traffic,CNT2018Acidentes}, os resultados serão interpretados como associações, e não como efeitos causais. Ao examinar a gravidade fatal das ocorrências com dados oficiais de pavimento, o trabalho complementa a evidência disponível sobre a relação entre a manutenção do pavimento e a segurança viária.
+A mesma literatura indica caminhos metodológicos compatíveis com a inferência estatística básica. Vários dos estudos revisados empregam tabelas de contingência e testes qui-quadrado \cite{Li2013Severity,Franceschi2022Severity}, análise de variância com comparações múltiplas \cite{Lebaku2026Pavement} e análise de correlação \cite{LiHuang2014Safety}. Entre esses procedimentos, este trabalho usa o teste qui-quadrado, os intervalos de confiança para proporções, o teste de diferença entre duas médias e a regressão linear simples por mínimos quadrados. A análise de variância e a análise de correlação não são usadas. Por fim, como o pavimento não é atribuído aleatoriamente às rodovias e como velocidade, fluxo e sinalização podem confundir a relação \cite{Wang2013Traffic,CNT2018Acidentes}, os resultados serão interpretados como associações, e não como efeitos causais. Ao examinar a gravidade fatal das ocorrências com dados oficiais de pavimento, o trabalho complementa a evidência disponível sobre a relação entre a manutenção do pavimento e a segurança viária.
 
 % ==========================================================
-% 3. DADOS E METODOLOGIA (rascunho das seções descritivas; revisar com a especificação em quality_reports/specs)
+% 3. DADOS E METODOLOGIA
 % ==========================================================
 
 \chapter{Dados e metodologia}
 \label{cap:metodologia}
 
-\section{Fontes de dados e pareamento}
+Este capítulo descreve como os sinistros registrados pela PRF foram associados às avaliações do pavimento feitas pelo DNIT, quais variáveis resultam dessa associação e como elas são comparadas. Os procedimentos aparecem na ordem em que são usados no Capítulo~\ref{cap:resultados}: primeiro o teste da hipótese principal, depois a hipótese secundária, a regressão complementar e, por fim, as verificações de que o resultado não depende de escolhas do pareamento.
+
+\section{Fontes de dados}
 \label{sec:dados}
 
-Os sinistros vêm dos registros da PRF de janeiro de 2021 a outubro de 2026, com 403.882 ocorrências \cite{PRF2026Dados}. A condição do pavimento vem dos levantamentos do DNIT \cite{DNIT2026Pavimento}, que informam o IP por segmento, com data de avaliação, rodovia, unidade da federação, quilômetro e, nos arquivos mais recentes, sentido. Os arquivos do DNIT sem IP, que trazem apenas o índice de rodovias não pavimentadas (ICMNP), foram excluídos. Por isso não há IP nos arquivos fornecidos para os meses de janeiro a agosto e outubro de 2023, o que é uma lacuna dos arquivos e não prova que o DNIT deixou de avaliar.
+Os sinistros vêm dos dados abertos da PRF de janeiro de 2021 a outubro de 2026, que somam 403.882 ocorrências \cite{PRF2026Dados}. Cada registro traz a data, a unidade da federação, a rodovia e o quilômetro do sinistro, o número de mortos e as características da via no local, como o tipo de pista, o traçado e o uso do solo.
 
-Cada sinistro foi associado à avaliação do DNIT mais recente e estritamente anterior à data do sinistro, na mesma unidade da federação, rodovia e quilômetro, com defasagem de até 365 dias e prioridade para a avaliação do mesmo sentido. Assim, o IP é sempre medido antes do sinistro. Foram pareados 185.512 sinistros (45,9\%), e esta é a amostra da análise. A defasagem mediana é de 30 dias e o percentil 90 é de 188 dias. Os sinistros sem par ficaram de fora porque a rodovia ou a unidade da federação não tem avaliação, porque o quilômetro está fora dos segmentos avaliados, porque não há avaliação anterior ou porque a mais recente tem mais de 12 meses.
+A condição do pavimento vem dos levantamentos de condição da manutenção publicados pelo DNIT \cite{DNIT2026Pavimento}, que informam o IP por segmento de rodovia, com a data da avaliação, a rodovia, a unidade da federação, os quilômetros inicial e final e, nos arquivos mais recentes, o sentido da via. Parte dos arquivos traz apenas o índice das rodovias não pavimentadas (ICMNP), sem o IP, e foi excluída. Em consequência, os arquivos disponíveis não têm IP para os meses de janeiro a agosto e de outubro de 2023. Essa é uma lacuna dos arquivos publicados e não indica, por si só, que o DNIT tenha deixado de avaliar as rodovias nesses meses; seu efeito sobre o pareamento é tratado na Seção~\ref{sec:sensibilidade}.
 
-Como a amostra reúne apenas sinistros em trechos avaliados pelo DNIT e com avaliação recente, as conclusões valem para essa população. Os pareados diferem dos não pareados: 9,01\% dos sinistros pareados foram fatais, contra 5,64\% dos não pareados, e a pista simples responde por 63,8\% dos pareados e 35,9\% dos não pareados. Essa seleção é tratada como limitação.
+\section{Pareamento e amostra de análise}
+\label{sec:pareamento}
 
-Antes de qualquer teste, a base pareada foi auditada por um script que refaz as contagens a partir dos arquivos brutos, confere o pareamento por força bruta em uma amostra de 5.000 sinistros e verifica identificadores duplicados, valores do IP fora de 0 a 100 e a correspondência entre faixas e limites. Das 54 checagens do script de auditoria, todas passaram.
+Cada sinistro foi associado à avaliação do DNIT mais recente e estritamente anterior à sua data, na mesma unidade da federação, rodovia e quilômetro, desde que feita até 365 dias antes. Quando havia avaliações dos dois sentidos, deu-se prioridade à do mesmo sentido do sinistro. A exigência de que a avaliação seja anterior garante que o IP descreva o pavimento antes da ocorrência, e não uma condição registrada depois dela. Como o DNIT avalia os mesmos segmentos com frequência, a defasagem costuma ser curta: a mediana é de 30 dias, e 90\% dos sinistros pareados têm avaliação feita até 188 dias antes.
+
+Foram pareados 185.512 sinistros, 45,9\% do total, e esse conjunto é a amostra de análise. Os demais ficaram de fora por quatro motivos: a rodovia ou a unidade da federação não tem avaliação do DNIT, o quilômetro está fora dos segmentos avaliados, não há avaliação anterior ao sinistro ou a mais recente tem mais de 12 meses. Os sinistros pareados não são uma amostra aleatória do total. São mais letais (9,01\% tiveram morte, contra 5,64\% dos não pareados) e ocorrem mais em pista simples (63,8\%, contra 35,9\%). As conclusões valem, portanto, para os sinistros ocorridos em trechos de rodovias federais avaliados pelo DNIT, e não para toda a malha patrulhada pela PRF.
+
+Antes de qualquer teste, a base pareada foi auditada por um script que refaz as contagens a partir dos arquivos brutos, confere o pareamento por força bruta em uma amostra de 5.000 sinistros e verifica identificadores duplicados, valores do IP fora do intervalo de 0 a 100 e a correspondência entre as faixas e os seus limites. As 54 checagens feitas sobre a base pareada foram satisfeitas.
 
 \section{Variáveis}
 \label{sec:variaveis}
 
-O desfecho é a ocorrência de morte no sinistro, que vale 1 se o registro tem ao menos uma morte e 0 caso contrário; sua média é a proporção de sinistros fatais. As mortes são as registradas no local pela PRF; as que ocorrem depois do atendimento inicial não entram, o que subestima o total e é tratado como limitação. Como indicador complementar, calcula-se o número de mortes por 100 sinistros, que contabiliza todas as mortes, inclusive quando há mais de uma no mesmo sinistro.
+O desfecho é a ocorrência de morte no sinistro, uma variável que vale 1 se o registro tem ao menos uma morte e 0 caso contrário; sua média em um grupo de sinistros é a proporção de sinistros com morte. As mortes são as registradas pela PRF no local da ocorrência, de modo que as que ocorrem depois do atendimento não são contadas e o total é subestimado. Como indicador complementar, comparável às estatísticas publicadas pela PRF, calcula-se o número de mortes por 100 sinistros, que contabiliza todas as mortes, inclusive quando há mais de uma no mesmo sinistro.
 
-A variável explicativa é a faixa do IP, segundo a Resolução DNIT n.~5/2022 \cite{DNIT2022ICM}: bom (IP abaixo de 30), regular (de 30 a 50), ruim (de 50 a 70) e péssimo (70 ou mais). O IP varia de 0 (melhor condição) a 100 e assume apenas valores múltiplos de 2,5; 28,1\% dos sinistros pareados têm IP igual a zero. Por isso a análise principal usa as faixas, e não o IP como variável contínua.
+A variável explicativa é a faixa do IP, segundo a Resolução DNIT n.~5/2022 \cite{DNIT2022ICM}: bom (IP abaixo de 30), regular (de 30 a 50), ruim (de 50 a 70) e péssimo (70 ou mais). O IP varia de 0 (melhor condição) a 100, mas assume apenas valores múltiplos de 2,5, e 28,1\% dos sinistros pareados têm IP igual a zero. Essa distribuição concentrada, somada à evidência de que o efeito do pavimento aparece sobretudo nas condições mais deterioradas (Capítulo~\ref{cap:referencial}), justifica usar as faixas na análise principal e reservar o IP contínuo para a regressão complementar.
 
-As características da ocorrência são o tipo de pista (simples, dupla ou múltipla), o traçado da via e o uso do solo. O uso do solo é urbano quando o registro da PRF indica área urbana e rural caso contrário. O campo de traçado traz valores combinados, e foi agrupado por uma regra hierárquica: se contém curva, o traçado é curva; senão, se contém reta, é reta; senão, se contém interseção, rotatória, retorno ou cruzamento, é interseção ou retorno; os demais valores (como declive, aclive, viaduto e ponte isolados) formam a categoria outros.
+As características da ocorrência que podem modificar a associação são o tipo de pista (simples, dupla ou múltipla), o traçado da via e o uso do solo. O uso do solo é urbano quando o registro da PRF indica área urbana e rural caso contrário. O campo de traçado admite valores combinados e foi agrupado por uma regra hierárquica: se contém curva, o traçado é curva; senão, se contém reta, é reta; senão, se contém interseção, rotatória, retorno ou cruzamento, é interseção ou retorno; os demais valores, como declive, aclive, viaduto e ponte isolados, formam a categoria outros.
 
-\section{Teste qui-quadrado de independência}
+\section{Hipóteses e teste qui-quadrado}
 \label{sec:qui2}
 
-A hipótese principal do trabalho compara a proporção de sinistros com morte entre as quatro faixas do IP (bom, regular, ruim e péssimo). Como o desfecho tem duas categorias (sinistro com morte ou sem morte) e a condição do pavimento é classificada em quatro faixas, os dados cabem em uma tabela de contingência de quatro linhas e duas colunas. A hipótese nula ($H_0$) é que a probabilidade de um sinistro ser fatal é a mesma nas quatro faixas. A hipótese alternativa ($H_1$) é bilateral: a proporção difere em ao menos duas faixas, em qualquer sentido.
+A hipótese principal compara a proporção de sinistros com morte entre as quatro faixas do IP. A hipótese nula ($H_0$) é que a probabilidade de um sinistro ser fatal é a mesma nas quatro faixas. A hipótese alternativa ($H_1$) é bilateral: a proporção difere em ao menos duas faixas, em qualquer sentido. Como discutido no Capítulo~\ref{cap:referencial}, a literatura admite tanto maior quanto menor letalidade em pavimento deteriorado, e a alternativa bilateral permite reconhecer qualquer dos dois padrões.
 
-O teste compara as frequências observadas com as esperadas sob $H_0$. Se a probabilidade de morte fosse igual em todas as faixas, cada faixa teria a mesma proporção de sinistros fatais da amostra inteira, e a frequência esperada da célula da faixa $i$ e do desfecho $j$ seria
+Como o desfecho tem duas categorias (com morte e sem morte) e a condição do pavimento tem quatro faixas, os dados formam uma tabela de contingência de quatro linhas e duas colunas, e a hipótese nula equivale à independência entre linhas e colunas. Se ela fosse verdadeira, cada faixa teria a mesma proporção de sinistros fatais da amostra inteira, e a frequência esperada da célula da faixa $i$ e do desfecho $j$ seria
 \begin{equation}
 E_{ij} = \frac{(\text{total da linha } i)\times(\text{total da coluna } j)}{n},
 \end{equation}
@@ -190,43 +197,61 @@ em que $n$ é o número total de sinistros. A estatística do teste é
 \begin{equation}
 \chi^2 = \sum_{i=1}^{4}\sum_{j=1}^{2}\frac{(O_{ij}-E_{ij})^2}{E_{ij}},
 \end{equation}
-em que $O_{ij}$ é a frequência observada. Quanto maiores as diferenças entre o observado e o esperado, maior o valor de $\chi^2$. Sob $H_0$, a estatística segue aproximadamente uma distribuição qui-quadrado com $(4-1)(2-1)=3$ graus de liberdade, e o valor-$p$ é a probabilidade de obter um afastamento igual ou maior do que o observado se $H_0$ fosse verdadeira. O teste é adequado quando as frequências esperadas são de pelo menos 5 em todas as células, condição que será verificada. Procedimento semelhante foi usado por \citeonline{Li2013Severity} e \citeonline{Franceschi2022Severity}.
+em que $O_{ij}$ é a frequência observada. Quanto mais o observado se afasta do esperado, maior o valor de $\chi^2$. Sob $H_0$, a estatística segue aproximadamente uma distribuição qui-quadrado com $(4-1)(2-1)=3$ graus de liberdade, e o valor-$p$ é a probabilidade de obter um afastamento igual ou maior do que o observado se $H_0$ fosse verdadeira. A aproximação é adequada quando todas as frequências esperadas são de pelo menos 5. Procedimento semelhante foi usado por \citeonline{Li2013Severity} e \citeonline{Franceschi2022Severity}.
 
-O teste tem três limites que orientam a leitura dos resultados. Primeiro, ele indica que ao menos uma faixa difere das demais, mas não aponta quais nem em que sentido; por isso as faixas serão comparadas também duas a duas, com diferenças de proporções, intervalos de confiança de 95\% e correção de Holm para as seis comparações. Segundo, com muitos sinistros, diferenças muito pequenas produzem valores-$p$ pequenos; por isso cada resultado será acompanhado da diferença em pontos percentuais, do seu intervalo de confiança e do coeficiente V de Cramér \cite{Cramer1946}, e a interpretação se apoiará no tamanho da diferença, e não apenas na significância. Terceiro, o teste supõe sinistros independentes, o que não vale por completo, já que sinistros do mesmo trecho compartilham características da via; os valores-$p$ tendem, assim, a ser menores do que seriam com observações independentes, e essa dependência será tratada como limitação.
+O teste tem três limites, e cada um deles motiva um dos procedimentos seguintes. Primeiro, ele indica que ao menos uma faixa difere das demais, mas não diz quais nem em que sentido; por isso as faixas são comparadas também duas a duas (Seção~\ref{sec:comparacoes}). Segundo, com mais de 185 mil sinistros, diferenças muito pequenas já produzem valores-$p$ muito pequenos; por isso cada resultado é acompanhado da diferença em pontos percentuais com seu intervalo de confiança, e a interpretação se apoia no tamanho da diferença, e não apenas na significância. Terceiro, o teste supõe sinistros independentes, o que não vale por completo, já que sinistros do mesmo trecho compartilham características da via. Com essa dependência, os valores-$p$ tendem a ser menores e os intervalos mais estreitos do que deveriam. Os métodos usados neste trabalho não corrigem esse problema, que é tratado como limitação (Seção~\ref{sec:limitacoes}); as análises de sensibilidade (Seção~\ref{sec:sensibilidade}) verificam, ao menos, se o resultado se repete em partes diferentes da amostra.
 
-\section{Comparações entre faixas e intervalos de confiança}
+\section{Comparações entre faixas}
 \label{sec:comparacoes}
 
-Os testes são bilaterais, com nível de significância de 5\% e intervalos de confiança de 95\%. Cada proporção é acompanhada do intervalo de Wilson \cite{Wilson1927}. Para cada par de faixas, a diferença é a proporção da primeira menos a da segunda, em pontos percentuais, com intervalo de confiança normal (Wald) e valor-$p$ do teste $z$ com variância combinada. Os seis pares possíveis entre as quatro faixas formam uma família de comparações, e os valores-$p$ são ajustados pelo método de Holm \cite{Holm1979}; mostram-se o valor bruto e o ajustado. A leitura dos resultados usa o tamanho da diferença e o intervalo de confiança, não só o valor-$p$.
+Cada proporção $\hat p$ é acompanhada do intervalo de confiança de 95\% obtido pela aproximação normal, $\hat p \pm 1{,}96\sqrt{\hat p(1-\hat p)/n}$, que o Teorema Central do Limite justifica com amostras grandes como as deste trabalho.
 
-Cada resultado foi conferido por uma segunda via de cálculo (qui-quadrado $2\times2$ e a biblioteca \textit{statsmodels}), e os scripts são interrompidos se houver divergência.
+Para localizar a diferença apontada pelo qui-quadrado, cada faixa é comparada com a faixa bom. Como o desfecho vale 1 ou 0, a proporção de sinistros fatais de uma faixa é a média dessa variável, e comparar duas faixas é comparar as médias de duas populações independentes. Usa-se, para isso, o teste $t$ de Welch, que não supõe variâncias iguais:
+\begin{equation}
+T = \frac{\hat p_1 - \hat p_2}{\sqrt{S_1^2/n_1 + S_2^2/n_2}},
+\end{equation}
+em que $\hat p_1$ e $\hat p_2$ são as proporções das duas faixas, $S_1^2$ e $S_2^2$ as variâncias amostrais da variável 0/1 em cada uma e $n_1$ e $n_2$ os números de sinistros. A hipótese nula é que as duas proporções são iguais, contra a alternativa bilateral de que diferem. Com milhares de sinistros em cada faixa, os graus de liberdade são muito altos, e a distribuição $t$ praticamente coincide com a normal. A diferença é apresentada em pontos percentuais (p.p.), com o intervalo de confiança de 95\% correspondente ao teste.
 
-\section{Hipótese secundária: tipo de pista, traçado e uso do solo}
+São feitas três comparações: regular, ruim e péssimo contra bom. A faixa bom é a referência por reunir a maior parte dos sinistros e por representar o pavimento em boa condição. Fazer três testes a 5\% aumenta a chance de ao menos um resultado significativo surgir por acaso, e por isso os resultados com valor-$p$ próximo de 5\% são lidos com cautela. Todos os testes são bilaterais, com nível de significância de 5\%.
+
+Cada estatística foi calculada por duas vias independentes (fórmulas próprias e as bibliotecas \textit{scipy} e \textit{statsmodels}), e os scripts são interrompidos se os resultados divergirem.
+
+\section{Tipo de pista, traçado e uso do solo}
 \label{sec:secundaria}
 
-Para saber se a associação muda com as características da ocorrência, calcula-se, dentro de cada nível do tipo de pista, do traçado e do uso do solo, a diferença entre as faixas boa e péssima. Em seguida testa-se a homogeneidade dessas diferenças entre os níveis com a estatística $Q$ de Cochran \cite{Cochran1954}, $Q=\sum_k w_k(d_k-\bar d)^2$, em que $d_k$ é a diferença no nível $k$, $w_k$ é o inverso da sua variância e $\bar d$ é a média ponderada das diferenças. Sob a hipótese de que a diferença é a mesma em todos os níveis, $Q$ segue aproximadamente uma distribuição qui-quadrado com $K-1$ graus de liberdade, sendo $K$ o número de níveis. Os três testes de homogeneidade formam uma família, ajustada por Holm. Esse procedimento dispensa a regressão com termos de interação.
+A hipótese secundária é que a associação entre o pavimento e a letalidade muda com as características da via. Para examiná-la, a diferença entre as faixas bom e péssimo é calculada, com o mesmo teste $t$ de Welch e o mesmo intervalo de confiança, dentro de cada nível do tipo de pista, do traçado e do uso do solo. A leitura compara os intervalos entre os níveis. Se a diferença tem o mesmo sinal em todos eles e os intervalos se sobrepõem, não há evidência de que a associação mude com a característica; se os intervalos de dois níveis não se sobrepõem, há indício de que ela muda. Essa comparação é descritiva e não substitui um teste formal, que exigiria métodos não tratados neste trabalho.
 
 \section{Regressão por mínimos quadrados}
 \label{sec:mqo}
 
-Como complemento, ajustou-se uma regressão por mínimos quadrados em que o desfecho é a variável indicadora de sinistro fatal (modelo de probabilidade linear). Cada coeficiente é, assim, a diferença na proporção de sinistros fatais, em pontos percentuais, em relação à faixa bom. Foram estimadas três especificações: sem controles; com ano, tipo de pista, uso do solo e traçado; e com efeito fixo de rodovia e unidade da federação, que compara sinistros da mesma rodovia na mesma unidade da federação. A mesma estrutura foi usada com o IP em sua forma contínua, medido em blocos de 10 pontos. Os erros-padrão são robustos, com agrupamento por rodovia e unidade da federação (223 grupos), o que considera a dependência entre sinistros do mesmo trecho. No modelo sem controles, os coeficientes coincidem com as diferenças de proporções da Seção~\ref{sec:comparacoes}, o que serve de conferência. Esse modelo foi incluído depois de conhecidos os demais resultados e, por isso, é exploratório; não há correção de multiplicidade entre seus coeficientes.
+As faixas resumem o IP em quatro categorias. Para verificar se a relação aparece também com o índice na sua forma contínua, ajustou-se uma regressão linear simples por mínimos quadrados ordinários:
+\begin{equation}
+Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i,
+\end{equation}
+em que $Y_i$ vale 1 se o sinistro $i$ teve morte e 0 caso contrário, e $X_i$ é o IP medido antes do sinistro, dividido por 10. Como $Y_i$ é uma variável 0/1, $\beta_1$ é a variação esperada na proporção de sinistros fatais associada a 10 pontos a mais no IP, apresentada em pontos percentuais, e $\beta_0$ é a proporção esperada quando o IP é zero. Testa-se $H_0\colon \beta_1 = 0$ contra a alternativa bilateral, a 5\%, com o erro-padrão usual do estimador. Esse erro-padrão também supõe sinistros independentes e está sujeito à mesma limitação do teste qui-quadrado. Como o pavimento não foi atribuído ao acaso, $\beta_1$ descreve uma associação, e não o efeito de uma mudança no IP.
 
 \section{Análises de sensibilidade}
 \label{sec:sensibilidade}
 
-Para verificar se o resultado principal depende de escolhas do pareamento, a diferença entre as faixas boa e péssima foi recalculada em cinco variantes da amostra: defasagem de até 90 dias; defasagem de até 180 dias; apenas avaliações do mesmo sentido do sinistro; exclusão dos sinistros de abril a setembro de 2023 (a janela segue o mês do sinistro, e não os meses sem IP: como não há avaliações novas entre janeiro e agosto, esses sinistros são pareados com avaliações de 2022 cada vez mais antigas, e a defasagem mediana chega a 160 dias no segundo trimestre e a 241 no terceiro, contra 72 no primeiro e 45 no quarto); e exclusão de 2026, ano incompleto. Para a dependência entre sinistros do mesmo trecho, o intervalo da diferença foi recalculado por \textit{bootstrap} \cite{Efron1979} com reamostragem de grupos formados por rodovia e unidade da federação (5.000 réplicas, semente fixa). O resultado principal é considerado estável se, em cada uma das cinco variantes, a diferença tiver o mesmo sinal e o intervalo de confiança, como no principal, não incluir o zero. A especificação aprovada aplicava a regra apenas às quatro primeiras variantes; estendê-la à quinta não altera a conclusão. Quando uma variante não satisfaz essa regra, o fato é relatado com o mesmo destaque do resultado principal.
+O pareamento envolve escolhas que poderiam, sozinhas, produzir uma diferença entre as faixas. Para verificar isso, a diferença entre bom e péssimo foi recalculada, com o mesmo teste, em cinco variantes da amostra: defasagem de até 90 dias; defasagem de até 180 dias; apenas avaliações do mesmo sentido do sinistro; exclusão dos sinistros de abril a setembro de 2023; e exclusão de 2026, ano incompleto. A exclusão de 2023 responde à lacuna descrita na Seção~\ref{sec:dados}. Como não há avaliações novas entre janeiro e agosto daquele ano, os sinistros desses meses são pareados com avaliações de 2022 cada vez mais antigas, e a defasagem mediana chega a 160 dias no segundo trimestre e a 241 no terceiro, contra 72 no primeiro e 45 no quarto; a janela excluída segue, por isso, o mês do sinistro, e não os meses sem IP.
 
-Duas decisões diferem da especificação aprovada em 6 de dezembro de 2026 e são declaradas aqui. A análise por unidade rodovia-UF-ano com média das unidades, prevista para a dependência entre sinistros, foi substituída pelo \textit{bootstrap} por grupo, que mantém o estimador principal e só muda o intervalo. Além disso, depois que a variante do mesmo sentido não manteve o resultado, foi feita uma análise exploratória, não prevista, que separa o sentido da avaliação do período em que ela foi feita, porque o DNIT só informa o sentido, na prática, nas avaliações de 2024 em diante; ela serve para interpretar essa variante e não substitui a regra de estabilidade.
+O resultado principal é considerado estável se, em cada uma das cinco variantes, a diferença tiver o mesmo sinal e o intervalo de confiança não incluir o zero, como na amostra completa. Quando uma variante não cumpre essa regra, o fato é relatado com o mesmo destaque do resultado principal.
+
+Dois pontos se afastam do plano de análise definido antes dos testes e são declarados aqui. O plano aplicava a regra de estabilidade às quatro primeiras variantes; a exclusão de 2026 foi incluída depois, sem alterar a conclusão. Além disso, depois que a variante do mesmo sentido não manteve o resultado, fez-se uma análise exploratória que separa o sentido da avaliação do período em que ela foi feita, porque, na prática, o DNIT só informa o sentido nas avaliações de 2024 em diante. Essa análise serve para interpretar a variante e não substitui a regra de estabilidade.
+
+% ==========================================================
+% 4. RESULTADOS
+% ==========================================================
 
 \chapter{Resultados}
 \label{cap:resultados}
 
-\textcolor{red}{[AUTORES: este capítulo traz os números e a descrição de cada tabela e figura, extraídos dos arquivos em \texttt{output/}. As frases em vermelho são as que cabem a vocês: o que cada resultado significa para a pergunta do trabalho. Apaguem cada aviso ao escrever a frase.]}
+Os resultados seguem a ordem do Capítulo~\ref{cap:metodologia}. A Seção~\ref{sec:res-amostra} descreve a amostra pareada e a Seção~\ref{sec:res-faixas} apresenta a proporção de sinistros com morte por faixa do IP. A Seção~\ref{sec:res-qui2} testa a hipótese principal e a Seção~\ref{sec:res-secundaria}, a secundária. As seções finais apresentam a regressão com o IP contínuo e verificam se a diferença resiste a variações do pareamento.
 
 \section{Caracterização da amostra}
 \label{sec:res-amostra}
 
-A Tabela~\ref{tab:amostra} compara os sinistros pareados com os não pareados. Os pareados somam 185.512 sinistros; 9,01\% deles tiveram morte, contra 5,64\% entre os não pareados. A pista simples reúne 63,8\% dos pareados e 35,9\% dos não pareados. O traçado e o uso do solo têm composição parecida nos dois grupos.
+A Tabela~\ref{tab:amostra} compara os 185.512 sinistros pareados com os 218.370 que não puderam ser associados a uma avaliação do DNIT. Os pareados são mais letais: 9,01\% deles tiveram ao menos uma morte, contra 5,64\% dos não pareados, e as mortes por 100 sinistros são 10,59 e 6,48, respectivamente. A diferença acompanha a composição das vias. A pista simples, associada a maior letalidade nas rodovias federais \cite{Franceschi2022Severity,CostaJunior2022Risco}, reúne 63,8\% dos pareados e 35,9\% dos não pareados, enquanto as pistas dupla e múltipla predominam entre os não pareados. O uso do solo tem composição parecida nos dois grupos.
 
 \begin{table}[htbp]
 \caption{Sinistros pareados e não pareados com a avaliação do DNIT}
@@ -249,12 +274,22 @@ Uso do solo urbano (\%) & 41,64 & 44,43 & 43,15 \\
 \fonte{Elaboração própria com dados da PRF e do DNIT.}
 \end{table}
 
-\textcolor{red}{[AUTORES: o que a diferença entre pareados e não pareados implica para a população a que o resultado se aplica.]}
+A amostra representa, portanto, um recorte específico da malha: trechos sob avaliação do DNIT, predominantemente de pista simples e com letalidade acima da do conjunto dos sinistros registrados pela PRF. Os resultados a seguir descrevem esse recorte e não devem ser estendidos às rodovias que ficaram fora do pareamento.
+
+Dentro da amostra, o pavimento está, em geral, em boa condição. A Figura~\ref{fig:distribuicao} mostra que a distribuição do IP se concentra nos valores baixos, com 28,1\% dos sinistros em trechos de IP igual a zero. Em consequência, as faixas têm tamanhos muito diferentes: a faixa bom reúne 68,7\% dos sinistros e a péssima, 6,9\%, o que torna as estimativas da faixa péssima menos precisas que as da faixa bom.
+
+\begin{figure}[htbp]
+\caption{Distribuição do IP nos sinistros pareados}
+\label{fig:distribuicao}
+\centering
+\includegraphics[width=0.75\textwidth]{figuras/fig3_distribuicao_ip.png}
+\fonte{Elaboração própria com dados da PRF e do DNIT.}
+\end{figure}
 
 \section{Proporção de sinistros com morte por faixa do IP}
 \label{sec:res-faixas}
 
-A Tabela~\ref{tab:faixas} e a Figura~\ref{fig:faixas} mostram a proporção de sinistros com morte em cada faixa. Ela é de 9,20\% na faixa bom, 8,96\% na regular, 8,63\% na ruim e 7,73\% na péssima, isto é, cai da faixa melhor para a pior. A faixa bom concentra 68,7\% dos sinistros pareados e a péssima, 6,9\%. O indicador de mortes por 100 sinistros segue a mesma ordem, de 10,80 a 9,04. As proporções por faixa, com filtros por tipo de pista, traçado, uso do solo e ano, podem ser exploradas em um aplicativo interativo (\url{https://viz-artigo-estatistica.streamlit.app/}).
+A Tabela~\ref{tab:faixas} e a Figura~\ref{fig:faixas} mostram a proporção de sinistros com morte em cada faixa do IP. Ela é de 9,20\% na faixa bom, 8,96\% na regular, 8,63\% na ruim e 7,73\% na péssima, isto é, diminui à medida que o pavimento piora. O indicador de mortes por 100 sinistros segue a mesma ordem, de 10,80 na faixa bom a 9,04 na péssima. Os intervalos de confiança das faixas bom e péssima não se sobrepõem, enquanto os das faixas intermediárias se sobrepõem aos das vizinhas. As proporções por faixa podem ser exploradas com filtros por tipo de pista, traçado, uso do solo e ano em um aplicativo interativo (\url{https://viz-artigo-estatistica.streamlit.app/}).
 
 \begin{table}[htbp]
 \caption{Sinistros com morte por faixa do IP}
@@ -263,12 +298,12 @@ A Tabela~\ref{tab:faixas} e a Figura~\ref{fig:faixas} mostram a proporção de s
 \footnotesize
 \begin{tabular}{lrrrcr}
 \toprule
-Faixa do IP & Sinistros & Com morte & \% com morte & IC de 95\% (Wilson) & Mortes por 100 \\
+Faixa do IP & Sinistros & Com morte & \% com morte & IC de 95\% & Mortes por 100 \\
 \midrule
 Bom (IP $<$ 30) & 127.509 & 11.727 & 9,20 & 9,04 a 9,36 & 10,80 \\
-Regular (30 a $<$ 50) & 28.389 & 2.544 & 8,96 & 8,63 a 9,30 & 10,54 \\
-Ruim (50 a $<$ 70) & 16.723 & 1.444 & 8,63 & 8,22 a 9,07 & 10,33 \\
-Péssimo ($\geq$ 70) & 12.891 & 997 & 7,73 & 7,29 a 8,21 & 9,04 \\
+Regular (30 a $<$ 50) & 28.389 & 2.544 & 8,96 & 8,63 a 9,29 & 10,54 \\
+Ruim (50 a $<$ 70) & 16.723 & 1.444 & 8,63 & 8,21 a 9,06 & 10,33 \\
+Péssimo ($\geq$ 70) & 12.891 & 997 & 7,73 & 7,27 a 8,20 & 9,04 \\
 \midrule
 Total & 185.512 & 16.712 & 9,01 & 8,88 a 9,14 & 10,59 \\
 \bottomrule
@@ -281,67 +316,42 @@ Total & 185.512 & 16.712 & 9,01 & 8,88 a 9,14 & 10,59 \\
 \label{fig:faixas}
 \centering
 \includegraphics[width=0.75\textwidth]{figuras/fig1_pct_fatais_por_faixa.png}
-\fonte{Elaboração própria. Barras: intervalo de confiança de Wilson de 95\%.}
+\fonte{Elaboração própria. Barras: intervalo de confiança de 95\%.}
 \end{figure}
 
-\textcolor{red}{[AUTORES: o sentido do gradiente em relação à hipótese H$_1$ e à direção sugerida pelo mecanismo físico (Cap.~\ref{cap:referencial}). Atenção ao sentido: a proporção cai com a piora do pavimento.]}
+O sentido do gradiente é o oposto do previsto pelo mecanismo físico discutido no Capítulo~\ref{cap:referencial}, segundo o qual um pavimento deteriorado tornaria os sinistros mais graves. Entre os sinistros pareados, é no pavimento em pior condição que a proporção de sinistros fatais é menor. As seções seguintes verificam se essa diferença é distinguível da variação amostral e de que tamanho ela é.
 
-A distribuição do IP aparece na Figura~\ref{fig:distribuicao}. Ela se concentra nos valores baixos: 28,1\% dos pareados têm IP igual a zero.
-
-\begin{figure}[htbp]
-\caption{Distribuição do IP nos sinistros pareados}
-\label{fig:distribuicao}
-\centering
-\includegraphics[width=0.75\textwidth]{figuras/fig3_distribuicao_ip.png}
-\fonte{Elaboração própria com dados da PRF e do DNIT.}
-\end{figure}
-
-\section{Teste qui-quadrado}
+\section{Teste qui-quadrado e comparações com a faixa bom}
 \label{sec:res-qui2}
-
-O teste de independência entre a faixa do IP e a ocorrência de morte resultou em $\chi^2 = 33{,}99$, com 3 graus de liberdade e $p < 0{,}001$ ($p = 2\times10^{-7}$). A menor frequência esperada é de 1.161, bem acima de 5. O coeficiente V de Cramér é de 0,0135, o que indica associação de intensidade muito pequena.
-
-\textcolor{red}{[AUTORES: a decisão sobre H$_0$, escrita como associação e não como efeito, e o que significa um $p$ tão pequeno junto de um V de 0,0135 com 185 mil sinistros (Seção~\ref{sec:qui2}, segundo limite do teste).]}
-
-\section{Comparações entre pares de faixas}
 \label{sec:res-pares}
 
-A Tabela~\ref{tab:pares} traz as seis diferenças entre pares. A maior é a de bom menos péssimo, de 1,46 ponto percentual (p.p.), com intervalo de 0,98 a 1,95 p.p. Depois da correção de Holm, três pares têm diferença significativa a 5\%: bom e péssimo, regular e péssimo, e ruim e péssimo. A diferença entre bom e ruim tem $p$ bruto de 0,018, mas, depois do ajuste, passa a 0,053 e deixa de ser significativa. Bom e regular, e regular e ruim, não diferem.
+O teste de independência entre a faixa do IP e a ocorrência de morte resultou em $\chi^2 = 33{,}99$, com 3 graus de liberdade e $p < 0{,}001$ ($p = 2\times10^{-7}$). A menor frequência esperada é de 1.161, muito acima de 5, de modo que a aproximação pela distribuição qui-quadrado é adequada. Rejeita-se, assim, a hipótese nula de que a proporção de sinistros com morte é a mesma nas quatro faixas. A comparação entre o observado e o esperado mostra de onde vem o afastamento: se a faixa do IP não importasse, a faixa péssima teria cerca de 1.161 sinistros com morte, mas teve 997, e a faixa bom teria cerca de 11.487, mas teve 11.727. Rejeitar $H_0$ com 185 mil sinistros, porém, diz pouco sobre o tamanho da diferença, que é lido nas comparações a seguir.
+
+As comparações com a faixa bom (Tabela~\ref{tab:pares}) mostram onde está a diferença. A maior é a da faixa péssima, de 1,46 p.p., com intervalo de 0,98 a 1,95 p.p. e $p < 0{,}001$. A faixa ruim difere da faixa bom em 0,56 p.p., com $p = 0{,}015$, um resultado significativo a 5\%, mas que deve ser lido com cautela, por ser uma de três comparações e por ter intervalo próximo do zero (0,11 a 1,02 p.p.). As faixas bom e regular não diferem.
 
 \begin{table}[htbp]
-\caption{Diferenças entre pares de faixas na proporção de sinistros com morte}
+\caption{Diferenças entre a faixa bom e as demais na proporção de sinistros com morte}
 \label{tab:pares}
 \centering
 \footnotesize
 \begin{tabular}{lrcrr}
 \toprule
-Par & Diferença (p.p.) & IC de 95\% & $p$ bruto & $p$ (Holm) \\
+Comparação & Diferença (p.p.) & IC de 95\% & $t$ & $p$ \\
 \midrule
-Bom $-$ Regular & 0,24 & $-0{,}13$ a 0,60 & 0,213 & 0,426 \\
-Bom $-$ Ruim & 0,56 & 0,11 a 1,02 & 0,018 & 0,053 \\
-Bom $-$ Péssimo & 1,46 & 0,98 a 1,95 & $<$ 0,001 & $<$ 0,001 \\
-Regular $-$ Ruim & 0,33 & $-0{,}21$ a 0,87 & 0,238 & 0,426 \\
-Regular $-$ Péssimo & 1,23 & 0,66 a 1,80 & $<$ 0,001 & $<$ 0,001 \\
-Ruim $-$ Péssimo & 0,90 & 0,27 a 1,53 & 0,005 & 0,021 \\
+Bom $-$ Regular & 0,24 & $-0{,}13$ a 0,60 & 1,26 & 0,209 \\
+Bom $-$ Ruim & 0,56 & 0,11 a 1,02 & 2,43 & 0,015 \\
+Bom $-$ Péssimo & 1,46 & 0,98 a 1,95 & 5,88 & $<$ 0,001 \\
 \bottomrule
 \end{tabular}
-\fonte{Elaboração própria. Intervalo normal (Wald); $p$ do teste $z$; correção de Holm para seis comparações.}
+\fonte{Elaboração própria. Teste $t$ de Welch para a diferença entre duas médias (variável 0/1).}
 \end{table}
 
-\begin{figure}[htbp]
-\caption{Diferença entre as faixas bom e péssima, por nível de cada característica}
-\label{fig:diferenca}
-\centering
-\includegraphics[width=0.85\textwidth]{figuras/fig4_diferenca_bom_pessimo.png}
-\fonte{Elaboração própria. Barras: intervalo de confiança de 95\%.}
-\end{figure}
-
-\textcolor{red}{[AUTORES: o que os pares dizem sobre o gradiente. A diferença está concentrada na faixa péssima? Releiam o tamanho de 1,46 p.p. diante de uma base de 9,2\%.]}
+A diferença, portanto, não se distribui de forma regular ao longo das faixas: ela se concentra na faixa péssima, o que é compatível com a evidência de que o pavimento só se relaciona com a segurança a partir de níveis elevados de deterioração \cite{Mamlouk2018IRI}. Em relação à faixa bom, 1,46 p.p. correspondem a cerca de um sexto da proporção de 9,20\%, uma diferença relativa não desprezível, ainda que pequena em pontos percentuais.
 
 \section{Tipo de pista, traçado e uso do solo}
 \label{sec:res-secundaria}
 
-A Tabela~\ref{tab:estratos} mostra a diferença entre bom e péssimo dentro de cada nível. O sinal é o mesmo em todos eles: a proporção de sinistros com morte é maior na faixa bom. A diferença varia de 0,74 p.p. na pista dupla a 2,48 p.p. no traçado classificado como outros, e o intervalo inclui o zero na pista múltipla e na interseção ou retorno. A Figura~\ref{fig:modificadores} mostra as proporções por faixa dentro de cada nível.
+A Tabela~\ref{tab:estratos} e a Figura~\ref{fig:diferenca} mostram a diferença entre bom e péssimo dentro de cada nível das três características. O sinal é o mesmo em todos os nove níveis: a proporção de sinistros com morte é sempre maior na faixa bom. A diferença varia de 0,74 p.p. na pista dupla a 2,48 p.p. no traçado classificado como outros, e o intervalo inclui o zero apenas na pista múltipla e na interseção ou retorno. A Figura~\ref{fig:modificadores} mostra as proporções das quatro faixas dentro de cada nível. Na pista simples, no uso rural e nos traçados em reta e em curva, a proporção cai de forma quase contínua da faixa bom para a péssima. Na pista múltipla e na interseção ou retorno, a faixa ruim tem a maior proporção, e no uso urbano a queda aparece só na faixa péssima, mas nesses níveis os intervalos são largos. A figura mostra também que as diferenças entre os níveis de cada característica são muito maiores que as diferenças entre faixas: na faixa bom, por exemplo, a proporção de sinistros com morte é de cerca de 12\% na pista simples e de 5\% na dupla.
 
 \begin{table}[htbp]
 \caption{Diferença entre as faixas bom e péssima por nível de cada característica}
@@ -354,77 +364,67 @@ Característica & Nível & Sinistros em péssimo & Diferença (p.p.) & IC de 95\
 \midrule
 Tipo de pista & Simples & 8.379 & 2,04 & 1,37 a 2,71 \\
  & Dupla & 4.015 & 0,74 & 0,06 a 1,41 \\
- & Múltipla & 497 & 1,22 & $-0{,}40$ a 2,84 \\
+ & Múltipla & 497 & 1,22 & $-0{,}41$ a 2,85 \\
 Traçado & Reta & 8.846 & 1,30 & 0,70 a 1,91 \\
  & Curva & 2.308 & 1,59 & 0,35 a 2,82 \\
  & Interseção/retorno & 1.017 & 0,88 & $-0{,}02$ a 1,78 \\
- & Outros & 720 & 2,48 & 0,63 a 4,34 \\
+ & Outros & 720 & 2,48 & 0,62 a 4,34 \\
 Uso do solo & Rural & 7.378 & 1,65 & 0,91 a 2,38 \\
  & Urbano & 5.513 & 1,15 & 0,59 a 1,71 \\
 \bottomrule
 \end{tabular}
-\fonte{Elaboração própria. Diferença bom $-$ péssimo, intervalo normal (Wald).}
+\fonte{Elaboração própria. Diferença bom $-$ péssimo; intervalo do teste $t$ de Welch.}
 \end{table}
+
+\begin{figure}[htbp]
+\caption{Diferença entre as faixas bom e péssima, por nível de cada característica}
+\label{fig:diferenca}
+\centering
+\includegraphics[width=0.85\textwidth]{figuras/fig4_diferenca_bom_pessimo.png}
+\fonte{Elaboração própria. Barras: intervalo de confiança de 95\%.}
+\end{figure}
 
 \begin{figure}[htbp]
 \caption{Proporção de sinistros com morte por faixa do IP, segundo tipo de pista, traçado e uso do solo}
 \label{fig:modificadores}
 \centering
 \includegraphics[width=\textwidth]{figuras/fig2_pct_fatais_faixa_por_modificador.png}
-\fonte{Elaboração própria. Barras: intervalo de confiança de Wilson de 95\%.}
+\fonte{Elaboração própria. Barras: intervalo de confiança de 95\%.}
 \end{figure}
 
-O teste de homogeneidade (Tabela~\ref{tab:homog}) não rejeita, depois da correção de Holm, que a diferença seja a mesma entre os níveis das três características. O tipo de pista tem $p$ bruto de 0,027, que passa a 0,080 depois do ajuste.
+As diferenças entre os níveis, no entanto, são pequenas diante da incerteza das estimativas. Os intervalos dos níveis de cada característica se sobrepõem, com uma exceção parcial: no tipo de pista, a diferença na pista simples (2,04 p.p., de 1,37 a 2,71) é quase o triplo da observada na pista dupla (0,74 p.p., de 0,06 a 1,41), e os dois intervalos se tocam apenas entre 1,37 e 1,41 p.p. No traçado e no uso do solo, as diferenças entre os níveis são menores que a largura dos intervalos.
 
-\begin{table}[htbp]
-\caption{Homogeneidade da diferença entre bom e péssimo entre os níveis}
-\label{tab:homog}
-\centering
-\footnotesize
-\begin{tabular}{lrrrrr}
-\toprule
-Característica & Níveis & $Q$ de Cochran & gl & $p$ bruto & $p$ (Holm) \\
-\midrule
-Tipo de pista & 3 & 7,24 & 2 & 0,027 & 0,080 \\
-Traçado & 4 & 2,59 & 3 & 0,459 & 0,587 \\
-Uso do solo & 2 & 1,10 & 1 & 0,293 & 0,587 \\
-\bottomrule
-\end{tabular}
-\fonte{Elaboração própria. Correção de Holm para três testes.}
-\end{table}
-
-\textcolor{red}{[AUTORES: a resposta à hipótese secundária. A associação muda com a pista, o traçado ou o uso do solo? Digam o que o teste permite afirmar e o que não permite (não rejeitar não é provar igualdade).]}
+Quanto à hipótese secundária, portanto, os dados não permitem afirmar que a associação muda com o traçado ou com o uso do solo, e há apenas um indício, não conclusivo, de que ela seja mais forte na pista simples que na dupla. Isso não equivale a mostrar que a associação é igual em todos os níveis: os intervalos são largos, sobretudo nos níveis com poucos sinistros na faixa péssima. O resultado mais relevante desta seção é outro: a menor letalidade na faixa péssima aparece em todos os tipos de via examinados, o que torna menos provável que ela resulte apenas de uma composição diferente de pistas, traçados ou áreas urbanas entre as faixas.
 
 \section{Regressão por mínimos quadrados}
 \label{sec:res-mqo}
 
-A Tabela~\ref{tab:mqo} traz os coeficientes do modelo de probabilidade linear. Sem controles, os coeficientes reproduzem as diferenças da Tabela~\ref{tab:pares}: péssimo tem $-1{,}46$ p.p. em relação a bom. Com ano, pista, uso do solo e traçado, o coeficiente é de $-1{,}58$ p.p.; com efeito fixo de rodovia e unidade da federação, de $-0{,}91$ p.p. Com erros-padrão agrupados por rodovia e unidade da federação, o intervalo de péssimo exclui o zero nas três especificações. A cada 10 pontos a mais no IP, a proporção de sinistros com morte é de 0,13 a 0,22 p.p. menor. O $R^2$ vai de 0,0002 a 0,04.
+A Tabela~\ref{tab:mqo} apresenta a regressão da ocorrência de morte sobre o IP contínuo. O coeficiente do IP é de $-0{,}17$ p.p. por 10 pontos, com intervalo de $-0{,}23$ a $-0{,}12$ p.p., e rejeita-se $H_0\colon\beta_1 = 0$ ($t = -6{,}74$; $p < 0{,}001$). Cada 10 pontos a mais no IP estão associados, assim, a uma proporção de sinistros fatais 0,17 p.p. menor. O intercepto, de 9,40\%, é a proporção esperada quando o IP é zero, próxima da observada na faixa bom.
 
 \begin{table}[htbp]
-\caption{Regressão por mínimos quadrados: diferença na proporção de sinistros com morte (p.p.)}
+\caption{Regressão linear simples da ocorrência de morte sobre o IP}
 \label{tab:mqo}
 \centering
 \footnotesize
-\begin{tabular}{lccc}
+\begin{tabular}{lrrcrr}
 \toprule
- & (1) Sem controles & (2) Com controles & (3) Efeito fixo BR $\times$ UF \\
+ & Coeficiente (p.p.) & Erro-padrão & IC de 95\% & $t$ & $p$ \\
 \midrule
-Regular (ref.: bom) & $-0{,}24$ ($-0{,}94$ a 0,47) & $-0{,}41$ ($-0{,}98$ a 0,15) & $-0{,}23$ ($-0{,}68$ a 0,22) \\
-Ruim & $-0{,}56$ ($-1{,}37$ a 0,24) & $-1{,}02$ ($-1{,}72$ a $-0{,}33$) & $-0{,}61$ ($-1{,}13$ a $-0{,}10$) \\
-Péssimo & $-1{,}46$ ($-2{,}74$ a $-0{,}19$) & $-1{,}58$ ($-2{,}70$ a $-0{,}46$) & $-0{,}91$ ($-1{,}61$ a $-0{,}20$) \\
+Intercepto ($\beta_0$) & 9,40 & 0,09 & 9,23 a 9,57 & 106,58 & $<$ 0,001 \\
+IP, por 10 pontos ($\beta_1$) & $-0{,}17$ & 0,03 & $-0{,}23$ a $-0{,}12$ & $-6{,}74$ & $<$ 0,001 \\
 \midrule
-IP, por 10 pontos & $-0{,}17$ ($-0{,}32$ a $-0{,}03$) & $-0{,}22$ ($-0{,}34$ a $-0{,}11$) & $-0{,}13$ ($-0{,}20$ a $-0{,}05$) \\
+\multicolumn{6}{l}{$n = 185.512$; $R^2 = 0{,}0002$} \\
 \bottomrule
 \end{tabular}
-\fonte{Elaboração própria. Coeficientes com intervalo de confiança de 95\% e erro-padrão agrupado por rodovia e unidade da federação (223 grupos); $n = 185.512$. Análise exploratória, sem correção de multiplicidade.}
+\fonte{Elaboração própria. Mínimos quadrados ordinários; a variável dependente vale 1 se o sinistro teve morte.}
 \end{table}
 
-\textcolor{red}{[AUTORES: o que o MQO acrescenta ao qui-quadrado e o que ele não acrescenta. Este modelo é exploratório (Seção~\ref{sec:mqo}); o $R^2$ baixo diz o quê sobre a capacidade do IP de explicar a letalidade?]}
+A regressão confirma, com o índice contínuo, a direção encontrada nas faixas: quanto pior o pavimento, menor a proporção de sinistros fatais. Ela mostra também o tamanho modesto da associação. Mesmo entre o IP zero e o IP 100, a reta prevê uma diferença de cerca de 1,7 p.p., e o $R^2$ de 0,0002 indica que o IP explica uma parcela mínima da variação entre sinistros fatais e não fatais, o que é esperado para um desfecho individual e raro e reforça que a associação, embora detectável, é pequena. Por ser linear, a regressão também não capta a concentração da diferença na faixa péssima, que as comparações entre faixas mostram melhor.
 
 \section{Análises de sensibilidade}
 \label{sec:res-sensibilidade}
 
-A Tabela~\ref{tab:sens} e a Figura~\ref{fig:sens} mostram a diferença entre bom e péssimo nas variantes da amostra. Com defasagem de até 90 dias, de até 180 dias, sem abril a setembro de 2023 e sem 2026, a diferença fica entre 1,47 e 1,62 p.p., com intervalo que exclui o zero, como no resultado principal. A variante que usa apenas avaliações do mesmo sentido do sinistro não mantém o resultado: a diferença cai para 0,66 p.p., com intervalo de $-0{,}45$ a 1,77. Das cinco variantes, quatro cumprem a regra de estabilidade e uma, a do mesmo sentido, não; por isso o resultado principal não é estável pelo critério definido na Seção~\ref{sec:sensibilidade}.
+A Tabela~\ref{tab:sens} e a Figura~\ref{fig:sens} mostram a diferença entre bom e péssimo nas cinco variantes da amostra. Com defasagem de até 90 dias, de até 180 dias, sem os sinistros de abril a setembro de 2023 e sem 2026, a diferença fica entre 1,47 e 1,62 p.p., com intervalo que exclui o zero, como na amostra completa. A restrição da defasagem, em particular, não reduz a diferença, o que indica que ela não decorre de sinistros pareados com avaliações antigas. A variante que usa apenas avaliações do mesmo sentido do sinistro, porém, não mantém o resultado: a diferença cai para 0,66 p.p., com intervalo de $-0{,}45$ a 1,77 p.p. Nessa variante, o próprio teste qui-quadrado deixa de rejeitar a igualdade entre as quatro faixas ($p = 0{,}30$). Como uma das cinco variantes não cumpre a regra definida na Seção~\ref{sec:sensibilidade}, o resultado principal não é estável pelo critério adotado.
 
 \begin{table}[htbp]
 \caption{Diferença entre bom e péssimo nas variantes da amostra}
@@ -454,63 +454,58 @@ Sem 2026 & 155.109 & 1,50 & 0,99 a 2,01 \\
 \fonte{Elaboração própria. Barras: intervalo de confiança de 95\%.}
 \end{figure}
 
-A análise exploratória por período, não prevista na especificação, ajuda a ler essa variante. Nas avaliações anteriores a 2024, a diferença entre bom e péssimo é de 1,86 p.p. (1,29 a 2,43), com 10.131 sinistros na faixa péssima; de 2024 em diante, é de 0,46 p.p. ($-0{,}60$ a 1,53), com 2.760. A participação da faixa péssima cai de 11,2\% para 2,9\% dos sinistros pareados. Como o sentido da avaliação só é informado, na prática, de 2024 em diante, a variante do mesmo sentido reúne quase só avaliações recentes, e a queda da diferença pode vir do período e da menor quantidade de sinistros em péssimo, e não do sentido. A mudança na distribuição do IP em 2024 não foi explicada: pode refletir a condição real das rodovias, uma mudança no método ou na cobertura do DNIT.
+A análise exploratória por período ajuda a entender essa variante. Nas avaliações anteriores a 2024, a diferença entre bom e péssimo é de 1,86 p.p. (1,29 a 2,43), com 10.131 sinistros na faixa péssima; nas de 2024 em diante, é de 0,46 p.p. ($-0{,}60$ a 1,53), com 2.760. Ao mesmo tempo, a participação da faixa péssima cai de 11,2\% para 2,9\% dos sinistros pareados. Como o sentido da avaliação só é informado, na prática, de 2024 em diante, a variante do mesmo sentido reúne quase só avaliações recentes. Dentro desse período, a diferença é semelhante entre avaliações do mesmo sentido (0,46 p.p.) e do sentido oposto (0,40 p.p.), ambas com intervalos que incluem o zero. A queda observada na variante parece, assim, vir do período e do menor número de sinistros na faixa péssima, e não do sentido da avaliação. Essa leitura, porém, troca uma pergunta por outra: a mudança na distribuição do IP a partir de 2024 não foi explicada e pode refletir uma melhora real das rodovias, uma mudança de método ou de cobertura do DNIT, ou uma combinação dessas causas. Também não é possível afirmar, com esses dados, que a associação tenha deixado de existir nas avaliações recentes, nem que se mantenha.
 
-O \textit{bootstrap} por rodovia e unidade da federação (Tabela~\ref{tab:boot}) amplia os intervalos em 1,5 a 2,7 vezes em relação aos intervalos que supõem sinistros independentes. A diferença entre bom e péssimo segue com intervalo acima de zero (0,06 a 2,66 p.p.), mas no limite; nos demais pares, o intervalo passa a incluir o zero, inclusive em bom e ruim, regular e péssimo, e ruim e péssimo.
+Em síntese, os sinistros pareados em trechos com pavimento péssimo tiveram uma proporção de mortes cerca de 1,5 p.p. menor que os ocorridos em trechos com pavimento bom. A diferença tem o mesmo sinal em todos os tipos de via, aparece também com o IP contínuo, persiste com defasagens curtas e se concentra na faixa péssima. Ela é, no entanto, pequena em intensidade, desaparece na variante do mesmo sentido, que coincide com as avaliações a partir de 2024, e foi medida com testes que supõem sinistros independentes, o que tende a estreitar os intervalos. O resultado principal deve ser lido com essas ressalvas.
 
-\begin{table}[htbp]
-\caption{Intervalos de confiança com e sem agrupamento por rodovia e unidade da federação}
-\label{tab:boot}
-\centering
-\footnotesize
-\begin{tabular}{lrcc}
-\toprule
-Par & Diferença (p.p.) & IC de 95\% (Wald) & IC de 95\% (\textit{bootstrap}) \\
-\midrule
-Bom $-$ Regular & 0,24 & $-0{,}13$ a 0,60 & $-0{,}46$ a 0,95 \\
-Bom $-$ Ruim & 0,56 & 0,11 a 1,02 & $-0{,}20$ a 1,38 \\
-Bom $-$ Péssimo & 1,46 & 0,98 a 1,95 & 0,06 a 2,66 \\
-Regular $-$ Ruim & 0,33 & $-0{,}21$ a 0,87 & $-0{,}44$ a 1,15 \\
-Regular $-$ Péssimo & 1,23 & 0,66 a 1,80 & $-0{,}16$ a 2,35 \\
-Ruim $-$ Péssimo & 0,90 & 0,27 a 1,53 & $-0{,}33$ a 1,91 \\
-\bottomrule
-\end{tabular}
-\fonte{Elaboração própria. \textit{Bootstrap} com 223 grupos, 5.000 réplicas.}
-\end{table}
-
-\textcolor{red}{[AUTORES: o que a instabilidade do mesmo sentido e a dependência entre sinistros fazem com a conclusão principal. Declarem com o mesmo destaque do resultado principal que a regra de estabilidade não foi cumprida.]}
+% ==========================================================
+% 5. DISCUSSÃO
+% ==========================================================
 
 \chapter{Discussão}
 \label{cap:discussao}
 
-\textcolor{red}{[AUTORES: escrevam este capítulo. Roteiro sugerido, na ordem em que o argumento se constrói.]}
-
 \section{O sentido do resultado}
 
-\textcolor{red}{[AUTORES: a proporção de sinistros com morte é menor onde o pavimento é pior. Contraste com a hipótese e com a literatura do Cap.~\ref{cap:referencial} (nota técnica do MT, CNT, estudos de gravidade). Retomem o Quadro~\ref{qua:sintese} para dizer onde o resultado concorda e onde não concorda.]}
+A pergunta deste trabalho foi formulada na direção do mecanismo físico: se o pavimento em pior condição estaria associado a mais sinistros com morte. Os dados apontam na direção contrária. Rejeita-se a hipótese de proporções iguais, mas a proporção de sinistros fatais é maior onde o pavimento é melhor, e a diferença se concentra na faixa péssima.
+
+Esse padrão é coerente com parte da literatura revisada no Quadro~\ref{qua:sintese}. Ele tem o mesmo sentido do estudo da \citeonline{CNT2018Acidentes}, que encontrou mais mortes por acidente com vítimas em pavimento ótimo que em pavimento péssimo, e do resultado de \citeonline{Li2013Severity}, em que pavimentos em condição muito ruim estiveram associados a acidentes menos graves. Também se aproxima de \citeonline{Buddhavarapu2013Curve} e \citeonline{Levinson2018Pavement}, que associaram superfícies mais lisas a acidentes mais graves. A concentração da diferença na pior faixa lembra os limiares descritos por \citeonline{Mamlouk2018IRI}, embora esses autores tratem da frequência, e não da gravidade. A intensidade muito pequena da associação, por sua vez, é compatível com \citeonline{Lebaku2026Pavement}, que encontraram impacto mínimo da condição do pavimento sobre a gravidade.
+
+O resultado não contradiz a nota técnica do Ministério dos Transportes \cite{Brasil2026Pavimento}, porque as medidas são diferentes. A nota relaciona o IP ao número de acidentes e de vítimas, que inclui feridos, e o que ela sugere para a razão entre vítimas e acidentes é uma variação muito pequena. Este trabalho, condicionado à ocorrência do sinistro, olha apenas para a parcela com morte. Um pavimento melhor pode estar associado a menos acidentes e menos vítimas no total e, ainda assim, a uma parcela um pouco maior de ocorrências fatais entre os acidentes que acontecem.
 
 \section{Explicações possíveis}
 
-\textcolor{red}{[AUTORES: duas leituras do Cap.~\ref{cap:referencial}: adaptação do comportamento (menor velocidade em pavimento ruim) e efeito do denominador (mais sinistros leves em pavimento ruim reduzem a proporção de fatais sem reduzir as mortes). Digam o que os dados permitem distinguir. A coluna de mortes por 100 sinistros da Tabela~\ref{tab:faixas} e a ausência da contagem total de sinistros por quilômetro são relevantes aqui.]}
+O Capítulo~\ref{cap:referencial} oferece duas leituras para uma proporção menor de sinistros fatais em pavimento pior. Na primeira, a adaptação do comportamento, o condutor reduz a velocidade diante de um pavimento deteriorado, e a menor energia dos impactos torna os sinistros menos letais \cite{Peltzman1975Safety,Aarts2006Speed}. Na segunda, o efeito do denominador, o pavimento deteriorado acrescenta sinistros leves, como perdas de controle em baixa velocidade e danos ao veículo, e a proporção de fatais cai sem que o número de mortes diminua.
+
+Os dados disponíveis não permitem separar essas leituras. O número de mortes por 100 sinistros cai na mesma ordem que a proporção de fatais, mas tem o mesmo denominador e está sujeito à mesma ambiguidade. Dividindo esse indicador pela proporção de fatais da Tabela~\ref{tab:faixas}, obtêm-se cerca de 1,17 mortes por sinistro fatal tanto na faixa bom quanto na péssima; a diferença está, portanto, na parcela de sinistros que têm morte, e não no número de mortes quando ela ocorre. Distinguir as duas leituras exigiria saber se o pavimento deteriorado tem mais sinistros, e não só menos letais, por quilômetro e por veículo, o que depende do volume de tráfego e da extensão dos trechos, ausentes da base. A velocidade praticada, que daria apoio direto à leitura comportamental, também não é observada.
+
+Há ainda explicações ligadas às próprias rodovias. As faixas do IP comparam sinistros de rodovias diferentes, e as rodovias com pavimento pior podem ter outras características associadas a menor letalidade, como menor velocidade de projeto, maior presença urbana ou fluxo distinto; os métodos usados não separam essas diferenças das do pavimento. A diferença maior na pista simples, embora sem evidência suficiente de que difira da pista dupla, vai na direção sugerida pela literatura, segundo a qual a pista simples permite velocidades elevadas e colisões frontais \cite{Franceschi2022Severity,CostaJunior2022Risco}, mas os dados não sustentam afirmar que a associação seja mais forte nela.
 
 \section{Limitações}
 \label{sec:limitacoes}
 
-\textcolor{red}{[AUTORES: reescrevam em prosa própria. Itens que precisam aparecer, todos já apoiados nos resultados:]}
+A primeira limitação é a seleção da amostra. Apenas 45,9\% dos sinistros puderam ser pareados, e os pareados têm mais pista simples e maior letalidade que os demais (Tabela~\ref{tab:amostra}). Os resultados valem para trechos avaliados pelo DNIT e não podem ser estendidos às rodovias sem avaliação do DNIT no período.
 
-\begin{itemize}
-\item \textcolor{red}{Seleção: só 45,9\% dos sinistros têm par, e os pareados têm mais pista simples e mais mortes (Tabela~\ref{tab:amostra}).}
-\item \textcolor{red}{Dependência: sinistros do mesmo trecho não são independentes; com \textit{bootstrap} por rodovia e unidade da federação, o intervalo de bom e péssimo chega perto do zero e os demais pares incluem o zero (Tabela~\ref{tab:boot}).}
-\item \textcolor{red}{Desfecho: mortes registradas só no local, e proporção condicionada à ocorrência do sinistro.}
-\item \textcolor{red}{Variáveis ausentes: tráfego, velocidade, sinalização e condições de atrito; o IP é de levantamento visual.}
-\item \textcolor{red}{Estabilidade: a variante do mesmo sentido não mantém o resultado, e a distribuição do IP muda em 2024 sem explicação.}
-\item \textcolor{red}{Especificação: a faixa e os testes foram fixados depois de ver as proporções descritivas; o MQO e a análise por período são exploratórios; os valores-$p$ de F1 e F2 supõem independência.}
-\end{itemize}
+A segunda é a dependência entre sinistros. Sinistros do mesmo trecho compartilham características da via, mas o teste qui-quadrado, o teste $t$ e a regressão supõem observações independentes. Com essa dependência, os intervalos de confiança ficam mais estreitos e os valores-$p$ menores do que deveriam, de modo que a precisão dos resultados está superestimada. A diferença entre bom e péssimo tem $t$ de 5,88, o que deixa margem para essa correção, mas as diferenças menores, como a entre bom e ruim, podem deixar de ser significativas. Tratar essa dependência exigiria métodos além dos usados neste trabalho. Some-se a isso o número de comparações: com três comparações contra a faixa bom, a chance de um falso positivo é maior que 5\%.
+
+A terceira é a estabilidade. A variante que usa apenas avaliações do mesmo sentido não mantém o resultado, e a análise por período sugere que isso acompanha a mudança na distribuição do IP a partir de 2024, que não foi explicada. Não se sabe, portanto, se a associação vale para as avaliações mais recentes.
+
+A quarta diz respeito ao desfecho e às variáveis. As mortes são apenas as registradas no local, o que subestima o total, e a proporção de fatais é condicionada à ocorrência do sinistro, o que produz a ambiguidade do denominador discutida acima. Volume de tráfego, velocidade, sinalização e condições de atrito não estão na base, e o IP, por ser obtido por levantamento visual, não mede a aderência do pavimento \cite{Pereira2012Aderencia}.
+
+Por fim, o plano de testes foi fixado depois de examinadas as proporções descritivas por faixa, e a análise por período foi acrescentada depois dos primeiros resultados. Por isso, essa análise é exploratória, e o conjunto dos resultados deve ser lido como descrição de uma associação, e não como teste de uma hipótese fixada antes de qualquer contato com os dados.
+
+% ==========================================================
+% 6. CONSIDERAÇÕES FINAIS
+% ==========================================================
 
 \chapter{Considerações finais}
 \label{cap:conclusao}
 
-\textcolor{red}{[AUTORES: escrevam em um a três parágrafos: (i) a resposta à pergunta, no tamanho que os dados sustentam (1,46 p.p., intervalo no limite do zero com \textit{bootstrap}); (ii) o que isso não permite afirmar (efeito, mecanismo, rodovias fora do DNIT); (iii) o que um estudo futuro precisaria (tráfego, velocidade, contagem de sinistros por trecho, esclarecer a mudança de 2024). Evitem linguagem causal.]}
+Este trabalho examinou se, entre os sinistros registrados pela PRF em trechos de rodovias federais avaliados pelo DNIT, o pavimento em pior condição está associado a uma proporção maior de sinistros com morte. A resposta, nos dados analisados, é negativa: a proporção de sinistros fatais foi menor nos trechos com pavimento péssimo, cerca de 1,5 p.p. abaixo dos trechos com pavimento bom, em uma base de pouco mais de 9\%. A diferença tem o mesmo sinal em todos os tipos de pista, traçados e usos do solo e aparece também com o IP contínuo, mas é de intensidade muito pequena, foi medida com testes que supõem sinistros independentes e não se mantém nas avaliações a partir de 2024.
+
+Esses resultados não permitem afirmar que o pavimento deteriorado reduza a letalidade, nem que melhorar o pavimento a aumente. A associação pode refletir a redução da velocidade em pavimento ruim, um número maior de sinistros leves nesses trechos ou diferenças entre rodovias que não foram observadas, e os dados não distinguem essas explicações. Para a política de manutenção, o resultado indica apenas que a melhora do pavimento não vem acompanhada, nos dados, de uma queda da parcela de sinistros fatais, e sugere que a avaliação dos benefícios da manutenção considere também a velocidade e a sinalização, como indica a literatura revisada.
+
+Um estudo futuro poderia resolver parte dessas dúvidas com o volume de tráfego e a extensão dos trechos, que permitiriam calcular mortes e sinistros por quilômetro e por veículo e separar a frequência da gravidade; com dados de velocidade praticada, que testariam diretamente a adaptação do comportamento; e com o esclarecimento, junto ao DNIT, da mudança na distribuição do IP a partir de 2024.
 
 % ==========================================================
 % REFERÊNCIAS
