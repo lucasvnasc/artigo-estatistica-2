@@ -5,4 +5,5 @@ python-calamine
 scipy
 statsmodels
 matplotlib
-streamlit
+streamlit>=1.52
+altair>=5

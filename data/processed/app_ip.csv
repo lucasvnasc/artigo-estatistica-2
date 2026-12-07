@@ -1,0 +1,69 @@
+periodo,faixa,ip,n,fatais
+2024 em diante,Bom,0.0,33678,3229
+2024 em diante,Bom,5.0,13377,1226
+2024 em diante,Bom,7.5,5505,482
+2024 em diante,Bom,10.0,1173,110
+2024 em diante,Bom,12.5,7754,620
+2024 em diante,Bom,15.0,1845,169
+2024 em diante,Bom,17.5,3080,250
+2024 em diante,Bom,20.0,3838,310
+2024 em diante,Bom,22.5,255,34
+2024 em diante,Bom,25.0,3283,283
+2024 em diante,Bom,27.5,781,63
+2024 em diante,Péssimo,70.0,430,41
+2024 em diante,Péssimo,75.0,266,23
+2024 em diante,Péssimo,77.5,13,3
+2024 em diante,Péssimo,80.0,413,39
+2024 em diante,Péssimo,85.0,1147,85
+2024 em diante,Péssimo,90.0,202,25
+2024 em diante,Péssimo,100.0,289,22
+2024 em diante,Regular,30.0,2905,269
+2024 em diante,Regular,32.5,1483,125
+2024 em diante,Regular,35.0,3326,312
+2024 em diante,Regular,37.5,869,62
+2024 em diante,Regular,40.0,1039,117
+2024 em diante,Regular,42.5,797,68
+2024 em diante,Regular,45.0,541,32
+2024 em diante,Regular,47.5,1604,149
+2024 em diante,Ruim,50.0,1471,130
+2024 em diante,Ruim,52.5,299,29
+2024 em diante,Ruim,55.0,943,72
+2024 em diante,Ruim,57.5,189,15
+2024 em diante,Ruim,60.0,966,92
+2024 em diante,Ruim,62.5,813,62
+2024 em diante,Ruim,65.0,315,33
+2024 em diante,Ruim,67.5,58,7
+Até 2023,Bom,0.0,18522,1761
+Até 2023,Bom,5.0,7971,778
+Até 2023,Bom,7.5,1439,123
+Até 2023,Bom,10.0,2906,343
+Até 2023,Bom,12.5,4881,366
+Até 2023,Bom,15.0,505,55
+Até 2023,Bom,17.5,2255,202
+Até 2023,Bom,20.0,3945,365
+Até 2023,Bom,22.5,501,44
+Até 2023,Bom,25.0,8821,794
+Até 2023,Bom,27.5,1194,120
+Até 2023,Péssimo,70.0,317,28
+Até 2023,Péssimo,75.0,2077,149
+Até 2023,Péssimo,77.5,233,7
+Até 2023,Péssimo,80.0,69,9
+Até 2023,Péssimo,85.0,845,71
+Até 2023,Péssimo,90.0,947,71
+Até 2023,Péssimo,100.0,5643,424
+Até 2023,Regular,30.0,3339,325
+Até 2023,Regular,32.5,1384,116
+Até 2023,Regular,35.0,3093,298
+Até 2023,Regular,37.5,1950,139
+Até 2023,Regular,40.0,2800,240
+Até 2023,Regular,42.5,516,45
+Até 2023,Regular,45.0,387,44
+Até 2023,Regular,47.5,2356,203
+Até 2023,Ruim,50.0,4573,443
+Até 2023,Ruim,52.5,1626,127
+Até 2023,Ruim,55.0,131,12
+Até 2023,Ruim,57.5,23,6
+Até 2023,Ruim,60.0,1047,89
+Até 2023,Ruim,62.5,3338,252
+Até 2023,Ruim,65.0,829,68
+Até 2023,Ruim,67.5,102,7

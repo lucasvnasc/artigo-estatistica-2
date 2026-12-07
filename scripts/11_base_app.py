@@ -1,21 +1,27 @@
-"""Gera a base agregada pequena que alimenta o app (app.py).
+"""Gera as bases agregadas pequenas que alimentam o app (app.py).
 
-Agrega a base pareada por faixa do IP, tipo de pista, traçado, uso do solo e ano, com o número de sinistros, de
-sinistros fatais e de mortos em cada célula. Nenhum registro individual vai para o app.
+1. app_agregado.csv: sinistros, sinistros fatais e mortos por faixa do IP, tipo de pista, traçado, uso do solo e período
+   da avaliação do DNIT (até 2023 / 2024 em diante).
+2. app_ip.csv: sinistros e sinistros fatais por período, faixa e valor do IP, para a regressão com o IP contínuo.
 
-Conferência: a soma das células tem de reproduzir os totais da base pareada auditada (185.512 sinistros, 16.712 fatais).
+Nenhum registro individual vai para o app.
+
+Conferência: a soma das células de cada arquivo tem de reproduzir os totais da base pareada auditada (185.512
+sinistros, 16.712 fatais).
 
 Uso:   python scripts/11_base_app.py
-Saída: data/processed/app_agregado.csv
+Saída: data/processed/app_agregado.csv, data/processed/app_ip.csv
 """
 import os
 import sys
 
+import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F_BASE = os.path.join(ROOT, "data", "processed", "base_pareada.csv.gz")
 F_OUT = os.path.join(ROOT, "data", "processed", "app_agregado.csv")
+F_IP = os.path.join(ROOT, "data", "processed", "app_ip.csv")
 
 
 def trac_grupo(s):
@@ -31,24 +37,32 @@ def trac_grupo(s):
     return "Outros"
 
 
-b = pd.read_csv(F_BASE, parse_dates=["data"], low_memory=False)
+b = pd.read_csv(F_BASE, parse_dates=["data", "data_aval"], low_memory=False)
 pa = b[b["pareado"]].copy()
-pa["ano"] = pa["data"].dt.year
 pa["tracado"] = pa["tracado_via"].map(trac_grupo)
 pa["urbano"] = pa["uso_solo"].map({"Sim": "Urbano", "Não": "Rural"})
 pa["pista"] = pa["tipo_pista"]
 pa["faixa"] = pa["faixa_ip"].astype(str)
-chaves = ["faixa", "pista", "tracado", "urbano", "ano"]
-assert not pa[chaves].isna().any().any(), "valores ausentes nas chaves de agregação"
+pa["periodo"] = np.where(pa["data_aval"].dt.year >= 2024, "2024 em diante", "Até 2023")
+chaves = ["faixa", "pista", "tracado", "urbano", "periodo"]
+assert not pa[chaves + ["ip"]].isna().any().any(), "valores ausentes nas chaves de agregação"
 
 ag = (pa.groupby(chaves, observed=True)
         .agg(n=("fatal", "size"), fatais=("fatal", "sum"), mortos=("mortos", "sum"))
         .reset_index())
+ip = (pa.groupby(["periodo", "faixa", "ip"], observed=True)
+        .agg(n=("fatal", "size"), fatais=("fatal", "sum"))
+        .reset_index())
 
-if ag["n"].sum() != 185512 or ag["fatais"].sum() != 16712 or ag["mortos"].sum() != pa["mortos"].sum():
-    sys.exit("DIVERGÊNCIA: a base agregada não reproduz os totais da base pareada")
+for nome, t in (("app_agregado", ag), ("app_ip", ip)):
+    if t["n"].sum() != 185512 or t["fatais"].sum() != 16712:
+        sys.exit(f"DIVERGÊNCIA: {nome} não reproduz os totais da base pareada")
+if ag["mortos"].sum() != pa["mortos"].sum():
+    sys.exit("DIVERGÊNCIA: app_agregado não reproduz o total de mortos")
 if set(ag["faixa"]) != {"Bom", "Regular", "Ruim", "Péssimo"}:
     sys.exit("DIVERGÊNCIA: faixas inesperadas na base agregada")
 
 ag.to_csv(F_OUT, index=False, encoding="utf-8")
+ip.to_csv(F_IP, index=False, encoding="utf-8")
 print(f"{len(ag)} células; {ag['n'].sum():,} sinistros; {ag['fatais'].sum():,} fatais -> {F_OUT}")
+print(f"{len(ip)} células -> {F_IP}")
