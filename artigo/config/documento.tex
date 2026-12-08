@@ -1,4 +1,6 @@
-\documentclass[12pt, openright, oneside, a4paper, english, brazil]{abntex2}
+% Modelo UFRN de artigo (Template_TCC_Artigo_DOC_2023_2): seções numeradas em
+% sequência, sem quebra de página entre elas; título da seção primária em caixa alta.
+\documentclass[12pt, article, oneside, a4paper, section=TITLE, english, brazil]{abntex2}
 
 % ----------------------------
 % Pacotes básicos 
@@ -11,9 +13,12 @@
 \usepackage{lipsum} 
 
 % Fonte e codificação (acentuação)
-\usepackage{lmodern}       
-\renewcommand{\sfdefault}{ppl}
-\usepackage[T1]{fontenc}	
+% O modelo pede Arial 12. Arimo tem as mesmas métricas da Arial e está no
+% TeX Live do Overleaf e no MiKTeX.
+\usepackage[sfdefault]{arimo}
+\usepackage[T1]{fontenc}
+% Letras e algarismos das fórmulas na mesma fonte do texto
+\usepackage[italic]{mathastext}
 \usepackage[utf8]{inputenc}	
 
 % Tabelas e Figuras
@@ -52,29 +57,77 @@
 \hypersetup{pdftitle={\@title}, pdfauthor={\@author}}
 \makeatother
 
+% Ambiente quadro (a classe abntex2 não o define). Usa a sintaxe do pacote float,
+% carregado acima, que substitui o \newfloat da classe.
+% Legenda acima do quadro, como nas tabelas e gráficos
+\floatstyle{plaintop}
+\newfloat{quadro}{htbp}{loq}
+\floatname{quadro}{Quadro}
+
+% Os cinco "figure" do artigo são gráficos: o modelo os chama de Gráfico.
+% Título das referências em caixa alta, como no modelo.
+\addto\captionsbrazil{%
+  \renewcommand{\figurename}{Gráfico}%
+  \renewcommand{\bibname}{REFERÊNCIAS}%
+  \renewcommand{\refname}{REFERÊNCIAS}}
+
+% ----------------------------------------------------------
+% Formatação do modelo UFRN
+% ----------------------------------------------------------
+% Espaçamento simples em todo o texto
+\SingleSpacing
+
+% Títulos das seções, todos no tamanho do texto (NBR 6024):
+% primária em negrito e caixa alta; secundária em negrito;
+% terciária sem destaque; quaternária em itálico.
+\renewcommand{\ABNTEXsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsectionfont}{\normalfont\bfseries}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\normalfont\itshape}
+\renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
+
+% Uma linha em branco (espaço simples) antes e depois de cada título
+\setbeforesecskip{\baselineskip}
+\setaftersecskip{\baselineskip}
+\setbeforesubsecskip{\baselineskip}
+\setaftersubsecskip{\baselineskip}
+\setbeforesubsubsecskip{\baselineskip}
+\setaftersubsubsecskip{\baselineskip}
+
+% Fonte das ilustrações, citação longa e notas em tamanho 11
+\renewcommand{\ABNTEXfontereduzida}{\small}
+
+% Número da página no canto superior direito, contado a partir da página do artigo
+\makepagestyle{ufrn}
+\makeoddhead{ufrn}{}{}{\thepage}
+\makeevenhead{ufrn}{}{}{\thepage}
+\aliaspagestyle{plain}{ufrn}
+
 
 %-----------------
 % Informe os dados
 % ----------------
-\local{Natal - RN}
+\local{Natal}
 \data{\the\year}
 
 \instituicao{
-	Universidade Federal do Rio Grande do Norte 
+	Universidade Federal do Rio Grande do Norte
 	\par
-    Centro de Ciências Sociais Aplicadas 
+    Centro de Ciências Sociais Aplicadas
     \par
-	Departamento de Economia 
-	\par
     Curso de Ciências Econômicas}
 \tipotrabalho{Projeto de Disciplina}
 
 
 
-\preambulo{Trabalho apresentado ao Curso de Ciências Econômicas da Universidade Federal do Rio Grande do Norte, em cumprimento às exigências da disciplina de \disciplina, ministrada pelo professor Me. \professor.}
+\preambulo{Artigo apresentado ao Curso de Ciências Econômicas da Universidade Federal do Rio Grande do Norte, em cumprimento às exigências da disciplina de \disciplina.}
 %--------------------------------------------------------------
+% Recuo de parágrafo de 1,5 cm, sem espaço extra entre parágrafos
 \newcommand\parindentABNT{
-\setlength{\parindent}{1.25cm} \setlength{\parskip}{0.1cm} 
+\setlength{\parindent}{1.5cm} \setlength{\parskip}{0cm}
 }
 
 
