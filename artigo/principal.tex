@@ -498,19 +498,20 @@ Uso do solo & Rural & 73.511 & 7.378 & 12,02 & 10,37 & 1,65 & 0,91 a 2,38 & 4,40
 \fonte{Elaboração própria com dados da PRF e do DNIT. Teste $t$ de Welch em cada nível.}
 \end{table}
 
-\begin{figure}[htbp]
+% [AUTORES: revisar redação. Bloco 6 da avaliação, 2026-12-08; simplificação, etapa 4]
+As diferenças entre os níveis foram comparadas pelo teste $Z$ da Equação~\ref{eq:zdif}. Só um dos dez pares tem $p < 0{,}05$, o da pista simples com a dupla. A diferença na pista simples, de 2,04 p.p., é maior que a da pista dupla, de 0,74 p.p. ($Z = 2{,}68$; $p = 0{,}007$). Nos demais pares, o maior $|Z|$ é de 1,52 ($p = 0{,}13$, entre interseção ou retorno e outros). Pelo critério da Seção~\ref{sec:comparacoes}, o valor-$p$ de 0,007 fica acima de $0{,}05/10 = 0{,}005$. A diferença entre a pista simples e a dupla não é, portanto, significativa para a família de dez comparações.
+
+% [AUTORES: revisar redação. Bloco 6 da avaliação, 2026-12-08; simplificação, etapa 4]
+Quanto à hipótese secundária, a diferença entre as faixas Bom e Péssimo é maior na pista simples que na dupla a 5\%, mas não passa pelo critério para dez comparações. Os dados não permitem afirmar que a associação muda com o traçado ou com o uso do solo. Isso não equivale a mostrar que a associação é igual em todos os níveis. Os intervalos são largos, sobretudo nos níveis com poucos sinistros na faixa Péssimo. Como a diferença tem o mesmo sinal dentro de cada nível, é pouco provável que ela resulte apenas de uma composição diferente de pistas, traçados ou áreas urbanas entre as faixas. A verificação, porém, considera uma característica por vez, e não as três em conjunto.
+
+% [AUTORES: gráfico fixado logo após o parágrafo da hipótese secundária, 2026-12-08]
+\begin{figure}[H]
 \caption{Proporção de sinistros com morte por faixa do IP, segundo tipo de pista, traçado e uso do solo}
 \label{fig:modificadores}
 \centering
 \includegraphics[width=\textwidth]{figuras/fig2_pct_fatais_faixa_por_modificador}
 \fonte{Elaboração própria com dados da PRF e do DNIT. Barras: intervalo de confiança de 95\%.}
 \end{figure}
-
-% [AUTORES: revisar redação. Bloco 6 da avaliação, 2026-12-08; simplificação, etapa 4]
-As diferenças entre os níveis foram comparadas pelo teste $Z$ da Equação~\ref{eq:zdif}. Só um dos dez pares tem $p < 0{,}05$, o da pista simples com a dupla. A diferença na pista simples, de 2,04 p.p., é maior que a da pista dupla, de 0,74 p.p. ($Z = 2{,}68$; $p = 0{,}007$). Nos demais pares, o maior $|Z|$ é de 1,52 ($p = 0{,}13$, entre interseção ou retorno e outros). Pelo critério da Seção~\ref{sec:comparacoes}, o valor-$p$ de 0,007 fica acima de $0{,}05/10 = 0{,}005$. A diferença entre a pista simples e a dupla não é, portanto, significativa para a família de dez comparações.
-
-% [AUTORES: revisar redação. Bloco 6 da avaliação, 2026-12-08; simplificação, etapa 4]
-Quanto à hipótese secundária, a diferença entre as faixas Bom e Péssimo é maior na pista simples que na dupla a 5\%, mas não passa pelo critério para dez comparações. Os dados não permitem afirmar que a associação muda com o traçado ou com o uso do solo. Isso não equivale a mostrar que a associação é igual em todos os níveis. Os intervalos são largos, sobretudo nos níveis com poucos sinistros na faixa Péssimo. Como a diferença tem o mesmo sinal dentro de cada nível, é pouco provável que ela resulte apenas de uma composição diferente de pistas, traçados ou áreas urbanas entre as faixas. A verificação, porém, considera uma característica por vez, e não as três em conjunto.
 
 \subsection{Análises de sensibilidade}
 \label{sec:res-sensibilidade}
@@ -666,6 +667,13 @@ Por fim, a especificação foi aprovada depois do exame das proporções descrit
 
 % [AUTORES: revisar redação. Bloco 3 da avaliação, 2026-12-08]
 Um estudo futuro poderia reduzir parte dessas incertezas com três tipos de dado. O volume de tráfego e a extensão dos trechos permitiriam calcular mortes e sinistros por quilômetro e por veículo e, assim, separar a frequência da gravidade. Dados de velocidade praticada testariam diretamente a adaptação do comportamento. Informações do DNIT sobre a data em que cada superintendência adotou o levantamento por vídeo nos dois sentidos permitiriam comparar os métodos nos mesmos trechos.
+
+% [AUTORES: declaração de uso de IA redigida com auxílio de IA, 2026-12-08. Conferir se a lista de usos está completa e se as decisões atribuídas aos autores correspondem ao que fizeram]
+\section*{Declaração de uso de inteligência artificial}
+
+Na elaboração deste trabalho, os autores usaram o assistente de inteligência artificial Claude, da Anthropic (modelos da família Claude, entre eles o Claude Opus 5.5), por meio da ferramenta Claude Code. O assistente foi usado para: (i) escrever os scripts em Python que preparam e auditam a base, fazem o pareamento, calculam as estatísticas e geram os gráficos, com revisão realizada pelos autores; (iii) redigir partes do texto; (iv) revisar o artigo quanto à redação e à gramática, e melhoria da escrita; (v) formatar o documento em \LaTeX{} segundo o modelo da UFRN; e (vi) desenvolver o aplicativo interativo em Streamlit que acompanha o artigo.
+
+A pergunta de pesquisa, a definição das hipóteses, a escolha dos métodos e bases de dados e as decisões centrais da análise foram dos autores. Cada estatística foi calculada duas vezes, por fórmulas programadas e por funções prontas de bibliotecas. A ferramenta não é autora do trabalho, e os autores assumem integral responsabilidade pelo conteúdo, pelos resultados e pelas interpretações apresentadas.
 
 % ==========================================================
 % REFERÊNCIAS
