@@ -1,7 +1,9 @@
 """App do artigo: condição do pavimento (IP) e proporção de sinistros com morte.
 
 Cada aba responde a uma pergunta do artigo, sempre na mesma ordem: números-chave, resposta em uma frase, gráfico,
-teste e um expansor com detalhes. Lê só bases agregadas (nenhum registro individual):
+teste e um expansor com detalhes. A aba Explorar permite o uso exploratório citado no artigo: a % de sinistros com
+morte por faixa do IP com filtros por tipo de pista, traçado, uso do solo e ano do sinistro.
+Lê só bases agregadas (nenhum registro individual):
 - data/processed/app_agregado.csv e data/processed/app_ip.csv, geradas por scripts/11_base_app.py;
 - output/robustez/sensibilidades.csv e output/robustez/diagnostico_exploratorio_periodo.csv, geradas por
   scripts/09_robustez.py.
@@ -268,7 +270,7 @@ html('<div class="kp" style="--c:4">'
      f'<div><span>% com morte</span><b>{fmt(100 * F / N, 2)}%</b></div>'
      f'<div><span>Período dos sinistros</span><b class="sm">{PERIODO_SINISTROS}</b></div></div>')
 
-t1, t2, t3, t4, t5 = st.tabs(["Faixas", "Período", "Tipo de via", "Robustez", "Sobre os dados"])
+t1, t2, t3, t4, tx, t5 = st.tabs(["Faixas", "Período", "Tipo de via", "Robustez", "Explorar", "Sobre os dados"])
 
 # ---------------------------------------------------------------- 1. Faixas
 with t1:
@@ -551,7 +553,78 @@ with t4:
                 "Cumpre a regra?": ["–"] + ["Sim" if c_ else "Não" for c_ in V["cumpre"]]}),
                 hide_index=True, width="stretch")
 
-# ---------------------------------------------------------------- 5. Sobre os dados
+# ---------------------------------------------------------------- 5. Explorar (uso exploratório)
+def opcoes(col, ordem):
+    """Níveis presentes na base, na ordem preferida; os não previstos vão ao fim."""
+    presentes = list(ag[col].dropna().unique())
+    return [v for v in ordem if v in presentes] + sorted(v for v in presentes if v not in ordem)
+
+
+with tx:
+    st.subheader("Explore a % de sinistros com morte por faixa do IP")
+    st.caption(":orange[Uso exploratório, fora dos testes do artigo. Cada recorte escolhido aqui é uma nova "
+               "comparação: com muitos recortes, algum resultado pode sair significativo por acaso.]")
+    o_pista = opcoes("pista", ["Simples", "Dupla", "Múltipla"])
+    o_trac = opcoes("tracado", ["Reta", "Curva", "Interseção/retorno", "Outros"])
+    o_uso = opcoes("urbano", ["Rural", "Urbano"])
+    o_ano = sorted(int(a) for a in ag["ano"].unique())
+    with st.container(border=True):
+        c1, c2, c3, c4 = st.columns(4)
+        f_pista = c1.multiselect("Tipo de pista", o_pista, default=o_pista, key="ex_pista")
+        f_trac = c2.multiselect("Traçado", o_trac, default=o_trac, key="ex_trac")
+        f_uso = c3.multiselect("Uso do solo", o_uso, default=o_uso, key="ex_uso")
+        f_ano = c4.multiselect("Ano do sinistro", o_ano, default=o_ano, key="ex_ano")
+    rec = ag[ag["pista"].isin(f_pista) & ag["tracado"].isin(f_trac) & ag["urbano"].isin(f_uso) & ag["ano"].isin(f_ano)]
+    gx = por_faixa(rec)
+    nx, fx = int(gx["n"].sum()), int(gx["fatais"].sum())
+    if nx == 0:
+        st.info("Nenhum sinistro no recorte escolhido. Marque ao menos uma opção em cada filtro.")
+    else:
+        validas = [f for f in FAIXAS if gx.loc[f, "n"] >= 2]
+        tem_bp = "Bom" in validas and "Péssimo" in validas
+        dx = dif(gx) if tem_bp else None
+        kpis([("Sinistros no recorte", fmt(nx), f"{fmt(100 * nx / ag['n'].sum(), 1)}% dos pareados", False),
+              ("% com morte no recorte", fmt(100 * fx / nx, 2) + "%", f"{fmt(fx)} sinistro{'' if fx == 1 else 's'} com morte", False),
+              ("Diferença Bom − Péssimo", fmt(dx["d"], 2) + " p.p." if dx else "–",
+               ic(dx["lo"], dx["hi"]) if dx else "faltam sinistros em uma das faixas", True)])
+        esq, dir_ = st.columns([2, 1], gap="medium")
+        with esq, st.container(border=True):
+            st.markdown("**Quanto pesa cada faixa no recorte e quão letal ela é**")
+            if validas:
+                gv = gx.loc[validas]
+                his = [prop(gv.loc[f, "fatais"], gv.loc[f, "n"]) for f in validas]
+                ymax = max(5.0, np.ceil(max(p + Z95 * s for p, s in his) * 1.1))
+                grafico(mosaico(gv, ymax))
+                st.caption("Traço: IC de 95%. Linha tracejada: % do recorte. Mesma leitura do mosaico da aba Faixas.")
+            else:
+                st.info("Poucos sinistros no recorte para estimar a % com morte.")
+        with dir_:
+            pequenas = [f for f in FAIXAS if gx.loc[f, "n"] < N_MIN]
+            if (gx["n"] > 0).all() and 0 < fx < nx:
+                x2, p2, gl = qui2(gx)
+                selo("Teste qui-quadrado no recorte", f"χ² = {fmt(x2, 2)} · {gl} g.l. · {pfmt(p2)}",
+                     "Exploratório: não substitui o teste da amostra completa.")
+            else:
+                selo("Teste qui-quadrado no recorte", "não calculado",
+                     "Alguma faixa ficou sem sinistros, ou o recorte não tem sinistros com e sem morte.")
+            if pequenas:
+                selo("Atenção", f"{', '.join(pequenas)} com menos de {N_MIN} sinistros",
+                     "Com poucos sinistros, o intervalo fica largo e a % oscila muito.")
+        with st.expander("Tabela do recorte"):
+            linhas = []
+            for f in FAIXAS:
+                n_f, x_f = int(gx.loc[f, "n"]), int(gx.loc[f, "fatais"])
+                if n_f >= 2:
+                    p, s = prop(x_f, n_f)
+                    pct, faixa_ic = fmt(p, 2) + "%", f"{fmt(p - Z95 * s, 2)} a {fmt(p + Z95 * s, 2)}"
+                else:
+                    pct, faixa_ic = "–", "–"
+                linhas.append({"Faixa": f, "Sinistros": fmt(n_f), "% dos sinistros": fmt(100 * n_f / nx, 1) + "%",
+                               "Com morte": fmt(x_f), "% com morte": pct, "IC de 95%": faixa_ic})
+            st.dataframe(pd.DataFrame(linhas), hide_index=True, width="stretch")
+            st.caption("O ano é o do sinistro. A faixa é a da avaliação do DNIT pareada a ele.")
+
+# ---------------------------------------------------------------- 6. Sobre os dados
 with t5:
     st.subheader("Sobre os dados")
     html('<div class="flow kp" style="--c:1">'

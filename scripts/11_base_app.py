@@ -1,7 +1,7 @@
 """Gera as bases agregadas pequenas que alimentam o app (app.py).
 
-1. app_agregado.csv: sinistros, sinistros fatais e mortos por faixa do IP, tipo de pista, traçado, uso do solo e período
-   da avaliação do DNIT (até 2023 / 2024 em diante).
+1. app_agregado.csv: sinistros, sinistros fatais e mortos por faixa do IP, tipo de pista, traçado, uso do solo, período
+   da avaliação do DNIT (até 2023 / 2024 em diante) e ano do sinistro (filtro da aba Explorar).
 2. app_ip.csv: sinistros e sinistros fatais por período, faixa e valor do IP, para a regressão com o IP contínuo.
 
 Nenhum registro individual vai para o app.
@@ -44,7 +44,8 @@ pa["urbano"] = pa["uso_solo"].map({"Sim": "Urbano", "Não": "Rural"})
 pa["pista"] = pa["tipo_pista"]
 pa["faixa"] = pa["faixa_ip"].astype(str)
 pa["periodo"] = np.where(pa["data_aval"].dt.year >= 2024, "2024 em diante", "Até 2023")
-chaves = ["faixa", "pista", "tracado", "urbano", "periodo"]
+pa["ano"] = pa["data"].dt.year  # ano do sinistro
+chaves = ["faixa", "pista", "tracado", "urbano", "periodo", "ano"]
 assert not pa[chaves + ["ip"]].isna().any().any(), "valores ausentes nas chaves de agregação"
 
 ag = (pa.groupby(chaves, observed=True)
