@@ -7,7 +7,7 @@ Segue a especificação da análise aprovada pela equipe em 2026-12-06:
   - traçado agrupado pela regra hierárquica da especificação.
 
 Uso:   python scripts/07_descritiva.py
-Saída: output/descritiva/*.csv  e  output/descritiva/fig_*.png
+Saída: output/descritiva/*.csv  e  output/descritiva/fig1_*, fig2_* (.pdf e .png); a fig. 3 é gerada em 09_robustez.py
 """
 import os
 import sys
@@ -15,6 +15,7 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
 from statsmodels.stats.proportion import proportion_confint
@@ -123,54 +124,76 @@ comp = pa.groupby("faixa_ip", observed=True).tipo_pista.value_counts(normalize=T
 comp.to_csv(os.path.join(OUT, "t5_composicao_pista_por_faixa.csv"), encoding="utf-8-sig")
 
 # ------------------------------------------------------------------ Figuras
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+# Estilo comum às figuras 1 a 5 (repetido em 08 e 09): Arial (modelo UFRN do artigo), vírgula decimal, PDF vetorial + PNG 300 dpi,
+# tamanho físico igual à largura com que a figura entra no artigo (texto de 16 cm), para a fonte ficar >= 9 pt.
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 10,
+                     "axes.labelsize": 10, "xtick.labelsize": 9.5, "ytick.labelsize": 9.5, "legend.fontsize": 9,
+                     "legend.title_fontsize": 10, "axes.spines.top": False, "axes.spines.right": False,
+                     "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold", "pdf.fonttype": 42, "axes.unicode_minus": True})
+CM = 1 / 2.54
 COR = "#1f4e79"
+OKABE_ITO = ["#0072B2", "#D55E00", "#009E73", "#CC79A7"]
+MARCADORES = ["o", "s", "^", "D"]
+LINHAS = ["-", "--", ":", "-."]
+
+
+def br(v, casas):
+    """Número com vírgula decimal e sinal de menos tipográfico (independe do locale do sistema)."""
+    return f"{v:.{casas}f}".replace(".", ",").replace("-", "−")
+
+
+EIXO_BR = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))
+
+
+def salva(fig, nome):
+    """Grava a mesma figura em PDF vetorial e em PNG 300 dpi."""
+    fig.savefig(os.path.join(OUT, f"{nome}.pdf"), bbox_inches="tight", pad_inches=0.03, metadata={"CreationDate": None})
+    fig.savefig(os.path.join(OUT, f"{nome}.png"), bbox_inches="tight", pad_inches=0.03, dpi=300)
+    plt.close(fig)
+
+
 g = t2[t2.variavel == "Faixa do IP"].set_index("nivel").loc[FAIXAS]
+media_geral = 100 * pa.fatal.mean()
 
-fig, ax = plt.subplots(figsize=(6, 3.8))
+# Figura 1: % de sinistros com morte por faixa, IC 95% (entra no artigo com 0,75 da largura do texto = 12 cm)
+fig, ax = plt.subplots(figsize=(12 * CM, 7.5 * CM), layout="constrained")
 x = np.arange(4)
-ax.errorbar(x, g.pct_fatais, yerr=[g.pct_fatais - g.ic_inf, g.ic_sup - g.pct_fatais], fmt="o", color=COR, capsize=4)
-for xi, (p_, n_) in enumerate(zip(g.pct_fatais, g.n)):
-    ax.annotate(f"{p_:.2f}%\n(n = {n_:,.0f})".replace(",", "."), (xi, p_), textcoords="offset points", xytext=(14, -4), fontsize=8)
-ax.axhline(100 * pa.fatal.mean(), ls=":", color="gray", lw=1)
-ax.text(3.45, 100 * pa.fatal.mean(), "média", fontsize=8, color="gray", va="bottom", ha="right")
+ax.errorbar(x, g.pct_fatais, yerr=[g.pct_fatais - g.ic_inf, g.ic_sup - g.pct_fatais], fmt="o", ms=5, color=COR, capsize=4)
+for xi, p_ in enumerate(g.pct_fatais):
+    ax.annotate(f"{br(p_, 2)}%", (xi, p_), textcoords="offset points", xytext=(8, 0), va="center", fontsize=9.5)
+ax.axhline(media_geral, ls=":", color="gray", lw=1)
+ax.text(3.55, media_geral, f"média geral ({br(media_geral, 2)}%)", fontsize=9, color="dimgray", va="bottom", ha="right")
 ax.set_xticks(x, FAIXAS)
-ax.set_xlim(-0.4, 3.5)
-ax.set_xlabel("Faixa do IP (Res. DNIT 5/2022)")
+ax.set_xlim(-0.4, 3.6)
+ax.yaxis.set_major_formatter(EIXO_BR)
+ax.set_xlabel("Faixa do IP")
 ax.set_ylabel("Sinistros com morte (%)")
-fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig1_pct_fatais_por_faixa.png"), dpi=200)
-plt.close(fig)
+salva(fig, "fig1_pct_fatais_por_faixa")
 
-fig, axs = plt.subplots(1, 3, figsize=(10.5, 3.8), sharey=False)
+# Figura 2: % com morte por faixa dentro de cada nível (largura total do texto = 16 cm); mesma escala y nos três
+# painéis, Okabe-Ito + marcador e traço próprios por nível (legível em preto e branco), legenda acima de cada painel
+fig, axs = plt.subplots(1, 3, figsize=(16 * CM, 9.5 * CM), sharey=True, layout="constrained")
 for ax, (col, nome) in zip(axs, (("tipo_pista", "Tipo de pista"), ("tracado", "Traçado"), ("urbano", "Uso do solo"))):
     d = t3[t3.modificador == nome]
     niveis = list(pa[col].value_counts().index)
     for i, nv in enumerate(niveis):
         dd = d[d.nivel == nv].set_index("faixa_ip").reindex(FAIXAS)
-        off = (i - (len(niveis) - 1) / 2) * 0.16
+        off = (i - (len(niveis) - 1) / 2) * 0.09
         ax.errorbar(np.arange(4) + off, dd.pct_fatais, yerr=[dd.pct_fatais - dd.ic_inf, dd.ic_sup - dd.pct_fatais],
-                    fmt="o-", ms=3.5, lw=0.8, capsize=2, label=nv)
-    ax.set_xticks(range(4), FAIXAS, fontsize=8)
-    ax.set_title(nome, fontsize=10)
-    ax.legend(fontsize=7, frameon=False)
+                    color=OKABE_ITO[i], marker=MARCADORES[i], ls=LINHAS[i], ms=4, lw=0.9, elinewidth=0.9, capsize=2,
+                    label=nv)
+    ax.set_xticks(range(4), FAIXAS, fontsize=9)
+    ax.set_xlim(-0.45, 3.45)
+    ax.yaxis.set_major_formatter(EIXO_BR)
+    ax.legend(title=nome, loc="lower left", bbox_to_anchor=(0, 1.02), ncol=1, frameon=False, borderaxespad=0,
+              handlelength=2.2, columnspacing=0.8, handletextpad=0.4, alignment="left", fontsize=9)
 axs[0].set_ylabel("Sinistros com morte (%)")
 fig.supxlabel("Faixa do IP", fontsize=10)
-fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig2_pct_fatais_faixa_por_modificador.png"), dpi=200)
-plt.close(fig)
+salva(fig, "fig2_pct_fatais_faixa_por_modificador")
 
-fig, ax = plt.subplots(figsize=(6, 3.8))
-# o IP só assume múltiplos de 2,5: uma barra por valor possível, centrada nele (vazios são vazios reais)
-ax.hist(pa.ip, bins=np.arange(-1.25, 101.3, 2.5), color=COR, edgecolor="white")
-for lim in (30, 50, 70):
-    ax.axvline(lim, ls="--", color="firebrick", lw=1)
-ax.set_yscale("log")
-ax.set_xlabel("IP medido antes do sinistro (0 = melhor, 100 = pior)")
-ax.set_ylabel("Sinistros (escala log)")
-fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig3_distribuicao_ip.png"), dpi=200)
-plt.close(fig)
+# A figura 3 (distribuição do IP por período da avaliação) passou para 09_robustez.py, que já define o período.
+if os.path.exists(os.path.join(OUT, "fig3_distribuicao_ip.png")):
+    os.remove(os.path.join(OUT, "fig3_distribuicao_ip.png"))
 
 # ------------------------------------------------------------------ resumo no terminal
 pd.set_option("display.width", 200)
