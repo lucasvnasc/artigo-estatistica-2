@@ -9,8 +9,8 @@ Nenhum registro individual vai para o app.
 Conferência: a soma das células de cada arquivo tem de reproduzir os totais da base pareada auditada (185.512
 sinistros, 16.712 fatais).
 
-Uso:   python scripts/11_base_app.py
-Saída: data/processed/app_agregado.csv, data/processed/app_ip.csv
+Uso:   python codigos/11_base_app.py
+Saída: dados/tratados/app_agregado.csv, dados/tratados/app_ip.csv
 """
 import os
 import sys
@@ -19,9 +19,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-F_BASE = os.path.join(ROOT, "data", "processed", "base_pareada.csv.gz")
-F_OUT = os.path.join(ROOT, "data", "processed", "app_agregado.csv")
-F_IP = os.path.join(ROOT, "data", "processed", "app_ip.csv")
+F_BASE = os.path.join(ROOT, "dados", "tratados", "base_pareada.csv.gz")
+F_OUT = os.path.join(ROOT, "dados", "tratados", "app_agregado.csv")
+F_IP = os.path.join(ROOT, "dados", "tratados", "app_ip.csv")
 
 
 def trac_grupo(s):

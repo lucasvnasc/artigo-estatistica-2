@@ -7,6 +7,18 @@ DNIT,IP mínimo,0.0,0.0,0.0,PASS
 DNIT,IP máximo,100.0,100.0,0.0,PASS
 DNIT,"% linhas com ICM = 0,3*IC + 0,7*IP (tol 0,51)",100.0,100.0,0.05,PASS
 PRF,sinistros 2021-01 a 2026-10,403882.0,403882.0,0.0,PASS
+PRF bruto,2021: linhas do CSV bruto = sinistros da base,64567.0,64567.0,0.0,PASS
+PRF bruto,2021: ids duplicados no CSV bruto,0.0,0.0,0.0,PASS
+PRF bruto,2022: linhas do CSV bruto = sinistros da base,64606.0,64606.0,0.0,PASS
+PRF bruto,2022: ids duplicados no CSV bruto,0.0,0.0,0.0,PASS
+PRF bruto,2023: linhas do CSV bruto = sinistros da base,67766.0,67766.0,0.0,PASS
+PRF bruto,2023: ids duplicados no CSV bruto,0.0,0.0,0.0,PASS
+PRF bruto,2024: linhas do CSV bruto = sinistros da base,73202.0,73202.0,0.0,PASS
+PRF bruto,2024: ids duplicados no CSV bruto,0.0,0.0,0.0,PASS
+PRF bruto,2025: linhas do CSV bruto = sinistros da base,72529.0,72529.0,0.0,PASS
+PRF bruto,2025: ids duplicados no CSV bruto,0.0,0.0,0.0,PASS
+PRF bruto,2026: linhas do CSV bruto = sinistros da base,61212.0,61212.0,0.0,PASS
+PRF bruto,2026: ids duplicados no CSV bruto,0.0,0.0,0.0,PASS
 PRF,ids duplicados,0.0,0.0,0.0,PASS
 PRF,ids ausentes,0.0,0.0,0.0,PASS
 PRF,fatal != (mortos > 0),0.0,0.0,0.0,PASS

@@ -2,8 +2,8 @@
 import os, pandas as pd
 pd.set_option("display.width", 220); pd.set_option("display.max_rows", 200)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(ROOT, "data", "raw")
-PROC = os.path.join(ROOT, "data", "processed")
+RAW = os.path.join(ROOT, "dados", "brutos")
+PROC = os.path.join(ROOT, "dados", "tratados")
 os.makedirs(PROC, exist_ok=True)
 d = pd.read_csv(os.path.join(PROC, "dnit_consolidado.csv.gz"), parse_dates=["data"], low_memory=False)
 print("registros:", len(d), "| UFs:", d.uf.nunique(), "| rodovias (BR):", d.rodovia.nunique())

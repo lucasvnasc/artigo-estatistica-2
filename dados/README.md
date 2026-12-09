@@ -1,15 +1,21 @@
 # Dados
 
-## Onde baixar os brutos (não versionados)
+## Bases originais (`dados/brutos/`, fora do GitHub)
 
-Coloque os arquivos originais em:
+As bases originais somam cerca de 1 GB e não estão no repositório. Para refazer todo o tratamento, baixe-as e coloque-as nestas pastas, com estes nomes:
 
-- `data/raw/prf/prf-acidentes-AAAA.csv` (PRF, dados abertos de acidentes, 2007 a 2026; o estudo usa 2021 em diante).
-- `data/raw/dnit/dnit-condicoes-pavimento-<mês>-AAAA.csv|xlsx` (DNIT, condições do pavimento, nov/2020 a out/2026).
+| Base | Onde baixar | Arquivos usados | Nome esperado |
+|---|---|---|---|
+| PRF, sinistros em rodovias federais | [Dados abertos da PRF](https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf), seção "Acidentes", arquivos "Agrupados por ocorrência" (`datatranAAAA.zip`) | 2021 a 2026 | `dados/brutos/prf/prf-acidentes-AAAA.csv` |
+| DNIT, condições do pavimento (ICM, com IC, IP e ICM por trecho) | [Condições do pavimento, dados abertos do DNIT](https://servicos.dnit.gov.br/dadosabertos/dataset/condicoes-do-pavimento) | Os 70 arquivos mensais de dez/2020 a out/2026 (CSV e XLSX) | `dados/brutos/dnit/dnit-condicoes-pavimento-<mês>-AAAA.csv` ou `.xlsx`, com o mês por extenso e sem acento (ex.: `marco-2024`) |
 
-Os brutos ficam fora do GitHub por tamanho. O que o repositório guarda em `data/processed/` basta para refazer o pareamento e as análises.
+Cada `datatranAAAA.zip` traz um CSV, que deve ser extraído e renomeado para `prf-acidentes-AAAA.csv`. Os arquivos do DNIT são renomeados para o padrão acima. A lista completa dos 70 arquivos do DNIT, com o que foi lido de cada um, está em `dnit_log_arquivos.csv`.
 
-## Arquivos de `data/processed/`
+**Versão dos dados.** A PRF atualiza o arquivo do ano corrente. O estudo usou o arquivo de 2026 baixado em 22/11/2026, que vai até 31/10/2026. Um arquivo baixado depois trará mais meses e não reproduzirá exatamente os números do artigo. Os demais anos e os arquivos do DNIT não mudam.
+
+Sem os originais, ainda é possível refazer todas as análises: os scripts `06` a `11` partem de `dados/tratados/base_pareada.csv.gz`, que está no repositório.
+
+## Bases tratadas (`dados/tratados/`)
 
 | Arquivo | Gerado por | Conteúdo |
 |---|---|---|
@@ -17,13 +23,12 @@ Os brutos ficam fora do GitHub por tamanho. O que o repositório guarda em `data
 | `dnit_log_arquivos.csv` | `01_consolidar_dnit.py` | O que foi lido, ou descartado, de cada arquivo do DNIT |
 | `diagnostico_dnit.txt` | `02_diagnostico_dnit.py` | Cobertura mensal e linhas descartadas |
 | `prf_resumo_por_ano.csv` | `03_padronizar_prf.py` | Linhas, ids únicos, mortos e sinistros fatais por ano |
-| `base_pareada.csv.gz` | `04_parear.py` | Todos os sinistros da PRF, com a avaliação do DNIT quando houve pareamento |
+| `base_pareada.csv.gz` | `04_parear.py` | **Base usada nas análises.** Todos os sinistros da PRF, com a avaliação do DNIT quando houve pareamento |
 | `perdas_pareamento.csv`, `resumo_pareamento.txt` | `04_parear.py` | Por que sinistros ficaram sem pareamento; resumo descritivo |
 | `diagnostico_km.txt`, `km_fora_por_br.csv` | `05_diagnostico_km.py` | Sinistros com km fora dos trechos avaliados |
+| `app_agregado.csv`, `app_ip.csv` | `11_base_app.py` | Base pareada agregada para o painel do Streamlit (`app.py`) |
 
-| `app_agregado.csv` | `11_base_app.py` | Base pareada agregada por faixa do IP, tipo de pista, traçado, uso do solo e ano (`n`, `fatais`, `mortos`). É a única entrada do `app.py` |
-
-`prf_padronizada_2021_2026.csv.gz` (intermediária, 20 MB) é gerada pelo `03_padronizar_prf.py` e fica só na máquina.
+Duas bases intermediárias são regeneradas pelos scripts e ficam fora do GitHub: `prf_padronizada_2021_2026.csv.gz` (`03`) e `km_fora_sinistros.csv.gz` (`05`).
 
 ## Dicionário de `base_pareada.csv.gz`
 
@@ -56,18 +61,6 @@ Os scripts `06` a `11` criam estas variáveis a partir de `base_pareada.csv.gz`;
 | Traçado agrupado | `tracado_via` traz valores combinados com ";". Se contém "Curva": Curva. Senão, se contém "Reta": Reta. Senão, se contém Interseção, Rotatória, Retorno ou Cruzamento: Interseção/retorno. Os demais: Outros |
 | Uso do solo | `uso_solo` = Sim: Urbano; Não: Rural |
 | Ano | Ano de `data` |
-
-## Saídas das análises (`output/`)
-
-Cada pasta é gerada por um script e pode ser refeita rodando-o a partir da raiz do repositório.
-
-| Pasta | Script | Conteúdo |
-|---|---|---|
-| `output/auditoria/` | `06_auditoria_base.py` | `auditoria_base.txt` e `checagens.csv` (54 checagens com a base pareada; o script faz 12 a mais se os CSV brutos da PRF estiverem em `data/raw/prf/`) e `defasagem_por_trimestre.csv` |
-| `output/descritiva/` | `07_descritiva.py` | `t1` a `t6` (pareados x não pareados, % de fatais com IC normal de 95%, faixa por modificador, distribuição do IP, composição de pista, IP discreto) e `fig1` a `fig3` |
-| `output/inferencia/` | `08_inferencia.py` | `f1_qui_quadrado.csv` e `f1_observado_esperado.csv` (qui-quadrado 4x2), `f2_pares.csv` (Regular, Ruim e Péssimo contra Bom, teste t de Welch), `f3_por_nivel.csv` (Bom - Péssimo em cada nível) e `fig4` |
-| `output/robustez/` | `09_robustez.py` | `sensibilidades.csv` (S1 a S5), `s6_mortes_por_100_por_faixa.csv`, `diagnostico_exploratorio_periodo.csv` (não previsto na especificação) e `fig5` |
-| `output/mqo/` | `10_mqo.py` | `mqo.csv`: regressão linear simples por MQO de `fatal` sobre o IP (por 10 pontos), com erro-padrão usual |
 
 ## Cuidados
 

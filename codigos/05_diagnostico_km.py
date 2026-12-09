@@ -3,8 +3,8 @@ Para cada sinistro B mede a distância (km) ao trecho avaliado mais próximo da 
 import os, io, numpy as np, pandas as pd
 pd.set_option("display.width", 200)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(ROOT, "data", "raw")
-PROC = os.path.join(ROOT, "data", "processed")
+RAW = os.path.join(ROOT, "dados", "brutos")
+PROC = os.path.join(ROOT, "dados", "tratados")
 os.makedirs(PROC, exist_ok=True)
 DNIT = os.path.join(PROC, "dnit_consolidado.csv.gz")
 out = io.StringIO()

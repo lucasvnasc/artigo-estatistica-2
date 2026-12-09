@@ -4,9 +4,9 @@ Cada aba responde a uma pergunta do artigo, sempre na mesma ordem: números-chav
 teste e um expansor com detalhes. A aba Explorar permite o uso exploratório citado no artigo: a % de sinistros com
 morte por faixa do IP com filtros por tipo de pista, traçado, uso do solo e ano do sinistro.
 Lê só bases agregadas (nenhum registro individual):
-- data/processed/app_agregado.csv e data/processed/app_ip.csv, geradas por scripts/11_base_app.py;
-- output/robustez/sensibilidades.csv e output/robustez/diagnostico_exploratorio_periodo.csv, geradas por
-  scripts/09_robustez.py.
+- dados/tratados/app_agregado.csv e dados/tratados/app_ip.csv, geradas por codigos/11_base_app.py;
+- output/tabelas/sensibilidades.csv e output/tabelas/diagnostico_exploratorio_periodo.csv, geradas por
+  codigos/09_robustez.py.
 
 Os intervalos de confiança seguem o artigo: aproximação normal, com variâncias separadas p(1 − p)/n (Bussab e Morettin, eq. 13.35).
 
@@ -21,17 +21,17 @@ import streamlit as st
 from scipy import stats
 
 RAIZ = Path(__file__).resolve().parent
-F_AG = RAIZ / "data" / "processed" / "app_agregado.csv"
-F_IP = RAIZ / "data" / "processed" / "app_ip.csv"
-F_SENS = RAIZ / "output" / "robustez" / "sensibilidades.csv"
-F_DIAG = RAIZ / "output" / "robustez" / "diagnostico_exploratorio_periodo.csv"
+F_AG = RAIZ / "dados" / "tratados" / "app_agregado.csv"
+F_IP = RAIZ / "dados" / "tratados" / "app_ip.csv"
+F_SENS = RAIZ / "output" / "tabelas" / "sensibilidades.csv"
+F_DIAG = RAIZ / "output" / "tabelas" / "diagnostico_exploratorio_periodo.csv"
 
 FAIXAS = ["Bom", "Regular", "Ruim", "Péssimo"]
 CORES = ["#3b75af", "#e3b52f", "#e07b39", "#b2182b"]
 PERIODOS = ["Até 2023", "2024 em diante"]
 CINZA, VERMELHO = "#6b6f7b", "#b2182b"
 Z95 = 1.96
-TOTAL_PRF = 403882  # sinistros da PRF de jan/2021 a out/2026 (scripts/03_padronizar_prf.py)
+TOTAL_PRF = 403882  # sinistros da PRF de jan/2021 a out/2026 (codigos/03_padronizar_prf.py)
 PERIODO_SINISTROS = "jan/2021 a out/2026"
 N_MIN = 500  # abaixo disso, ponto vazado: intervalo largo
 LOCALE = {"number": {"decimal": ",", "thousands": ".", "grouping": [3], "currency": ["R$ ", ""]}}

@@ -12,8 +12,8 @@
 Convenções: bilateral, alfa = 0,05, IC de 95%. Diferença = proporção da faixa Bom menos a da outra faixa, em
 pontos percentuais. Cada resultado é conferido por uma segunda via de cálculo (o script para se houver divergência).
 
-Uso:   python scripts/08_inferencia.py
-Saída: output/inferencia/*.csv  e  output/inferencia/fig4_diferenca_bom_pessimo (.pdf e .png)
+Uso:   python codigos/08_inferencia.py
+Saída: output/tabelas/*.csv  e  output/figuras/fig4_diferenca_bom_pessimo (.pdf e .png)
 """
 import math
 import os
@@ -29,9 +29,11 @@ from scipy import stats
 from statsmodels.stats.proportion import confint_proportions_2indep, proportions_ztest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-F_BASE = os.path.join(ROOT, "data", "processed", "base_pareada.csv.gz")
-OUT = os.path.join(ROOT, "output", "inferencia")
+F_BASE = os.path.join(ROOT, "dados", "tratados", "base_pareada.csv.gz")
+OUT = os.path.join(ROOT, "output", "tabelas")
+FIG = os.path.join(ROOT, "output", "figuras")
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(FIG, exist_ok=True)
 
 FAIXAS = ["Bom", "Regular", "Ruim", "Péssimo"]
 PARES = [("Bom", "Regular"), ("Bom", "Ruim"), ("Bom", "Péssimo")]
@@ -176,11 +178,6 @@ assert round(f3_dd.iloc[0].dif_de_dif, 2) == 1.30 and round(f3_dd.iloc[0].p, 3) 
 assert (round(r["diff_pp"], 2), round(r["ic_inf"], 2), round(r["ic_sup"], 2), round(r["z"], 2)) == (0.90, 0.27, 1.53, 2.79)
 assert round(r["p"], 3) == 0.005
 
-# saídas de versões anteriores que usavam métodos fora da disciplina
-for velho in ("f3_homogeneidade.csv",):
-    if os.path.exists(os.path.join(OUT, velho)):
-        os.remove(os.path.join(OUT, velho))
-
 # ------------------------------------------------------------------ figura 4: diferença Bom - Péssimo por nível
 # Estilo comum às figuras 1 a 5 (o mesmo de 07 e 09): Arial (modelo UFRN do artigo), vírgula decimal, PDF vetorial + PNG 300 dpi.
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 10,
@@ -231,9 +228,9 @@ ax.text(lado + 0.15, (ya + yb) / 2, f"Z = {br(zsd.z, 2)}\np = {br(zsd.p, 3)}", v
 ax.set_xlim(right=max(ax.get_xlim()[1], lado + 1.9))
 ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−")))
 ax.set_xlabel("Diferença Bom − Péssimo (p.p.)")
-fig.savefig(os.path.join(OUT, "fig4_diferenca_bom_pessimo.pdf"), bbox_inches="tight", pad_inches=0.03,
+fig.savefig(os.path.join(FIG, "fig4_diferenca_bom_pessimo.pdf"), bbox_inches="tight", pad_inches=0.03,
             metadata={"CreationDate": None})
-fig.savefig(os.path.join(OUT, "fig4_diferenca_bom_pessimo.png"), bbox_inches="tight", pad_inches=0.03, dpi=300)
+fig.savefig(os.path.join(FIG, "fig4_diferenca_bom_pessimo.png"), bbox_inches="tight", pad_inches=0.03, dpi=300)
 plt.close(fig)
 
 # ------------------------------------------------------------------ terminal

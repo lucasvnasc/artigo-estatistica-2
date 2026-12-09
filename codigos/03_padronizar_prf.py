@@ -8,8 +8,8 @@ import os, glob, re
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(ROOT, "data", "raw")
-PROC = os.path.join(ROOT, "data", "processed")
+RAW = os.path.join(ROOT, "dados", "brutos")
+PROC = os.path.join(ROOT, "dados", "tratados")
 os.makedirs(PROC, exist_ok=True)
 PRF = os.path.join(RAW, "prf")
 ANOS = range(2021, 2027)

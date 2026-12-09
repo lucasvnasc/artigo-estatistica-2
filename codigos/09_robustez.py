@@ -3,7 +3,7 @@
   S1  defasagem <= 90 dias            S4  sem sinistros de 2023-04 a 2023-09
   S2  defasagem <= 180 dias           S5  sem 2026 (ano incompleto)
   S3  só avaliação do mesmo sentido   S6  desfecho = mortes por 100 sinistros, por faixa, com IC (opcional)
-  S8  pareados x não pareados: já em output/descritiva/t1_pareados_vs_nao_pareados.csv
+  S8  pareados x não pareados: já em output/tabelas/t1_pareados_vs_nao_pareados.csv
 
 Para cada variante: n, % fatais por faixa, qui-quadrado 4x2 (F1), diferença Bom - Péssimo com IC 95% (mesmo
 IC de 08_inferencia.py, Bussab e Morettin eq. 13.35) e a comparação com a análise principal (mesmo sinal; IC excluindo ou não o
@@ -18,8 +18,8 @@ simples, cada um conferido por segunda via):
   sem_extremos.csv      Bom - Péssimo sem IP = 100 (e sem IP = 0) e MQO fatal ~ IP/10 sem IP = 100
   cluster_segmento.csv  contagem de segmentos e de segmento-avaliação; Welch sobre as médias de cada cluster
 
-Uso:   python scripts/09_robustez.py
-Saída: output/robustez/*.csv  e  output/robustez/fig3_distribuicao_ip, fig5_sensibilidades (.pdf e .png)
+Uso:   python codigos/09_robustez.py
+Saída: output/tabelas/*.csv  e  output/figuras/fig3_distribuicao_ip, fig5_sensibilidades (.pdf e .png)
        (a fig. 3, distribuição do IP por período da avaliação, saiu de 07_descritiva.py e é gerada aqui)
 """
 import math
@@ -37,9 +37,11 @@ from statsmodels.stats.proportion import confint_proportions_2indep, proportions
 from scipy import stats
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-F_BASE = os.path.join(ROOT, "data", "processed", "base_pareada.csv.gz")
-OUT = os.path.join(ROOT, "output", "robustez")
+F_BASE = os.path.join(ROOT, "dados", "tratados", "base_pareada.csv.gz")
+OUT = os.path.join(ROOT, "output", "tabelas")
+FIG = os.path.join(ROOT, "output", "figuras")
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(FIG, exist_ok=True)
 
 Z = stats.norm.ppf(0.975)
 FAIXAS = ["Bom", "Regular", "Ruim", "Péssimo"]
@@ -162,9 +164,6 @@ s6 = pd.DataFrame({"n": g.size(), "mortes_por_100": 100 * g.mean(), "ep": 100 * 
 s6["ic_inf"], s6["ic_sup"] = s6.mortes_por_100 - Z * s6.ep, s6.mortes_por_100 + Z * s6.ep
 s6.loc[FAIXAS].to_csv(os.path.join(OUT, "s6_mortes_por_100_por_faixa.csv"), encoding="utf-8-sig")
 
-# saída de versões anteriores (bootstrap, fora da disciplina)
-if os.path.exists(os.path.join(OUT, "s7_bootstrap_cluster.csv")):
-    os.remove(os.path.join(OUT, "s7_bootstrap_cluster.csv"))
 
 # Diagnóstico EXPLORATÓRIO, não previsto na especificação (desvio D-2): o S3 coincide com o período, porque o DNIT
 # só informa o sentido a partir de 2023. Separa "mesmo sentido" de "avaliação de 2024 em diante".
@@ -328,8 +327,8 @@ def br(v, casas):
 
 def salva(fig, nome):
     """Grava a mesma figura em PDF vetorial e em PNG 300 dpi."""
-    fig.savefig(os.path.join(OUT, f"{nome}.pdf"), bbox_inches="tight", pad_inches=0.03, metadata={"CreationDate": None})
-    fig.savefig(os.path.join(OUT, f"{nome}.png"), bbox_inches="tight", pad_inches=0.03, dpi=300)
+    fig.savefig(os.path.join(FIG, f"{nome}.pdf"), bbox_inches="tight", pad_inches=0.03, metadata={"CreationDate": None})
+    fig.savefig(os.path.join(FIG, f"{nome}.png"), bbox_inches="tight", pad_inches=0.03, dpi=300)
     plt.close(fig)
 
 

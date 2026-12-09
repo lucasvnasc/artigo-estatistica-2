@@ -222,10 +222,11 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Dados: brutos não sobem (ver data/README.md); a intermediária da PRF é regenerável
-data/raw/*
-!data/raw/.gitkeep
-data/processed/prf_padronizada_2021_2026.csv.gz
+# Dados: originais não sobem (ver dados/README.md); as intermediárias são regeneráveis
+dados/brutos/*
+!dados/brutos/.gitkeep
+dados/tratados/prf_padronizada_2021_2026.csv.gz
+dados/tratados/km_fora_sinistros.csv.gz
 
 # LaTeX
 artigo/*.aux
@@ -238,3 +239,4 @@ artigo/*.synctex.gz
 artigo/*.lof
 artigo/*.lot
 artigo/*.brf
+artigo/*.idx

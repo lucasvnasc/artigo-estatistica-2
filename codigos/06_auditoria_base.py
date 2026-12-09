@@ -4,8 +4,8 @@ Confere, a partir dos arquivos já processados, cada número que a proposta e o 
 artigo afirmam, e refaz o pareamento por força bruta numa amostra, com código separado do
 03_parear.py, para checar a regra documentada.
 
-Uso:   python scripts/06_auditoria_base.py [--amostra N]
-Saída: output/auditoria/auditoria_base.txt  e  output/auditoria/checagens.csv
+Uso:   python codigos/06_auditoria_base.py [--amostra N]
+Saída: output/tabelas/auditoria_base.txt  e  output/tabelas/checagens.csv
 Sai com código 1 se alguma checagem falhar.
 """
 import argparse
@@ -18,11 +18,11 @@ import pandas as pd
 
 # caminhos absolutos, resolvidos a partir deste arquivo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROC = os.path.join(ROOT, "data", "processed")
+PROC = os.path.join(ROOT, "dados", "tratados")
 F_BASE = os.path.join(PROC, "base_pareada.csv.gz")
 F_DNIT = os.path.join(PROC, "dnit_consolidado.csv.gz")
 F_LOG = os.path.join(PROC, "dnit_log_arquivos.csv")
-OUT = os.path.join(ROOT, "output", "auditoria")
+OUT = os.path.join(ROOT, "output", "tabelas")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--amostra", type=int, default=1000, help="tamanho de cada estrato da amostra de força bruta")
@@ -31,7 +31,7 @@ ap.add_argument("--saida", default=OUT, help="pasta de saída")
 args = ap.parse_args()
 F_BASE, OUT = args.base, args.saida
 os.makedirs(OUT, exist_ok=True)
-RAW_PRF = os.path.join(ROOT, "data", "raw", "prf")
+RAW_PRF = os.path.join(ROOT, "dados", "brutos", "prf")
 
 buf = io.StringIO()
 checks = []
@@ -104,7 +104,7 @@ if os.path.isdir(RAW_PRF):
         chk("PRF bruto", f"{ano}: linhas do CSV bruto = sinistros da base", len(raw), n_base)
         chk("PRF bruto", f"{ano}: ids duplicados no CSV bruto", int(raw["id"].duplicated().sum()), 0)
 else:
-    p("  (data/raw/prf ausente: conferência com os CSV brutos pulada)")
+    p("  (dados/brutos/prf ausente: conferência com os CSV brutos pulada)")
 p(f"período: {b.data.min().date()} a {b.data.max().date()}")
 chk("PRF", "ids duplicados", int(b["id"].duplicated().sum()), 0)
 chk("PRF", "ids ausentes", int(b["id"].isna().sum()), 0)

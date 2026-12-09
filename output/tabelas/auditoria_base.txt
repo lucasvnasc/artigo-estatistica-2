@@ -42,7 +42,18 @@ intervalo entre avaliações consecutivas do mesmo segmento (dias, n = 3,046,867
 2. PRF: SINISTROS, DESFECHO E NÚMEROS DO CAP. 1 
 ==============================================================================
   [PASS] sinistros 2021-01 a 2026-10: obtido 403882 | esperado 403882
-  (data/raw/prf ausente: conferência com os CSV brutos pulada)
+  [PASS] 2021: linhas do CSV bruto = sinistros da base: obtido 64567 | esperado 64567
+  [PASS] 2021: ids duplicados no CSV bruto: obtido 0 | esperado 0
+  [PASS] 2022: linhas do CSV bruto = sinistros da base: obtido 64606 | esperado 64606
+  [PASS] 2022: ids duplicados no CSV bruto: obtido 0 | esperado 0
+  [PASS] 2023: linhas do CSV bruto = sinistros da base: obtido 67766 | esperado 67766
+  [PASS] 2023: ids duplicados no CSV bruto: obtido 0 | esperado 0
+  [PASS] 2024: linhas do CSV bruto = sinistros da base: obtido 73202 | esperado 73202
+  [PASS] 2024: ids duplicados no CSV bruto: obtido 0 | esperado 0
+  [PASS] 2025: linhas do CSV bruto = sinistros da base: obtido 72529 | esperado 72529
+  [PASS] 2025: ids duplicados no CSV bruto: obtido 0 | esperado 0
+  [PASS] 2026: linhas do CSV bruto = sinistros da base: obtido 61212 | esperado 61212
+  [PASS] 2026: ids duplicados no CSV bruto: obtido 0 | esperado 0
 período: 2021-01-01 a 2026-10-31
   [PASS] ids duplicados: obtido 0 | esperado 0
   [PASS] ids ausentes: obtido 0 | esperado 0
@@ -159,4 +170,4 @@ data
   [PASS] estrato A: concordância (n=1000): obtido 1000 | esperado 1000
 
 ==============================================================================
-RESUMO: 54 checagens | 54 PASS | 0 FAIL
+RESUMO: 66 checagens | 66 PASS | 0 FAIL

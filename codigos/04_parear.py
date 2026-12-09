@@ -7,8 +7,8 @@ Saídas: base_pareada.csv.gz, perdas_pareamento.csv, resumo_pareamento.txt
 """
 import os, io, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(ROOT, "data", "raw")
-PROC = os.path.join(ROOT, "data", "processed")
+RAW = os.path.join(ROOT, "dados", "brutos")
+PROC = os.path.join(ROOT, "dados", "tratados")
 os.makedirs(PROC, exist_ok=True)
 DNIT = os.path.join(PROC, "dnit_consolidado.csv.gz")
 LAG_MAX = 365

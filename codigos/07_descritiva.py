@@ -6,8 +6,8 @@ Segue a especificação da análise aprovada pela equipe em 2026-12-06:
     conferido por uma segunda via de cálculo;
   - traçado agrupado pela regra hierárquica da especificação.
 
-Uso:   python scripts/07_descritiva.py
-Saída: output/descritiva/*.csv  e  output/descritiva/fig1_*, fig2_* (.pdf e .png); a fig. 3 é gerada em 09_robustez.py
+Uso:   python codigos/07_descritiva.py
+Saída: output/tabelas/*.csv  e  output/figuras/fig1_*, fig2_* (.pdf e .png); a fig. 3 é gerada em 09_robustez.py
 """
 import os
 import sys
@@ -21,9 +21,11 @@ import pandas as pd
 from statsmodels.stats.proportion import proportion_confint
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-F_BASE = os.path.join(ROOT, "data", "processed", "base_pareada.csv.gz")
-OUT = os.path.join(ROOT, "output", "descritiva")
+F_BASE = os.path.join(ROOT, "dados", "tratados", "base_pareada.csv.gz")
+OUT = os.path.join(ROOT, "output", "tabelas")
+FIG = os.path.join(ROOT, "output", "figuras")
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(FIG, exist_ok=True)
 
 Z = 1.959963984540054  # quantil 0,975 da normal
 FAIXAS = ["Bom", "Regular", "Ruim", "Péssimo"]
@@ -147,8 +149,8 @@ EIXO_BR = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "�
 
 def salva(fig, nome):
     """Grava a mesma figura em PDF vetorial e em PNG 300 dpi."""
-    fig.savefig(os.path.join(OUT, f"{nome}.pdf"), bbox_inches="tight", pad_inches=0.03, metadata={"CreationDate": None})
-    fig.savefig(os.path.join(OUT, f"{nome}.png"), bbox_inches="tight", pad_inches=0.03, dpi=300)
+    fig.savefig(os.path.join(FIG, f"{nome}.pdf"), bbox_inches="tight", pad_inches=0.03, metadata={"CreationDate": None})
+    fig.savefig(os.path.join(FIG, f"{nome}.png"), bbox_inches="tight", pad_inches=0.03, dpi=300)
     plt.close(fig)
 
 
@@ -191,9 +193,7 @@ axs[0].set_ylabel("Sinistros com morte (%)")
 fig.supxlabel("Faixa do IP", fontsize=10)
 salva(fig, "fig2_pct_fatais_faixa_por_modificador")
 
-# A figura 3 (distribuição do IP por período da avaliação) passou para 09_robustez.py, que já define o período.
-if os.path.exists(os.path.join(OUT, "fig3_distribuicao_ip.png")):
-    os.remove(os.path.join(OUT, "fig3_distribuicao_ip.png"))
+# A figura 3 (distribuição do IP por período da avaliação) é gerada em 09_robustez.py.
 
 # ------------------------------------------------------------------ resumo no terminal
 pd.set_option("display.width", 200)

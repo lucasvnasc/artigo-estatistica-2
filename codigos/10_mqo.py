@@ -10,8 +10,8 @@ Conferência por segunda via: b0, b1 e o erro-padrão calculados à mão pelas f
 Leitura: associação, não efeito causal. O erro-padrão supõe sinistros independentes, o que não vale por completo para
 sinistros do mesmo trecho (limitação declarada no artigo).
 
-Uso:   python scripts/10_mqo.py
-Saída: output/mqo/mqo.csv
+Uso:   python codigos/10_mqo.py
+Saída: output/tabelas/mqo.csv
 """
 import os
 import sys
@@ -22,8 +22,8 @@ import statsmodels.formula.api as smf
 from scipy import stats
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-F_BASE = os.path.join(ROOT, "data", "processed", "base_pareada.csv.gz")
-OUT = os.path.join(ROOT, "output", "mqo")
+F_BASE = os.path.join(ROOT, "dados", "tratados", "base_pareada.csv.gz")
+OUT = os.path.join(ROOT, "output", "tabelas")
 os.makedirs(OUT, exist_ok=True)
 
 b = pd.read_csv(F_BASE, low_memory=False)

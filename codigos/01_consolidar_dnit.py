@@ -14,8 +14,8 @@ import openpyxl
 warnings.filterwarnings("ignore")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(ROOT, "data", "raw")
-PROC = os.path.join(ROOT, "data", "processed")
+RAW = os.path.join(ROOT, "dados", "brutos")
+PROC = os.path.join(ROOT, "dados", "tratados")
 os.makedirs(PROC, exist_ok=True)
 DNIT = os.path.join(RAW, "dnit")
 
@@ -145,6 +145,12 @@ for n, f in enumerate(arquivos, 1):
         partes.append(df[cols])
     print(f"[{n}/{len(arquivos)}] {nome}", flush=True)
     pd.DataFrame(log).to_csv(os.path.join(PROC, "dnit_log_arquivos.csv"), index=False)
+
+erros = [r["arquivo"] for r in log if str(r["status"]).startswith("ERRO")]
+if erros:
+    pd.DataFrame(log).to_csv(os.path.join(PROC, "dnit_log_arquivos.csv"), index=False)
+    sys.exit(f"{len(erros)} arquivo(s) do DNIT não foram lidos (ver dnit_log_arquivos.csv). "
+             "Confira se as dependências do requirements.txt estão instaladas.")
 
 tudo = pd.concat(partes, ignore_index=True)
 n_antes = len(tudo)
