@@ -2,12 +2,12 @@
 
   F1  qui-quadrado de independência 4x2 (faixa do IP x sinistro fatal): teste de Pearson da ementa.
   F2  cada faixa comparada com a faixa Bom: diferença de proporções (média de uma variável 0/1) entre duas
-      populações independentes, teste t de Welch (aula 10), com IC de 95%. Três comparações, sem correção de
-      multiplicidade (o risco de falso positivo com três testes é declarado como limitação no artigo).
+      populações independentes, teste Z com estimativa comum da variância (Bussab e Morettin, eq. 13.36), com
+      IC de 95% de variâncias separadas (eq. 13.35). Três comparações; o artigo as lê também com Bonferroni.
   F3  hipótese secundária: a diferença Bom - Péssimo dentro de cada nível do tipo de pista, do traçado e do uso
       do solo, com o mesmo teste e IC. As diferenças de dois níveis são comparadas par a par pelo teste Z de
       aproximação normal (diferença das diferenças), em f3_dif_de_dif.csv.
-  F2b Ruim contra Péssimo, mesmo teste t de Welch (f2b_ruim_pessimo.csv).
+  F2b Ruim contra Péssimo, mesmo teste Z (f2b_ruim_pessimo.csv).
 
 Convenções: bilateral, alfa = 0,05, IC de 95%. Diferença = proporção da faixa Bom menos a da outra faixa, em
 pontos percentuais. Cada resultado é conferido por uma segunda via de cálculo (o script para se houver divergência).
@@ -26,6 +26,7 @@ from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
 from scipy import stats
+from statsmodels.stats.proportion import confint_proportions_2indep, proportions_ztest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F_BASE = os.path.join(ROOT, "data", "processed", "base_pareada.csv.gz")
@@ -58,28 +59,29 @@ def confere(nome, a, b, rtol=1e-6):
         sys.exit(f"DIVERGÊNCIA em {nome}: {a} x {b}")
 
 
-def welch(x1, n1, x2, n2):
-    """Diferença de médias de uma variável 0/1 (= diferença de proporções) entre dois grupos independentes.
+def z_prop(x1, n1, x2, n2):
+    """Diferença entre duas proporções de populações independentes (Bussab e Morettin, 6. ed., seção 13.5).
 
-    Teste t de Welch da aula 10: T = (m1 - m2) / raiz(S1²/n1 + S2²/n2), gl de Welch-Satterthwaite.
+    Teste: Z = (p1 - p2) / raiz(pc(1 - pc)(1/n1 + 1/n2)), pc = (x1 + x2)/(n1 + n2), eq. 13.36 (estimativa comum
+    da variância sob H0); valor-p pela normal padrão.
+    IC de 95%: (p1 - p2) +- 1,96 raiz(p1(1 - p1)/n1 + p2(1 - p2)/n2), eq. 13.35 (variâncias separadas).
     """
     m1, m2 = x1 / n1, x2 / n2
-    s1, s2 = m1 * (1 - m1) * n1 / (n1 - 1), m2 * (1 - m2) * n2 / (n2 - 1)  # variâncias amostrais (n - 1)
-    v1, v2 = s1 / n1, s2 / n2
-    ep = np.sqrt(v1 + v2)
-    gl = (v1 + v2) ** 2 / (v1**2 / (n1 - 1) + v2**2 / (n2 - 1))
     d = m1 - m2
-    t = d / ep
-    p = 2 * stats.t.sf(abs(t), gl)
-    tc = stats.t.ppf(0.975, gl)
-    # segunda via: scipy sobre os dados 0/1
-    a = np.r_[np.ones(x1), np.zeros(n1 - x1)]
-    b = np.r_[np.ones(x2), np.zeros(n2 - x2)]
-    r = stats.ttest_ind(a, b, equal_var=False)
-    confere("t de Welch (scipy)", t, r.statistic)
-    confere("p de Welch (scipy)", p, r.pvalue)
-    return dict(p1=100 * m1, p2=100 * m2, diff_pp=100 * d, ep_pp=100 * ep, ic_inf=100 * (d - tc * ep),
-                ic_sup=100 * (d + tc * ep), t=t, gl=gl, p=p)
+    ep = np.sqrt(m1 * (1 - m1) / n1 + m2 * (1 - m2) / n2)  # EP do IC (eq. 13.35)
+    pc = (x1 + x2) / (n1 + n2)
+    ep0 = np.sqrt(pc * (1 - pc) * (1 / n1 + 1 / n2))  # EP sob H0 (eq. 13.36)
+    z = d / ep0
+    p = 2 * stats.norm.sf(abs(z))
+    zc = stats.norm.ppf(0.975)
+    # segunda via: statsmodels (teste com variância combinada; IC de Wald com variâncias separadas)
+    zs, ps = proportions_ztest([x1, x2], [n1, n2])
+    lo, hi = confint_proportions_2indep(x1, n1, x2, n2, method="wald", compare="diff")
+    confere("Z combinado (statsmodels)", z, zs)
+    confere("p do Z (statsmodels)", p, ps)
+    confere("IC (statsmodels)", [d - zc * ep, d + zc * ep], [lo, hi])
+    return dict(p1=100 * m1, p2=100 * m2, diff_pp=100 * d, ep_pp=100 * ep, ep0_pp=100 * ep0,
+                ic_inf=100 * (d - zc * ep), ic_sup=100 * (d + zc * ep), z=z, p=p)
 
 
 b = pd.read_csv(F_BASE, parse_dates=["data"], low_memory=False)
@@ -111,7 +113,7 @@ fe.to_csv(os.path.join(OUT, "f1_observado_esperado.csv"), index=False, encoding=
 cont = {f: (int(tab.loc[f, 1]), int(tab.loc[f].sum())) for f in FAIXAS}
 linhas = []
 for a, c in PARES:
-    r = welch(cont[a][0], cont[a][1], cont[c][0], cont[c][1])
+    r = z_prop(cont[a][0], cont[a][1], cont[c][0], cont[c][1])
     linhas.append(dict(par=f"{a} - {c}", n1=cont[a][1], n2=cont[c][1], **r))
 f2 = pd.DataFrame(linhas)
 f2["rejeita_5pct"] = f2.p < 0.05
@@ -125,7 +127,7 @@ for nome, (col, niveis) in MODIFICADORES.items():
         t = pd.crosstab(sub.faixa_ip, sub.fatal).reindex(FAIXAS).fillna(0)
         xb, nb = int(t.loc["Bom", 1]), int(t.loc["Bom"].sum())
         xp, npp = int(t.loc["Péssimo", 1]), int(t.loc["Péssimo"].sum())
-        r = welch(xb, nb, xp, npp)
+        r = z_prop(xb, nb, xp, npp)
         por_nivel.append(dict(modificador=nome, nivel=nv, n_nivel=len(sub), n_bom=nb, n_pessimo=npp,
                               fatais_pessimo=xp, **r))
 f3_nivel = pd.DataFrame(por_nivel)
@@ -133,7 +135,7 @@ f3_nivel.to_csv(os.path.join(OUT, "f3_por_nivel.csv"), index=False, encoding="ut
 
 # F3, comparação entre níveis: a diferença Bom - Péssimo de um nível menos a de outro nível, com o teste Z de
 # aproximação normal. Os níveis são subamostras disjuntas, então as duas diferenças são independentes e
-# EP = raiz(ep_a² + ep_b²). Z = (d_a - d_b) / EP, p bilateral da normal. Sem correção de multiplicidade.
+# EP = raiz(ep_a² + ep_b²), com os EPs de variâncias separadas de cada nível (eq. 13.35). Z = (d_a - d_b) / EP, p bilateral da normal. Sem correção de multiplicidade.
 dd_linhas = []
 for nome in MODIFICADORES:
     f3m = f3_nivel[f3_nivel.modificador == nome].reset_index(drop=True)
@@ -144,11 +146,11 @@ for nome in MODIFICADORES:
             ep = np.sqrt(ra.ep_pp**2 + rb.ep_pp**2)
             z = dif / ep
             p = 2 * stats.norm.sf(abs(z))
-            # segunda via: EP refeito a partir das contagens (variância amostral de divisor n - 1) e p pela erfc
+            # segunda via: EP refeito a partir das contagens (p(1 - p)/n, eq. 13.35) e p pela erfc
             def var_dif(r):
                 fb = round(r.p1 / 100 * r.n_bom)
                 mb, mp = fb / r.n_bom, r.fatais_pessimo / r.n_pessimo
-                return mb * (1 - mb) / (r.n_bom - 1) + mp * (1 - mp) / (r.n_pessimo - 1)
+                return mb * (1 - mb) / r.n_bom + mp * (1 - mp) / r.n_pessimo
             ep2 = 100 * np.sqrt(var_dif(ra) + var_dif(rb))
             z2 = dif / ep2
             confere("dif-de-dif EP (contagens)", ep, ep2)
@@ -159,24 +161,19 @@ f3_dd = pd.DataFrame(dd_linhas)
 assert len(f3_dd) == 10, "esperadas 10 comparações entre níveis"
 f3_dd.to_csv(os.path.join(OUT, "f3_dif_de_dif.csv"), index=False, encoding="utf-8-sig")
 
-# F2b: Ruim (50 <= IP < 70) contra Péssimo, mesmo teste t de Welch. Diferença = Ruim menos Péssimo.
-r = welch(cont["Ruim"][0], cont["Ruim"][1], cont["Péssimo"][0], cont["Péssimo"][1])
+# F2b: Ruim (50 <= IP < 70) contra Péssimo, mesmo teste Z. Diferença = Ruim menos Péssimo.
+r = z_prop(cont["Ruim"][0], cont["Ruim"][1], cont["Péssimo"][0], cont["Péssimo"][1])
 f2b = pd.DataFrame([dict(par="Ruim - Péssimo", n1=cont["Ruim"][1], n2=cont["Péssimo"][1], **r)])
 f2b["rejeita_5pct"] = f2b.p < 0.05
 f2b.to_csv(os.path.join(OUT, "f2b_ruim_pessimo.csv"), index=False, encoding="utf-8-sig")
 
-# valores já obtidos por cálculo independente (revisão do artigo); o script para se não reproduzir
-ESPERADO_DD = {("Simples", "Dupla"): (2.68, 0.007), ("Simples", "Múltipla"): (0.91, 0.360),
-               ("Dupla", "Múltipla"): (-0.54, None), ("Reta", "Curva"): (-0.40, None),
-               ("Reta", "Interseção/retorno"): (0.76, None), ("Reta", "Outros"): (-1.18, 0.237),
-               ("Curva", "Interseção/retorno"): (0.90, None), ("Curva", "Outros"): (-0.79, None),
-               ("Interseção/retorno", "Outros"): (-1.52, 0.128), ("Rural", "Urbano"): (1.05, 0.293)}
-for row in f3_dd.itertuples():
-    ze, pe = ESPERADO_DD[(row.nivel_a, row.nivel_b)]
-    assert round(row.z, 2) == ze, f"Z de {row.nivel_a} - {row.nivel_b}: {row.z:.3f} (esperado {ze})"
-    assert pe is None or round(row.p, 3) == pe, f"p de {row.nivel_a} - {row.nivel_b}: {row.p:.4f} (esperado {pe})"
-assert round(f3_dd.iloc[0].dif_de_dif, 2) == 1.30
-assert (round(r["diff_pp"], 2), round(r["ic_inf"], 2), round(r["ic_sup"], 2), round(r["t"], 2)) == (0.90, 0.27, 1.53, 2.81)
+# Guardas de regressão: valores do teste Z (eq. 13.36) e dos ICs (eq. 13.35) conferidos contra o cálculo
+# independente da revisão (Bom - Ruim: p = 0,018; interseção/retorno: p = 0,098); o script para se mudarem.
+assert [(round(x.z, 2), round(x.p, 3)) for x in f2.itertuples()] == [(1.25, 0.213), (2.37, 0.018), (5.51, 0.0)]
+assert [round(v, 3) for v in f3_nivel.p] == [0.0, 0.045, 0.198, 0.0, 0.018, 0.098, 0.021, 0.0, 0.0]
+assert [round(v, 2) for v in f3_dd.z] == [2.68, 0.92, -0.54, -0.40, 0.76, -1.18, 0.90, -0.79, -1.52, 1.05]
+assert round(f3_dd.iloc[0].dif_de_dif, 2) == 1.30 and round(f3_dd.iloc[0].p, 3) == 0.007
+assert (round(r["diff_pp"], 2), round(r["ic_inf"], 2), round(r["ic_sup"], 2), round(r["z"], 2)) == (0.90, 0.27, 1.53, 2.79)
 assert round(r["p"], 3) == 0.005
 
 # saídas de versões anteriores que usavam métodos fora da disciplina
@@ -244,8 +241,8 @@ pd.set_option("display.width", 220)
 pd.set_option("display.float_format", lambda x: f"{x:.4g}")
 print("F1\n", f1.to_string(index=False))
 print("\nF1 observado x esperado\n", fe.to_string(index=False))
-print("\nF2 (Bom menos cada faixa, p.p.; t de Welch)\n", f2[["par", "p1", "p2", "diff_pp", "ep_pp", "ic_inf", "ic_sup", "t", "gl", "p"]].to_string(index=False))
-print("\nF3 por nível (Bom - Péssimo)\n", f3_nivel[["modificador", "nivel", "n_bom", "n_pessimo", "fatais_pessimo", "p1", "p2", "diff_pp", "ic_inf", "ic_sup", "t", "p"]].to_string(index=False))
+print("\nF2 (Bom menos cada faixa, p.p.; teste Z, eq. 13.36)\n", f2[["par", "p1", "p2", "diff_pp", "ep_pp", "ic_inf", "ic_sup", "z", "p"]].to_string(index=False))
+print("\nF3 por nível (Bom - Péssimo)\n", f3_nivel[["modificador", "nivel", "n_bom", "n_pessimo", "fatais_pessimo", "p1", "p2", "diff_pp", "ic_inf", "ic_sup", "z", "p"]].to_string(index=False))
 print("\nF3 entre níveis (diferença das diferenças Bom - Péssimo, teste Z)\n", f3_dd.to_string(index=False))
-print("\nF2b (Ruim menos Péssimo, p.p.; t de Welch)\n", f2b[["par", "p1", "p2", "diff_pp", "ep_pp", "ic_inf", "ic_sup", "t", "gl", "p"]].to_string(index=False))
+print("\nF2b (Ruim menos Péssimo, p.p.; teste Z, eq. 13.36)\n", f2b[["par", "p1", "p2", "diff_pp", "ep_pp", "ic_inf", "ic_sup", "z", "p"]].to_string(index=False))
 print("\nTodas as conferências por segunda via passaram.")

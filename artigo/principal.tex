@@ -288,11 +288,18 @@ O teste tem três limites, e cada um deles motiva um dos procedimentos seguintes
 \label{sec:comparacoes}
 
 % [AUTORES: revisar redação. Bloco 5 da avaliação, 2026-12-08; simplificação, etapa 3]
-Para localizar a diferença apontada pelo qui-quadrado, cada uma das faixas Regular, Ruim e Péssimo é comparada com a faixa Bom. A faixa Bom serve de referência por reunir a maior parte dos sinistros e por representar o pavimento em boa condição. Como o desfecho vale 1 ou 0, a proporção de sinistros fatais de uma faixa é a média dessa variável. Comparar duas faixas é, portanto, comparar as médias de duas populações com amostras independentes. Para esse caso, usa-se o teste $t$ de Welch, que não supõe variâncias iguais:\footnote{Cada estatística foi calculada duas vezes. A primeira aplica diretamente as fórmulas desta seção, programadas pelos autores. A segunda usa as funções prontas das bibliotecas \textit{scipy} e \textit{statsmodels}, da linguagem Python. Os scripts são interrompidos se os dois resultados divergirem. Nenhuma fórmula nova foi criada.}
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+Para localizar a diferença apontada pelo qui-quadrado, cada uma das faixas Regular, Ruim e Péssimo é comparada com a faixa Bom. A faixa Bom serve de referência por reunir a maior parte dos sinistros e por representar o pavimento em boa condição. Como o desfecho vale 1 ou 0, a proporção de sinistros fatais de uma faixa é a média dessa variável. Comparar duas faixas é, portanto, comparar as proporções de duas populações com amostras independentes. Para esse caso, usa-se o teste $Z$ para a diferença entre duas proporções \cite[seção 13.5]{Bussab2010Estatistica}. Sob a hipótese nula de que as duas proporções são iguais, as variâncias $p(1-p)$ das duas faixas também são iguais, e o livro recomenda usar uma estimativa comum delas \cite[eq.~13.36, p.~388]{Bussab2010Estatistica}:\footnote{Cada estatística foi calculada duas vezes. A primeira aplica diretamente as fórmulas desta seção, programadas pelos autores. A segunda usa as funções prontas das bibliotecas \textit{scipy} e \textit{statsmodels}, da linguagem Python. Os scripts são interrompidos se os dois resultados divergirem. Nenhuma fórmula nova foi criada.}
 \begin{equation}
-t = \frac{\hat p_1 - \hat p_2}{\sqrt{S_1^2/n_1 + S_2^2/n_2}},
+\label{eq:zprop}
+Z = \frac{\hat p_1 - \hat p_2}{\sqrt{\hat p_c(1-\hat p_c)\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}}, \qquad \hat p_c = \frac{x_1 + x_2}{n_1 + n_2},
 \end{equation}
-em que $\hat p_1$ e $\hat p_2$ são as proporções das duas faixas, $S_1^2$ e $S_2^2$ as variâncias amostrais da variável 0/1 em cada uma e $n_1$ e $n_2$ os números de sinistros. A hipótese nula é que as duas proporções são iguais, contra a alternativa bilateral de que diferem. Para uma variável 0/1, $S_k^2 = \hat p_k(1-\hat p_k)\,n_k/(n_k-1)$. Com milhares de sinistros por faixa, $S_k^2/n_k$ e $\hat p_k(1-\hat p_k)/n_k$ praticamente coincidem. A estatística é, assim, na prática, a que \citeonline[seção 13.5, eq.~13.35]{Bussab2010Estatistica} apresentam para comparar duas proporções. Pela mesma razão, os graus de liberdade de Welch são grandes, e a distribuição $t$ praticamente coincide com a normal padrão \cite[seção 7.7.3 e p.~387]{Bussab2010Estatistica}.\footnote{Nas três comparações com a faixa Bom, os graus de liberdade de Welch vão de cerca de 16 mil a 42 mil, e o valor crítico bilateral a 5\% é 1,9601, contra 1,9600 na normal. Nas comparações por característica da via (Seção~\ref{sec:secundaria}), a faixa Péssimo tem só 497 sinistros na pista múltipla. Mesmo nesse caso, os graus de liberdade são cerca de 590, e o valor crítico é 1,964.} A diferença é apresentada em pontos percentuais, com o intervalo de confiança de 95\% do próprio teste, construído com o valor crítico de $t$ desses graus de liberdade.
+em que $\hat p_1$ e $\hat p_2$ são as proporções de sinistros fatais das duas faixas, $x_1$ e $x_2$ os números de sinistros fatais, $n_1$ e $n_2$ os números de sinistros e $\hat p_c$ a proporção das duas faixas reunidas. A hipótese nula é que as duas proporções são iguais, contra a alternativa bilateral de que diferem. Com milhares de sinistros por faixa, $Z$ segue aproximadamente a distribuição normal padrão sob $H_0$, e o valor-$p$ é obtido dessa distribuição.\footnote{A menor comparação é a da pista múltipla (Seção~\ref{sec:secundaria}), em que a faixa Péssimo tem só 497 sinistros, 16 deles fatais. Mesmo nesse caso, sob $H_0$, o número esperado de sinistros fatais na faixa Péssimo é de cerca de 22.} A diferença é apresentada em pontos percentuais, com o intervalo de confiança de 95\% dado por \citeonline[eq.~13.35]{Bussab2010Estatistica}:
+\begin{equation}
+\label{eq:icprop}
+(\hat p_1 - \hat p_2) \pm 1{,}96\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1} + \frac{\hat p_2(1-\hat p_2)}{n_2}}
+\end{equation}
+Fora da hipótese nula, as duas variâncias não são iguais, e por isso o intervalo as estima separadamente.
 
 % [AUTORES: revisar redação. Simplificação, etapa 3, 2026-12-08]
 Cada proporção $\hat p$ é acompanhada, por sua vez, do intervalo de confiança (IC) de 95\% obtido pela aproximação normal, $\hat p \pm 1{,}96\sqrt{\hat p(1-\hat p)/n}$ \cite[eq.~11.41]{Bussab2010Estatistica}. Pelo Teorema Central do Limite, a distribuição amostral de $\hat p$ é aproximadamente normal quando $n$ é grande \cite[seção 10.9]{Bussab2010Estatistica}. A condição se cumpre com folga neste trabalho: a menor faixa tem quase 13 mil sinistros.
@@ -304,12 +311,14 @@ Todos os testes foram bilaterais, com nível de significância de 5\%. Fazer vá
 \label{sec:secundaria}
 
 % [AUTORES: revisar redação. Simplificação, etapa 3, 2026-12-08]
-A hipótese secundária (Seção~\ref{sec:lacuna}) é que a diferença na proporção de sinistros com morte entre as faixas do IP muda com as características da via. Para examiná-la, a diferença entre as faixas Bom e Péssimo foi calculada dentro de cada nível do tipo de pista, do traçado e do uso do solo, com o mesmo teste $t$ de Welch e o mesmo intervalo de confiança. Essas faixas são as extremas e dão o contraste mais nítido entre pavimento em boa condição e deteriorado. Para comparar dois níveis $a$ e $b$ de uma mesma característica, testa-se a hipótese nula de que as duas diferenças são iguais, contra a alternativa bilateral, com a estatística
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+A hipótese secundária (Seção~\ref{sec:lacuna}) é que a diferença na proporção de sinistros com morte entre as faixas do IP muda com as características da via. Para examiná-la, a diferença entre as faixas Bom e Péssimo foi calculada dentro de cada nível do tipo de pista, do traçado e do uso do solo, com o mesmo teste $Z$ (Equação~\ref{eq:zprop}) e o mesmo intervalo de confiança (Equação~\ref{eq:icprop}). Essas faixas são as extremas e dão o contraste mais nítido entre pavimento em boa condição e deteriorado. Para comparar dois níveis $a$ e $b$ de uma mesma característica, testa-se a hipótese nula de que as duas diferenças são iguais, contra a alternativa bilateral, com a estatística
 \begin{equation}
 \label{eq:zdif}
 Z = \frac{\hat d_a - \hat d_b}{\sqrt{\mathrm{EP}_a^2 + \mathrm{EP}_b^2}},
 \end{equation}
-em que $\hat d_a$ e $\hat d_b$ são as diferenças Bom $-$ Péssimo nos dois níveis e $\mathrm{EP}_a$ e $\mathrm{EP}_b$ os seus erros-padrão, iguais ao denominador do teste $t$ de Welch em cada nível. Os sinistros de níveis diferentes formam subamostras distintas. Por isso, as duas diferenças são tratadas como independentes, a mesma suposição dos demais testes. A variância da diferença entre dois estimadores independentes é a soma das suas variâncias \cite[eq.~8.16]{Bussab2010Estatistica}, o que dá o denominador de $Z$. Como cada diferença é aproximadamente normal, pelo mesmo argumento da comparação entre duas proporções \cite[seção 13.5]{Bussab2010Estatistica}, $Z$ segue aproximadamente a distribuição normal padrão sob $H_0$. São feitas dez comparações: três entre os tipos de pista, seis entre os traçados e uma entre os usos do solo. Elas formam uma família, e cada valor-$p$ é comparado com $0{,}05/10$, pelo critério da Seção~\ref{sec:comparacoes}.
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+em que $\hat d_a$ e $\hat d_b$ são as diferenças Bom $-$ Péssimo nos dois níveis e $\mathrm{EP}_a$ e $\mathrm{EP}_b$ os seus erros-padrão, iguais à raiz que aparece no intervalo de confiança de cada nível (Equação~\ref{eq:icprop}). Os sinistros de níveis diferentes formam subamostras distintas. Por isso, as duas diferenças são tratadas como independentes, a mesma suposição dos demais testes. A variância da diferença entre dois estimadores independentes é a soma das suas variâncias \cite[eq.~8.16]{Bussab2010Estatistica}, o que dá o denominador de $Z$. Como cada diferença é aproximadamente normal, pelo mesmo argumento da comparação entre duas proporções \cite[seção 13.5]{Bussab2010Estatistica}, $Z$ segue aproximadamente a distribuição normal padrão sob $H_0$. São feitas dez comparações: três entre os tipos de pista, seis entre os traçados e uma entre os usos do solo. Elas formam uma família, e cada valor-$p$ é comparado com $0{,}05/10$, pelo critério da Seção~\ref{sec:comparacoes}.
 
 \subsection{Regressão linear simples}
 \label{sec:mqo}
@@ -422,7 +431,8 @@ Total & 185.512 & 16.712 & 9,01 & 8,88 a 9,14 & 10,59 \\
 O teste de independência entre a faixa do IP e a ocorrência de morte resultou em $\chi^2 = 34{,}00$, com 3 graus de liberdade e $p < 0{,}001$. A menor frequência esperada, de 1.161 sinistros com morte na faixa Péssimo, fica muito acima de 5. A aproximação pela distribuição qui-quadrado é, portanto, adequada. Rejeita-se, assim, a hipótese nula de que a proporção de sinistros com morte é a mesma nas quatro faixas. O afastamento vem sobretudo da faixa Péssimo, que teve 997 sinistros com morte, contra os cerca de 1.161 esperados se a faixa do IP não importasse. A faixa Bom teve 11.727, contra cerca de 11.487 esperados. Com 185 mil sinistros, porém, rejeitar $H_0$ diz pouco sobre o tamanho da diferença, que se lê nas comparações entre faixas.
 
 % [AUTORES: revisar redação. Bloco 6 da avaliação, 2026-12-08; simplificação, etapa 4]
-As comparações com a faixa Bom (Tabela~\ref{tab:pares}) localizam a diferença. A maior é a da faixa Péssimo, de 1,46 p.p. ($p < 0{,}001$). A faixa Ruim difere da faixa Bom em 0,56 p.p. ($p = 0{,}015$). Esse valor-$p$ fica abaixo de $0{,}05/3$, o limiar da família de três comparações (Seção~\ref{sec:comparacoes}), mas o intervalo de confiança começa perto do zero, em 0,11 p.p. Entre as faixas Bom e Regular, não há evidência de diferença ($p = 0{,}21$). Na comparação adicional entre as faixas Ruim e Péssimo, exploratória e fora da família, a diferença é de 0,90 p.p. (de 0,27 a 1,53 p.p.; $p = 0{,}005$). A maior queda entre faixas vizinhas está, assim, na passagem para a faixa Péssimo.
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+As comparações com a faixa Bom (Tabela~\ref{tab:pares}) localizam a diferença. A maior é a da faixa Péssimo, de 1,46 p.p. ($p < 0{,}001$). A faixa Ruim difere da faixa Bom em 0,56 p.p. ($p = 0{,}018$). Esse valor-$p$ fica abaixo de 0,05, mas acima de $0{,}05/3 \approx 0{,}017$, o limiar da família de três comparações (Seção~\ref{sec:comparacoes}). A diferença entre as faixas Bom e Ruim não é, portanto, significativa para a família, e o intervalo de confiança começa perto do zero, em 0,11 p.p. Entre as faixas Bom e Regular, não há evidência de diferença ($p = 0{,}21$). Na comparação adicional entre as faixas Ruim e Péssimo, exploratória e fora da família, a diferença é de 0,90 p.p. (de 0,27 a 1,53 p.p.; $p = 0{,}005$). A maior queda entre faixas vizinhas está, assim, na passagem para a faixa Péssimo.
 
 \begin{table}[H]
 \caption{Diferenças entre a faixa Bom e as demais na proporção de sinistros com morte}
@@ -431,14 +441,16 @@ As comparações com a faixa Bom (Tabela~\ref{tab:pares}) localizam a diferença
 \footnotesize
 \begin{tabular}{lrcrr}
 \toprule
-Comparação & Diferença (p.p.) & IC de 95\% & $t$ & $p$ \\
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+Comparação & Diferença (p.p.) & IC de 95\% & $Z$ & $p$ \\
 \midrule
-Bom $-$ Regular & 0,24 & $-0{,}13$ a 0,60 & 1,26 & 0,209 \\
-Bom $-$ Ruim & 0,56 & 0,11 a 1,02 & 2,43 & 0,015 \\
-Bom $-$ Péssimo & 1,46 & 0,98 a 1,95 & 5,88 & $<$ 0,001 \\
+Bom $-$ Regular & 0,24 & $-0{,}13$ a 0,60 & 1,25 & 0,213 \\
+Bom $-$ Ruim & 0,56 & 0,11 a 1,02 & 2,37 & 0,018 \\
+Bom $-$ Péssimo & 1,46 & 0,98 a 1,95 & 5,51 & $<$ 0,001 \\
 \bottomrule
 \end{tabular}
-\fonte{Elaboração própria com dados da PRF e do DNIT. Teste $t$ de Welch para a diferença entre duas proporções (variável 0/1).}
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+\fonte{Elaboração própria com dados da PRF e do DNIT. Teste $Z$ para a diferença entre duas proporções, com estimativa comum da variância (Equação~\ref{eq:zprop}); intervalo pela Equação~\ref{eq:icprop}. Limiar da família de três comparações: $0{,}05/3 \approx 0{,}017$.}
 \end{table}
 
 % [AUTORES: revisar redação. Bloco 6 da avaliação, 2026-12-08; simplificação, etapa 4]
@@ -487,22 +499,24 @@ A Tabela~\ref{tab:niveis} mostra a diferença entre as faixas Bom e Péssimo den
 \toprule
  & & \multicolumn{2}{c}{Sinistros} & \multicolumn{2}{c}{\% com morte} & & & \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Característica & Nível & Bom & Péssimo & Bom & Péssimo & Dif. (p.p.) & IC de 95\% & $t$ \\
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+Característica & Nível & Bom & Péssimo & Bom & Péssimo & Dif. (p.p.) & IC de 95\% & $Z$ \\
 \midrule
-Tipo de pista & Simples & 80.408 & 8.379 & 11,59 & 9,55 & 2,04 & 1,37 a 2,71 & 5,99 \\
- & Dupla & 39.779 & 4.015 & 5,24 & 4,51 & 0,74 & 0,06 a 1,41 & 2,13 \\
- & Múltipla & 7.322 & 497 & 4,44 & 3,22 & 1,22 & $-0{,}41$ a 2,85 & 1,47 \\
+Tipo de pista & Simples & 80.408 & 8.379 & 11,59 & 9,55 & 2,04 & 1,37 a 2,71 & 5,59 \\
+ & Dupla & 39.779 & 4.015 & 5,24 & 4,51 & 0,74 & 0,06 a 1,41 & 2,01 \\
+ & Múltipla & 7.322 & 497 & 4,44 & 3,22 & 1,22 & $-0{,}40$ a 2,84 & 1,29 \\
 \midrule
-Traçado & Reta & 91.343 & 8.846 & 9,53 & 8,23 & 1,30 & 0,70 a 1,91 & 4,23 \\
- & Curva & 21.713 & 2.308 & 10,60 & 9,01 & 1,59 & 0,35 a 2,82 & 2,51 \\
- & Interseção ou retorno & 8.692 & 1.017 & 2,75 & 1,87 & 0,88 & $-0{,}02$ a 1,78 & 1,92 \\
- & Outros & 5.761 & 720 & 8,31 & 5,83 & 2,48 & 0,62 a 4,34 & 2,62 \\
+Traçado & Reta & 91.343 & 8.846 & 9,53 & 8,23 & 1,30 & 0,70 a 1,91 & 4,01 \\
+ & Curva & 21.713 & 2.308 & 10,60 & 9,01 & 1,59 & 0,35 a 2,82 & 2,37 \\
+ & Interseção ou retorno & 8.692 & 1.017 & 2,75 & 1,87 & 0,88 & $-0{,}02$ a 1,78 & 1,65 \\
+ & Outros & 5.761 & 720 & 8,31 & 5,83 & 2,48 & 0,63 a 4,34 & 2,31 \\
 \midrule
-Uso do solo & Rural & 73.511 & 7.378 & 12,02 & 10,37 & 1,65 & 0,91 a 2,38 & 4,40 \\
- & Urbano & 53.998 & 5.513 & 5,36 & 4,21 & 1,15 & 0,59 a 1,71 & 4,01 \\
+Uso do solo & Rural & 73.511 & 7.378 & 12,02 & 10,37 & 1,65 & 0,91 a 2,38 & 4,17 \\
+ & Urbano & 53.998 & 5.513 & 5,36 & 4,21 & 1,15 & 0,59 a 1,71 & 3,65 \\
 \bottomrule
 \end{tabular}
-\fonte{Elaboração própria com dados da PRF e do DNIT. Teste $t$ de Welch em cada nível.}
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+\fonte{Elaboração própria com dados da PRF e do DNIT. Teste $Z$ da Equação~\ref{eq:zprop} em cada nível.}
 \end{table}
 
 % [AUTORES: revisar redação. Bloco 6 da avaliação, 2026-12-08; simplificação, etapa 4]
@@ -549,7 +563,8 @@ Essa falha, porém, não mostra que a diferença dependa do sentido da avaliaç�
 Também não é possível separar o sentido do período dentro das avaliações de 2024 em diante. Nas avaliações do mesmo sentido, a diferença é de 0,46 p.p. (de $-0{,}69$ a 1,61). Nas demais, há só 378 sinistros na faixa Péssimo, e apenas 86 deles foram pareados com avaliações do sentido oposto, número pequeno demais para a comparação. Os dados não permitem, portanto, dizer se o sentido da avaliação importa.
 
 % [AUTORES: trecho reescrito para maior clareza, com auxílio de IA, 2026-12-08; conferir]
-Por fim, em uma análise exploratória, a diferença foi recalculada sem os valores extremos do IP, cuja distribuição muda entre os períodos (Seção~\ref{sec:res-periodo}). Sem os sinistros com IP igual a 100, ela é de 1,28 p.p. (de 0,63 a 1,93; $t = 3{,}83$; $p < 0{,}001$). Sem os sinistros com IP igual a 0 e a 100, é de 1,03 p.p. (de 0,36 a 1,69; $t = 3{,}02$; $p = 0{,}003$). Na regressão sem os sinistros com IP igual a 100, o coeficiente é de $-0{,}17$ p.p. por 10 pontos de IP ($t = -5{,}37$; $p < 0{,}001$), praticamente o mesmo da amostra completa. Sem os extremos, a diferença diminui, mas continua positiva, e o intervalo ainda exclui o zero.
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+Por fim, em uma análise exploratória, a diferença foi recalculada sem os valores extremos do IP, cuja distribuição muda entre os períodos (Seção~\ref{sec:res-periodo}). Sem os sinistros com IP igual a 100, ela é de 1,28 p.p. (de 0,63 a 1,93; $Z = 3{,}61$; $p < 0{,}001$). Sem os sinistros com IP igual a 0 e a 100, é de 1,03 p.p. (de 0,36 a 1,69; $Z = 2{,}89$; $p = 0{,}004$). Na regressão sem os sinistros com IP igual a 100, o coeficiente é de $-0{,}17$ p.p. por 10 pontos de IP ($t = -5{,}37$; $p < 0{,}001$), praticamente o mesmo da amostra completa. Sem os extremos, a diferença diminui, mas continua positiva, e o intervalo ainda exclui o zero.
 
 \subsection{Análise por período da avaliação}
 \label{sec:res-periodo}
@@ -576,7 +591,8 @@ Anterior a 2024 & 9,35 & 7,49 & 1,86 & 1,29 a 2,43 & 10.131 \\
 \multicolumn{6}{l}{Diferença entre os períodos: $Z = 2{,}26$; $p = 0{,}024$} \\
 \bottomrule
 \end{tabular}
-\fonte{Elaboração própria com dados da PRF e do DNIT. Diferença Bom $-$ Péssimo pelo teste $t$ de Welch em cada período; $Z$ da Equação~\ref{eq:zdif}. Nas faixas Regular e Ruim, a proporção é de 8,91\% e 8,60\% antes de 2024 e de 9,03\% e 8,71\% de 2024 em diante.}
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+\fonte{Elaboração própria com dados da PRF e do DNIT. Diferença Bom $-$ Péssimo e intervalo pela Equação~\ref{eq:icprop} em cada período; $Z$ da Equação~\ref{eq:zdif}. Nas faixas Regular e Ruim, a proporção é de 8,91\% e 8,60\% antes de 2024 e de 9,03\% e 8,71\% de 2024 em diante.}
 \end{table}
 
 
@@ -685,7 +701,8 @@ Seis limitações restringem a leitura desses resultados. Elas são apresentadas
 A segunda é a troca de método de levantamento do IP, que divide as avaliações em dois períodos (Seção~\ref{sec:dados}). A diferença entre as faixas extremas é mais nítida nas avaliações do método antigo, e não se sabe se ela reflete o pavimento ou a forma de classificá-lo (Seção~\ref{sec:res-periodo}). Essa limitação pesa sobretudo sobre a comparação entre os períodos, que também é afetada pela dependência entre os sinistros (terceira limitação) e por ter sido acrescentada depois dos primeiros resultados (sexta).
 
 % [AUTORES: revisar redação. Bloco 3 da avaliação, 2026-12-08; simplificação, etapa 6]
-A terceira é que os testes supõem sinistros independentes, o que não vale para sinistros do mesmo trecho, que compartilham características da via. Com essa dependência, os intervalos de confiança ficam mais estreitos e os valores-$p$ menores do que deveriam. A precisão dos resultados está, portanto, superestimada. A diferença entre as faixas Bom e Péssimo ($t = 5{,}88$) é grande o bastante para tender a continuar significativa mesmo com intervalos mais largos. As diferenças menores, ao contrário, como a entre as faixas Bom e Ruim ($t = 2{,}43$; Tabela~\ref{tab:pares}), podem deixar de ser significativas. O mesmo vale para a comparação entre os períodos ($Z = 2{,}26$), que tem ainda outro problema: os dois períodos cobrem os mesmos quilômetros e não formam subamostras independentes. Tratar essa dependência exigiria métodos além dos usados neste trabalho. O critério de Bonferroni para comparações múltiplas (Seção~\ref{sec:comparacoes}) controla o número de testes, mas não essa dependência.
+% [AUTORES: teste t de Welch substituído pelo teste Z de duas proporções com variância combinada (Bussab e Morettin, eq. 13.36), com auxílio de IA, 2026-12-09; conferir]
+A terceira é que os testes supõem sinistros independentes, o que não vale para sinistros do mesmo trecho, que compartilham características da via. Com essa dependência, os intervalos de confiança ficam mais estreitos e os valores-$p$ menores do que deveriam. A precisão dos resultados está, portanto, superestimada. A diferença entre as faixas Bom e Péssimo ($Z = 5{,}51$) é grande o bastante para tender a continuar significativa mesmo com intervalos mais largos. As diferenças menores, ao contrário, ficariam ainda mais longe da significância, como a entre as faixas Bom e Ruim ($Z = 2{,}37$; Tabela~\ref{tab:pares}), que já não passa pelo critério da família de três comparações. O mesmo vale para a comparação entre os períodos ($Z = 2{,}26$), que tem ainda outro problema: os dois períodos cobrem os mesmos quilômetros e não formam subamostras independentes. Tratar essa dependência exigiria métodos além dos usados neste trabalho. O critério de Bonferroni para comparações múltiplas (Seção~\ref{sec:comparacoes}) controla o número de testes, mas não essa dependência.
 
 % [AUTORES: revisar redação. Bloco 3 da avaliação, 2026-12-08; simplificação, etapa 6]
 A quarta é que a amostra é selecionada: apenas 45,9\% dos sinistros puderam ser pareados, e os pareados têm mais pista simples e maior proporção de sinistros com morte que os demais (Tabela~\ref{tab:amostra}). Os resultados valem, portanto, para trechos avaliados pelo DNIT e não se estendem às rodovias sem avaliação no período.

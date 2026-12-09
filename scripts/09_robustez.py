@@ -6,11 +6,12 @@
   S8  pareados x não pareados: já em output/descritiva/t1_pareados_vs_nao_pareados.csv
 
 Para cada variante: n, % fatais por faixa, qui-quadrado 4x2 (F1), diferença Bom - Péssimo com IC 95% (mesmo
-teste t de Welch de 08_inferencia.py) e a comparação com a análise principal (mesmo sinal; IC excluindo ou não o
+IC de 08_inferencia.py, Bussab e Morettin eq. 13.35) e a comparação com a análise principal (mesmo sinal; IC excluindo ou não o
 zero; ordem das faixas mantida). Só métodos da disciplina: o bootstrap por cluster (antigo S7) foi retirado, e a
 dependência entre sinistros do mesmo trecho passa a ser declarada como limitação no artigo.
 
-Complementos pedidos na revisão (t de Welch, Z normal e MQO simples, cada um conferido por segunda via):
+Complementos pedidos na revisão (teste Z de duas proporções, Z normal, t de Welch para médias de cluster e MQO
+simples, cada um conferido por segunda via):
   periodo_z.csv         Bom - Péssimo antes de 2024 e de 2024 em diante (data da avaliação) e Z entre os períodos
   sentido_2024.csv      de 2024 em diante, Bom - Péssimo no mesmo sentido e no outro sentido
   ip100_por_ano.csv     na faixa Péssimo, sinistros com IP = 100 por ano da avaliação
@@ -32,6 +33,7 @@ from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
+from statsmodels.stats.proportion import confint_proportions_2indep, proportions_ztest
 from scipy import stats
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,14 +46,11 @@ FAIXAS = ["Bom", "Regular", "Ruim", "Péssimo"]
 
 
 def diff(x1, n1, x2, n2):
-    """Bom - Péssimo em p.p. com IC 95% do teste t de Welch (mesma fórmula de 08_inferencia.py)."""
+    """Bom - Péssimo em p.p. com IC 95% de variâncias separadas (eq. 13.35; mesma fórmula de 08_inferencia.py)."""
     m1, m2 = x1 / n1, x2 / n2
-    v1, v2 = m1 * (1 - m1) / (n1 - 1), m2 * (1 - m2) / (n2 - 1)  # S²/n com S² de divisor n - 1
-    ep = np.sqrt(v1 + v2)
-    gl = (v1 + v2) ** 2 / (v1**2 / (n1 - 1) + v2**2 / (n2 - 1))
-    tc = stats.t.ppf(0.975, gl)
+    ep = np.sqrt(m1 * (1 - m1) / n1 + m2 * (1 - m2) / n2)
     d = m1 - m2
-    return 100 * d, 100 * (d - tc * ep), 100 * (d + tc * ep)
+    return 100 * d, 100 * (d - Z * ep), 100 * (d + Z * ep)
 
 
 def confere(nome, a, b, rtol=1e-6):
@@ -60,8 +59,33 @@ def confere(nome, a, b, rtol=1e-6):
         sys.exit(f"DIVERGÊNCIA em {nome}: {a} x {b}")
 
 
+def z_vetor(a, b):
+    """Diferença de proporções entre dois vetores 0/1 (Bussab e Morettin, seção 13.5); resultado em p.p.
+
+    Teste Z com estimativa comum da variância (eq. 13.36), valor-p pela normal; IC 95% com variâncias separadas
+    (eq. 13.35). Segunda via: statsmodels.
+    """
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    assert set(np.unique(a)) <= {0.0, 1.0} and set(np.unique(b)) <= {0.0, 1.0}
+    n1, n2, x1, x2 = len(a), len(b), int(a.sum()), int(b.sum())
+    m1, m2 = x1 / n1, x2 / n2
+    d = m1 - m2
+    ep = np.sqrt(m1 * (1 - m1) / n1 + m2 * (1 - m2) / n2)
+    pc = (x1 + x2) / (n1 + n2)
+    ep0 = np.sqrt(pc * (1 - pc) * (1 / n1 + 1 / n2))
+    z = d / ep0
+    p = 2 * stats.norm.sf(abs(z))
+    zs, ps = proportions_ztest([x1, x2], [n1, n2])
+    lo, hi = confint_proportions_2indep(x1, n1, x2, n2, method="wald", compare="diff")
+    confere("Z combinado (statsmodels)", z, zs)
+    confere("p do Z (statsmodels)", p, ps)
+    confere("IC (statsmodels)", [d - Z * ep, d + Z * ep], [lo, hi])
+    return dict(n_bom=n1, n_pessimo=n2, diff_pp=100 * d, ep_pp=100 * ep, ep0_pp=100 * ep0,
+                ic_inf=100 * (d - Z * ep), ic_sup=100 * (d + Z * ep), z=z, p=p)
+
+
 def welch_vetor(a, b):
-    """Teste t de Welch (aula 10) entre dois vetores de valores, com IC 95%; resultado em p.p.
+    """Teste t de Welch (aula 10) entre dois vetores de valores contínuos (médias de cluster), com IC 95%; em p.p.
 
     Primeira via: fórmula à mão (S² com divisor n - 1, gl de Welch-Satterthwaite). Segunda via: scipy.
     """
@@ -163,7 +187,7 @@ diag.to_csv(os.path.join(OUT, "diagnostico_exploratorio_periodo.csv"), index=Fal
 print("\nDiagnóstico exploratório: sentido x período (não previsto na especificação)\n", diag.to_string(index=False))
 
 # ------------------------------------------------------------------ complementos pedidos na revisão do artigo
-# Todos usam só o teste t de Welch, o teste Z de aproximação normal e o MQO simples. Os valores esperados vêm de
+# Usam o teste Z de duas proporções, o teste Z de aproximação normal, o t de Welch (só para médias de cluster) e o MQO simples. Os valores esperados vêm de
 # um cálculo independente feito na revisão; o script para se não os reproduzir.
 fat = pa["fatal"].astype(float)
 bom, pess = pa.faixa_ip == "Bom", pa.faixa_ip == "Péssimo"
@@ -172,7 +196,7 @@ antes, depois = pa.data_aval < "2024-01-01", pa.data_aval >= "2024-01-01"
 # periodo_z.csv: Bom - Péssimo em cada período de avaliação e o Z entre os dois períodos
 per = []
 for nome, m in [("Avaliação antes de 2024", antes), ("Avaliação de 2024 em diante", depois)]:
-    per.append(dict(periodo=nome, **welch_vetor(fat[m & bom], fat[m & pess])))
+    per.append(dict(periodo=nome, **z_vetor(fat[m & bom], fat[m & pess])))
 per = pd.DataFrame(per)
 # confere com o diagnóstico exploratório (outra fórmula, a partir das contagens)
 for nome in per.periodo:
@@ -193,7 +217,7 @@ assert (arred(zp["z"], 2), arred(zp["p"], 3)) == (2.26, 0.024)
 sen = []
 for nome, m in [("2024 em diante, mesmo sentido", depois & pa.dir_match),
                 ("2024 em diante, outro sentido", depois & ~pa.dir_match)]:
-    sen.append(dict(subamostra=nome, **welch_vetor(fat[m & bom], fat[m & pess])))
+    sen.append(dict(subamostra=nome, **z_vetor(fat[m & bom], fat[m & pess])))
 sen = pd.DataFrame(sen)
 for r in sen.itertuples():
     c = diag.set_index("subamostra").loc[r.subamostra]
@@ -201,7 +225,7 @@ for r in sen.itertuples():
             [c.diff_bom_pessimo_pp, c.ic_inf, c.ic_sup, c.n_pessimo])
 sen.to_csv(os.path.join(OUT, "sentido_2024.csv"), index=False, encoding="utf-8-sig")
 assert [arred(v, 2) for v in sen.loc[0, ["diff_pp", "ic_inf", "ic_sup"]]] == [0.46, -0.69, 1.61]
-assert [arred(v, 2) for v in sen.loc[1, ["diff_pp", "ic_inf", "ic_sup"]]] == [0.40, -2.52, 3.32]
+assert [arred(v, 2) for v in sen.loc[1, ["diff_pp", "ic_inf", "ic_sup"]]] == [0.40, -2.51, 3.30]
 assert list(sen.n_pessimo) == [2382, 378]
 
 # ip100_por_ano.csv: na faixa Péssimo, quantos sinistros têm IP = 100, por ano da avaliação
@@ -219,10 +243,10 @@ assert i100.n_pessimo.astype(int).tolist() == [107, 2800, 6608, 616, 993, 875, 8
 assert arred(i100.loc["Total", "pct_ip100"], 1) == 46.0
 
 # sem_extremos.csv: Bom - Péssimo sem os valores extremos do IP, e MQO simples fatal ~ IP/10 sem IP = 100
-ext = [dict(analise="Welch: Bom x Péssimo sem IP = 100",
-            **welch_vetor(fat[bom], fat[pess & (pa.ip < 100)])),
-       dict(analise="Welch: Bom com IP > 0 x Péssimo com IP < 100",
-            **welch_vetor(fat[bom & (pa.ip > 0)], fat[pess & (pa.ip < 100)]))]
+ext = [dict(analise="Z: Bom x Péssimo sem IP = 100",
+            **z_vetor(fat[bom], fat[pess & (pa.ip < 100)])),
+       dict(analise="Z: Bom com IP > 0 x Péssimo com IP < 100",
+            **z_vetor(fat[bom & (pa.ip > 0)], fat[pess & (pa.ip < 100)]))]
 s100 = pa[pa.ip < 100]
 x, y = s100.ip.values / 10.0, 100 * s100.fatal.values.astype(float)  # desfecho em p.p.
 mq = smf.ols("y ~ x", data=pd.DataFrame({"x": x, "y": y})).fit()
@@ -236,14 +260,14 @@ confere("MQO b1 (Sxy/Sxx)", mq.params["x"], b1)
 confere("MQO EP(b1) (fórmula)", mq.bse["x"], ep_b1)
 tc = stats.t.ppf(0.975, len(x) - 2)
 ext.append(dict(analise="MQO simples: fatal (p.p.) ~ IP/10, sem IP = 100", n_bom=len(x), n_pessimo=np.nan,
-                diff_pp=b1, ep_pp=ep_b1, ic_inf=b1 - tc * ep_b1, ic_sup=b1 + tc * ep_b1, t=b1 / ep_b1,
+                diff_pp=b1, ep_pp=ep_b1, ic_inf=b1 - tc * ep_b1, ic_sup=b1 + tc * ep_b1, z=np.nan, t=b1 / ep_b1,
                 gl=len(x) - 2, p=mq.pvalues["x"]))
 ext = pd.DataFrame(ext).rename(columns={"n_bom": "n_grupo1_ou_n", "n_pessimo": "n_grupo2",
                                         "diff_pp": "estimativa_pp"})
 ext["n_grupo2"] = ext["n_grupo2"].astype("Int64")
 ext.to_csv(os.path.join(OUT, "sem_extremos.csv"), index=False, encoding="utf-8-sig")
-assert [arred(v, 2) for v in ext.loc[0, ["estimativa_pp", "ic_inf", "ic_sup", "t"]]] == [1.28, 0.63, 1.93, 3.83]
-assert [arred(v, 2) for v in ext.loc[1, ["estimativa_pp", "ic_inf", "ic_sup", "t"]]] == [1.03, 0.36, 1.69, 3.02]
+assert [arred(v, 2) for v in ext.loc[0, ["estimativa_pp", "ic_inf", "ic_sup", "z"]]] == [1.28, 0.63, 1.93, 3.61]
+assert [arred(v, 2) for v in ext.loc[1, ["estimativa_pp", "ic_inf", "ic_sup", "z"]]] == [1.03, 0.36, 1.69, 2.89]
 assert (arred(b1, 3), arred(ep_b1, 3), arred(b1 / ep_b1, 2)) == (-0.167, 0.031, -5.37)
 
 # cluster_segmento.csv: dependência entre sinistros do mesmo trecho. Segmento = UF + BR + km inteiro (piso do km);
@@ -386,9 +410,9 @@ pd.set_option("display.float_format", lambda v: f"{v:.4g}")
 print(s[["variante", "n", "n_Péssimo", "pct_Bom", "pct_Regular", "pct_Ruim", "pct_Péssimo", "qui2", "p_f1",
          "diff_bom_pessimo_pp", "ic_inf", "ic_sup", "ordem_mantida", "igual_ao_principal"]].to_string(index=False))
 print("\nS6 mortes por 100 sinistros\n", s6.loc[FAIXAS].to_string())
-cols = ["n_bom", "n_pessimo", "diff_pp", "ic_inf", "ic_sup", "t", "p"]
+cols = ["n_bom", "n_pessimo", "diff_pp", "ic_inf", "ic_sup", "z", "p"]
 print("\nBom - Péssimo por período de avaliação, e Z entre períodos\n",
-      per_z[["periodo"] + cols + ["z"]].to_string(index=False))
+      per_z[["periodo"] + cols + ["dif_de_dif"]].to_string(index=False))
 print("\nAvaliações de 2024 em diante, por sentido\n", sen[["subamostra"] + cols].to_string(index=False))
 print("\nPéssimo com IP = 100, por ano da avaliação\n", i100.to_string())
 print("\nSem valores extremos do IP\n", ext.to_string(index=False))

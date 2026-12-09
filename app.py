@@ -8,7 +8,7 @@ Lê só bases agregadas (nenhum registro individual):
 - output/robustez/sensibilidades.csv e output/robustez/diagnostico_exploratorio_periodo.csv, geradas por
   scripts/09_robustez.py.
 
-Os intervalos de confiança seguem o artigo: aproximação normal, com a variância amostral da variável 0/1 (n − 1).
+Os intervalos de confiança seguem o artigo: aproximação normal, com variâncias separadas p(1 − p)/n (Bussab e Morettin, eq. 13.35).
 
 Uso:  streamlit run app.py
 """
@@ -77,7 +77,7 @@ def ic(lo, hi):
 def prop(f, n):
     """% com morte e erro-padrão (em p.p.), como no artigo."""
     p = f / n
-    se = np.sqrt(p * (1 - p) / (n - 1))
+    se = np.sqrt(p * (1 - p) / n)
     return 100 * p, 100 * se
 
 
