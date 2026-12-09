@@ -7,7 +7,12 @@
 % ----------------------------
 % Referências
 \usepackage[brazilian,hyperpageref]{}	
-\usepackage[alf]{abntex2cite}			
+\usepackage[alf]{abntex2cite}
+% Endereços com caracteres codificados (%20 etc.): no .bib o % é escrito \%, e a
+% barra invertida é omitida na impressão do endereço.
+\makeatletter
+\g@addto@macro\UrlSpecials{\do\\{}}
+\makeatother
 
 %Texto aleatório
 \usepackage{lipsum} 
