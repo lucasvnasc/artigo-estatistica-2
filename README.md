@@ -1,4 +1,4 @@
-# Condição do pavimento e sinistros com morte em trechos de rodovias federais avaliados pelo DNIT
+# Condição do pavimento e letalidade dos sinistros nas rodovias federais: evidências com dados da PRF e do DNIT, 2021–2026
 
 Trabalho final de Estatística Econômica II (UFRN, DEPEC/CCSA). Prof. Gabriel Antony Leal de Miranda.
 
