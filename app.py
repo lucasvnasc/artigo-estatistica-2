@@ -245,8 +245,13 @@ def forest(d, ref, ordem_grupos=None):
 
 
 # ---------------------------------------------------------------- dados
+def versao_dados():
+    """Data e tamanho dos arquivos: quando uma base muda, o cache é refeito."""
+    return tuple((f.stat().st_mtime_ns, f.stat().st_size) for f in (F_AG, F_IP, F_SENS, F_DIAG))
+
+
 @st.cache_data
-def carrega():
+def carrega(versao):
     ag = pd.read_csv(F_AG)
     ipd = pd.read_csv(F_IP)
     sens = pd.read_csv(F_SENS, encoding="utf-8-sig")
@@ -254,7 +259,7 @@ def carrega():
     return ag, ipd, sens, diag
 
 
-ag, ipd, sens, diag = carrega()
+ag, ipd, sens, diag = carrega(versao_dados())
 G = por_faixa(ag)
 GP = {p: por_faixa(ag[ag["periodo"] == p]) for p in PERIODOS}
 N, F = int(G["n"].sum()), int(G["fatais"].sum())
